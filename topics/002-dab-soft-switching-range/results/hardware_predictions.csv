@@ -35,3 +35,5 @@ W11-c,turn_on_loss_both_bridges,W,400,1000,100,20.403,12.413,33.36,stray=100pF
 W12-a,vds_at_turn_on_800V_bridge,V,400,3000,200,635.08,287.58,794.4,stray=100pF
 W12-b,vds_at_turn_on_400V_bridge,V,400,3000,200,0,0,0,charge=-20%
 W12-c,turn_on_loss_both_bridges,W,400,3000,200,15.726,4.5444,33.608,dead_time=+20ns
+D1,turn_on_loss_difference_W1_minus_W4,W,400,2000,200 minus 100,26.625,11.5,34.125,stray=100pF
+D2,turn_on_loss_difference_W12_minus_W5,W,400,3000,200 minus 100,15.726,4.5444,33.607,dead_time=+20ns

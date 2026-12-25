@@ -55,6 +55,15 @@ def main(jobs: int = 4):
             rows.append({"id": f"{pid}-{'abc'[k]}", "quantity": quantity, "unit": unit, "v2_V": v2, "power_W": p,
                          "dead_time_ns": td * 1e9, "predicted": vals["nominal"], "band_low": vals[lo], "band_high": vals[hi],
                          "dominant_factor": dom})
+    # loss differences between two dead times at the same operating point (differential measurement)
+    pt = {pid: (v2, p, td) for pid, v2, p, td in POINTS}
+    for did, a, b in (("D1", "W1", "W4"), ("D2", "W12", "W5")):
+        vals = {n: res[a][n][2] - res[b][n][2] for n, _ in FACTORS}
+        lo, hi = min(vals, key=vals.get), max(vals, key=vals.get)
+        dom = max((n for n in vals if n != "nominal"), key=lambda n: abs(vals[n] - vals["nominal"]))
+        rows.append({"id": did, "quantity": f"turn_on_loss_difference_{a}_minus_{b}", "unit": "W", "v2_V": pt[a][0],
+                     "power_W": pt[a][1], "dead_time_ns": f"{pt[a][2]*1e9:g} minus {pt[b][2]*1e9:g}",
+                     "predicted": vals["nominal"], "band_low": vals[lo], "band_high": vals[hi], "dominant_factor": dom})
     with (RESULTS / "hardware_predictions.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
