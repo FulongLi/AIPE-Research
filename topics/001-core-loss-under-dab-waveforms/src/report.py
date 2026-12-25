@@ -611,8 +611,13 @@ inconclusive by the criteria above.
     def y(v, ind=0):
         """Minimal YAML writer (strings as JSON strings, which YAML accepts)."""
         pad = "  " * ind
+        def scalar(x):
+            return x.isoformat() if hasattr(x, "isoformat") else json.dumps(x, ensure_ascii=False)
+
         if isinstance(v, dict):
-            return "".join(f"{pad}{k}:" + (f" {json.dumps(x)}{chr(10)}" if not isinstance(x, (dict, list)) else chr(10) + y(x, ind + 1)) for k, x in v.items())
+            return "".join(f"{pad}{k}:" + (f" {scalar(x)}{chr(10)}" if not isinstance(x, (dict, list)) else chr(10) + y(x, ind + 1)) for k, x in v.items())
+        if v and not isinstance(v[0], (dict, list)):
+            return "".join(f"{pad}- {scalar(x)}{chr(10)}" for x in v)
         out = ""
         for item in v:
             body = y(item, ind + 1)
@@ -623,35 +628,92 @@ inconclusive by the criteria above.
     rec = common.record("N87")
     up = rec["evidence"][0]
     e15 = [cell(bias, H_dc_A_per_m=15, T_degC=t).measured_ratio_to_zero_bias for t in (25, 50, 70, 90)]
-    done = (f"Compared the design tool's Steinmetz and iGSE loss with {len(common.load_table('N87'))} measured rows for N87 and nine more ferrites; "
+    import datetime
+    day = datetime.date(2026, 12, 25)          # the day the software stage was completed and checked
+    blob = "https://github.com/FulongLi/AIPE-Research/blob/9a6c9546a75971d67a5f3fe10da57826f1aa9511/topics/001-core-loss-under-dab-waveforms"
+    rows_k = f"about {round(len(common.load_table('N87')) / 1000):,} thousand".replace(",", "")
+    dut = "E 70/33/32 core set in N87, ungapped, 20 + 10 turns of thin wire, on a full bridge at 800 V and 100 kHz"
+    bh = "Two-winding B-H loop at no load: open-winding voltage times driven-winding current, cycle average"
+    scope_s = "Oscilloscope of 200 MHz or more with differential voltage probe and coaxial shunt, deskewed"
+
+    def crit(p, unit):
+        u = f" {unit}" if unit else ""
+        return {"confirmed": f"Measured value between {val(p, p.band_low)} and {val(p, p.band_high)}{u}.",
+                "refuted": f"Measured value outside {val(p, p.band_low)} to {val(p, p.band_high)}{u}.",
+                "inconclusive": f"Measurement uncertainty above {val(p, (p.band_high - p.band_low) / 2)}{u}, the half-width of the band."}
+
+    def srow(p, prediction, point, dominated, build, measurement, iclass, requirement):
+        unit = "W" if p.unit == "W" else ""
+        r_ = {"id": p.id, "prediction": prediction, "quantity": p.quantity[0].upper() + p.quantity[1:], "operating_point": point,
+              "predicted": {"value": float(val(p, p.predicted)), "low": float(val(p, p.band_low)), "high": float(val(p, p.band_high)),
+                            "unit": unit, "dominated_by": dominated},
+              "build": build, "measurement": measurement, "instrument": {"class": iclass, "requirement": requirement},
+              "criterion": crit(p, unit)}
+        limits_ = [(r_["prediction"], 160), (r_["quantity"], 140), (point, 140), (dominated, 140), (build, 140), (measurement, 140),
+                   (iclass, 120), (requirement, 160)] + [(c, 100) for c in r_["criterion"].values()]
+        for text, n in limits_:
+            assert len(text) <= n, (len(text), n, text)
+        return r_
+
+    point = "100 kHz, 0.146 T, 50 % triangular flux, no DC bias"
+    site_rows = [
+        srow(P["H1"], f"At no load with the core at 25 °C, the wound E 70/33/32 loses {P['H1'].predicted:.1f} W as the toroid data say, not the "
+                      f"{P['H1'].igse_shipped:.1f} W of the tool's model.",
+             point + ", core at 25 °C", "Transfer from the toroid of the data to the E core (shape, lot); assumed, not derived",
+             dut + ", blocking capacitor.", bh + ".", scope_s + ".",
+             f"{pct(MEAS_ACCURACY, False)} of the loss; data and model differ by {pct(P['H1'].igse_shipped / P['H1'].predicted - 1, False)}, "
+             f"and 2 ns of skew costs about {pct(err2ns / P['H1'].predicted, False, 0)}."),
+        srow(P["H2"], f"The core loss at 25 °C is {P['H2'].predicted:.2f} times the loss at 90 °C, as the toroid data say; the tool's model "
+                      f"gives {P['H2'].igse_shipped:.2f}.",
+             point + ", core at 25 °C and at 90 °C", "Temperature gradient in a large core and lot spread of the loss minimum; assumed",
+             dut + ", in a thermal chamber.", bh + ", at both temperatures.", scope_s + "; thermal chamber.",
+             f"{pct(MEAS_RATIO_ACCURACY, False)} of the ratio; probe gain cancels; data and model differ by "
+             f"{pct(P['H2'].igse_shipped / P['H2'].predicted - 1, False)}; skew below {skew * 1e9:.0f} ns at 90 °C."),
+        srow(P["H4"], f"A DC field of 15 A/m in the ferrite raises the core loss at 25 °C to {P['H4'].predicted:.2f} times its value without "
+                      "bias; the tool's model has no such term.",
+             point.replace(", no DC bias", "") + ", core at 25 °C, with and without 15 A/m DC field",
+             "Knowledge of the DC field inside the ferrite of a mated E core (residual gap); assumed",
+             dut + ", plus a DC winding via a choke.", bh + ", with and without bias.", scope_s + "; DC source of 1 % accuracy.",
+             f"{pct(MEAS_RATIO_ACCURACY, False)} of the ratio against a predicted rise of {pct(P['H4'].predicted - 1, False)}; the DC field "
+             "must be known from the measured inductance."),
+    ]
+    finding = (f"For the 10 kW reference transformer the tool's core-loss model is adequate when the core is hot; on a cold core it reads "
+               f"{pct(h1T['25']['median_e'], False)} high, and it has no term for DC bias.")
+    description = "Steinmetz and iGSE core loss against open measurements under dual-active-bridge flux, and what the error does to a 10 kW transformer design."
+    done = (f"Compared the design tool's Steinmetz and iGSE loss with {rows_k} measured rows for N87 and nine more ferrites; "
             "held out the 85 to 120 kHz band; reran the 10 kW transformer design with measured loss; fitted and tested one DC-bias "
             "correction; an independent checker recomputed the headline numbers; wrote five hardware predictions.")
-    limits = ("One small toroid per material: nothing here is agreement with a built E-core transformer. No data above 90 degC; the "
-              "published design is at 100 degC. Three-slope flux is not covered. DC bias is covered at the design flux only up to "
+    limits = ("One small toroid per material: nothing here is agreement with a built E-core transformer. No data above 90 °C; the "
+              "published design is at 100 °C. Three-slope flux is not covered. DC bias is covered at the design flux only up to "
               "15 A/m. Copper loss and temperature rise are the tool's unvalidated estimates. Not reviewed by a person.")
-    assert len(done) <= 400 and len(limits) <= 400, (len(done), len(limits))
+    assert len(done) <= 400 and len(limits) <= 400 and len(finding) <= 200 and len(description) <= 160, (len(done), len(limits), len(finding), len(description))
     front = {
-        "title": "Core loss under dual-active-bridge flux waveforms",
+        "title": "Core loss under dual-active-bridge flux waveforms", "lang": "en",
+        "permalink": "/frontiers/core-loss-under-dab-waveforms/", "translation_key": "core-loss-under-dab-waveforms",
+        "status": "compared-with-open-data",
         "question": ("How far are the Steinmetz equation and iGSE, as a converter design tool uses them, from measured core loss under the "
                      "flux waveforms of a dual active bridge, and does the error move the transformer design of a 10 kW reference converter?"),
-        "status": "compared-with-open-data", "schema": 2,
-        "finding": (f"With measured loss in place of iGSE the design tool selects the same core and turns for the 10 kW transformer and the "
-                    f"total loss changes by at most {pct(abs(B['difference']['total_loss_change_used_for_verdict']), False, 1)}; the model is far off only for a cold core "
-                    f"({pct(h1T['25']['median_e'])} at 25 degC) and has no term for DC bias."),
-        "done": done, "limits": limits,
-        "evidence": [
-            {"kind": "open-data-comparison", "data_set": "Princeton MagNet packaged scalar core-loss databases (N87 and nine more ferrites)",
-             "source": f"{up['reference']}, commit {up['version']}, read through AIPE Magnetics Database 0.5.0 (record {rec['id']})",
-             "licence": rec["license"], "link": repo + "/results",
-             "note": "Third-party measurements on one toroid per material; marked by the database as unreviewed by AIPE."},
-            {"kind": "model", "description": ("Design rerun: analytical single-phase-shift model (AIPE Electrical Design 0.6.0) into the "
-                                              "waveform-informed transformer design (AIPE Magnetics Design 0.8.0), once with its iGSE and once "
-                                              "with loss read from the measured table"),
-             "link": repo + "/results/design_consequence.json"}],
-        "hardware_stage": site_rows, "software_stage_complete": True,
+        "description": description, "domains": ["magnetics", "converters"],
+        "topics": ["core loss", "dual active bridge", "iGSE", "transformer design"],
+        "opened": day, "updated": day, "featured": False, "schema": 2,
+        "finding": finding, "done": done, "limits": limits,
         "ai_disclosure": ("Planned, computed, checked and written by AI agents: a builder and a separate checker that recomputed the headline "
                           "numbers with its own code, supervised by a planning agent that rebuilt the results. No person has reviewed the "
                           "code, the numbers or this text. Nothing was built or measured by AIPE."),
+        "evidence": [
+            {"kind": "open-data-comparison",
+             "summary": (f"The tool's iGSE was evaluated on every measured row. At the design point its median error is "
+                         f"{' / '.join(pct(h1T[t]['median_e']) for t in ('25', '50', '70', '90'))} at 25 / 50 / 70 / 90 °C, on {h1T['25']['n']} to {h1T['90']['n']} "
+                         "held-out rows per temperature from one toroid; third-party data, unreviewed by AIPE."),
+             "date": day, "link": blob + "/results/heldout_verdicts.json",
+             "dataset": {"name": "Princeton MagNet packaged scalar core-loss databases (N87 and nine more ferrites)",
+                         "source": f"{up['reference']} on GitHub, read through AIPE Magnetics Database 0.5.0", "licence": rec["license"]}},
+            {"kind": "model",
+             "summary": (f"The reference transformer was redesigned with loss read from the measured table instead of iGSE: same core and turns at "
+                         f"90 °C, total loss within {pct(abs(B['difference']['total_loss_change_used_for_verdict']), False, 1)}. A design calculation, "
+                         "not a built transformer; no data at the published 100 °C."),
+             "date": day, "link": blob + "/results/design_consequence.json"}],
+        "hardware_stage": site_rows, "hardware_stage_link": blob + "/HARDWARE-STAGE.md", "software_stage_complete": True,
     }
     body = f"""
 ## Research question
@@ -708,7 +770,7 @@ one bobbin and a no-load test at room temperature. Measured results come back as
 for N87 between 90 and 100 degC, and for three-slope flux, would close two of the gaps.
 """
     (T / "website").mkdir(exist_ok=True)
-    (T / "website" / "core-loss-under-dab-waveforms.md").write_text("---\n" + y(front) + "---\n" + body)
+    (T / "website" / "core-loss-under-dab-waveforms.md").write_text("---\n" + y(front) + "---\n" + body.replace("degC", "°C"))
     figs = f"""# Figures for the website page of topic 001
 
 To be drawn by the website in its own style from the result files of this repository
@@ -717,11 +779,8 @@ To be drawn by the website in its own style from the result files of this reposi
 | No. | Finding the title should state | Result file | Rows to select | x | y | Series | Kind of result (caption) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | At the design point iGSE overestimates the measured loss when the core is cold and is close when it is hot | `results/design_fixed_published.csv` | `v2_V == 400`, `T_degC <= 90`, `measured_covered` true, `dwell_fraction` in 0, 0.125, 0.2, 0.4 | `T_degC` | `e_tool` (times 100, %) | one line per `dwell_fraction` (0 = 50 % triangle, the reference design) | comparison of the design tool's model with open measurements (Princeton MagNet, N87 toroid), 100 kHz, 0.146 T, zero DC bias |
-| 2 | DC bias is not in the model: the error grows with the bias field | `results/map_heldout_by_bias.csv` | `material == N87`, `model == M2`, `wclass == "triangular 50 %"`, `Bband == "0.03-0.1 T"`, `n >= 20` | `Hband` (A/m) | `median_e` (times 100, %) | one line per `T` (degC) | comparison with open measurements, held-out band 85 to 120 kHz |
-| 3 | iGSE falls behind the measured loss as the flux dwells | `results/map_heldout_by_waveform_T.csv` | `material == N87`, `model == M2`, `n >= 20`, `wclass` in "triangular 50 %" (dwell 0) and "trapezoidal dwell 0.2 / 0.4 / 0.6 / 0.8" | dwell fraction from `wclass` | `median_e` (times 100, %) | one line per `T` (degC) | comparison with open measurements, held-out band, zero bias, all flux amplitudes |
+| 2 | A DC field of 15 A/m raises the measured loss at the design point by {pct(min(e15) - 1, False)} to {pct(max(e15) - 1, False)} | `results/design_bias_sensitivity.csv` | `covered` true (only 15 A/m is; 30 and 45 A/m are not covered at the design flux and should be shown as such) | `T_degC` | `measured_ratio_to_zero_bias` (the model's value is 1 at every temperature) | one series, with the line at 1 for the model | open measurements (Princeton MagNet, N87 toroid) read at 100 kHz, 0.146 T, 50 % triangle |
 
-If only two figures are carried, take 1 and 2: the reference design has no dwell. The bar chart of the correction
-(`results/correction_heldout.csv`, columns `median_abs_e_uncorrected`, `median_abs_e_baseline`, `median_abs_e_corrected` by `region`
-for `material == N87`) can replace figure 3 where the page discusses the correction.
+The dwell figure and the bar chart of the correction are in the repository's `figures/` and are not carried by the page.
 """
     (T / "website" / "figures.md").write_text(figs)
