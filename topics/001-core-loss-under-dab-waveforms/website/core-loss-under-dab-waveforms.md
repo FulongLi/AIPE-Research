@@ -57,7 +57,7 @@ hardware_stage:
       inconclusive: "Measurement uncertainty above 6.8 W, the half-width of the band."
   - id: "H2"
     prediction: "The core loss at 25 °C is 1.87 times the loss at 90 °C, as the toroid data say; the tool's model gives 2.66."
-    quantity: "Ratio of core loss at 25 degC to core loss at 90 degC"
+    quantity: "Ratio of core loss at 25 °C to core loss at 90 °C"
     operating_point: "100 kHz, 0.146 T, 50 % triangular flux, no DC bias, core at 25 °C and at 90 °C"
     predicted:
       value: 1.87

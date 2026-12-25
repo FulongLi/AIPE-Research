@@ -770,7 +770,7 @@ one bobbin and a no-load test at room temperature. Measured results come back as
 for N87 between 90 and 100 degC, and for three-slope flux, would close two of the gaps.
 """
     (T / "website").mkdir(exist_ok=True)
-    (T / "website" / "core-loss-under-dab-waveforms.md").write_text("---\n" + y(front) + "---\n" + body.replace("degC", "°C"))
+    (T / "website" / "core-loss-under-dab-waveforms.md").write_text(("---\n" + y(front) + "---\n" + body).replace("degC", "°C"))
     figs = f"""# Figures for the website page of topic 001
 
 To be drawn by the website in its own style from the result files of this repository
