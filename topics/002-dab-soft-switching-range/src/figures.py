@@ -70,16 +70,16 @@ def fig_map():
         ax.set_xlabel("port power, kW")
         ax.set_title(f"{name}: soft-switched to the right of each line", color=TEXT)
     axes[0].set_ylabel("port-2 voltage, V")
-    axes[1].legend(loc="upper right", fontsize=7.5, facecolor="#fbfbf9", framealpha=0.9, frameon=True, edgecolor="#cccccc")
+    axes[0].legend(loc="lower right", fontsize=7.5, facecolor="#fbfbf9", framealpha=0.9, frameon=True, edgecolor="#cccccc")
     cb = fig.colorbar(im, ax=axes, fraction=0.025, pad=0.02, ticks=[0, 0.5, 1.0])
     cb.set_label("drain voltage at turn-on / bus voltage (C)")
     cb.ax.set_ylim(0, 1)
-    fig.suptitle(f"With the 200 ns dead time the leading bridge hard-switches below {float(b400['C_bridge1_W'])/1e3:.1f} kW at 400 V; "
+    fig.suptitle(f"With the 200 ns dead time the leading bridge hard-switches below {float(b400['C_bridge1_W'])/1e3:.1f} kW at 400 V;\n"
                  f"all eight switches are soft over {frac['C']:.0f} % of the plane, not the {frac['A']:.0f} % the current-direction rule gives",
                  color=TEXT, fontsize=10, x=0.01, ha="left")
     _caption(fig, "Model result (analysis with a time-domain solution of the dead-time interval; device capacitance law fitted to four "
                   "datasheet scalars per device). Power flow port 1 to port 2, 800 V port 1, 100 kHz. Not a measurement.")
-    fig.subplots_adjust(left=0.07, right=0.9, top=0.84, bottom=0.17, wspace=0.06)
+    fig.subplots_adjust(left=0.07, right=0.9, top=0.8, bottom=0.17, wspace=0.06)
     fig.savefig(FIG / "fig1_soft_switching_map.png", dpi=170)
     plt.close(fig)
 
@@ -96,7 +96,7 @@ def fig_dead_time():
     ax.plot(tds, [min(get(t, "boundary2_400V_W"), 10000) / 1e3 for t in tds], color=C4, marker="D", ms=4, ls="--", label="400 V bridge, port 2 at 400 V")
     ax.set_xlabel("dead time, ns"); ax.set_ylabel("lowest soft-switched power, kW"); ax.set_ylim(0, 10.3)
     ax.set_title("Boundary power against dead time (criterion C)", color=TEXT)
-    ax.legend(fontsize=7.5, loc="upper left")
+    ax.legend(fontsize=7.5, loc="center right", facecolor="#fbfbf9", framealpha=0.9, frameon=True, edgecolor="#cccccc")
     ax = axes[1]
     ax.plot(tds, [get(t, "soft_fraction_percent") for t in tds], color=C1, marker="o", ms=4)
     ax.set_xlabel("dead time, ns"); ax.set_ylabel("plane with all eight switches soft, %"); ax.set_ylim(0, 100)
@@ -105,11 +105,13 @@ def fig_dead_time():
     for (phi, w), col in zip(wav.items(), (C1, C2, C3)):
         ax.plot(w["t_ns"], np.array(w["u1_V"]), color=col, label=f"{w['p_link_W']/1e3:.1f} kW (commanded {phi}°)")
     ax.axvline(-100, color="#999999", lw=0.8); ax.axvline(100, color="#999999", lw=0.8)
-    ax.text(-97, -700, "gate off", fontsize=7.5, color=TEXT); ax.text(103, -700, "gate on", fontsize=7.5, color=TEXT)
+    ax.text(-97, 880, "gate off", fontsize=7.5, color=TEXT); ax.text(103, 880, "gate on", fontsize=7.5, color=TEXT)
+    ax.set_ylim(-850, 980)
     ax.set_xlim(-150, 300); ax.set_xlabel("time from the ideal switching instant, ns"); ax.set_ylabel("800 V bridge output voltage, V")
     ax.set_title("400 V: the current reverses inside the dead time\nand the bridge voltage falls back before gate-on", color=TEXT)
     ax.legend(fontsize=7.5, loc="lower right")
-    fig.suptitle("The dead time, not the capacitor charge, sets the boundary of this design: 200 ns is twice what the leading bridge tolerates at half load",
+    b200, b100 = get(200, "boundary1_400V_W") / 1e3, get(100, "boundary1_400V_W") / 1e3
+    fig.suptitle(f"The dead time sets the boundary of this design: at 400 V the leading bridge stays soft down to {b100:.1f} kW with 100 ns, only down to {b200:.1f} kW with 200 ns",
                  color=TEXT, fontsize=10, x=0.01, ha="left")
     _caption(fig, "Model result (criterion C). Sensitivity grid: port-2 voltage in 10 V steps, commanded phase shift in 0.5 degree steps. "
                   "A value of 10 kW means not soft-switched anywhere up to rated power. Not a measurement.")

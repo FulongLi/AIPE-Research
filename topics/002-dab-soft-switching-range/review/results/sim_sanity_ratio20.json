@@ -1,0 +1,134 @@
+{
+  "ngspice": "ngspice-42 : Circuit level simulation program",
+  "ideal_single_phase_shift": {
+    "what": "Output capacitance removed (1 pF linear per device left for conditioning), dead time 4 ns (gate ramps 2 ns), on-resistances 1 mOhm, series resistances 0.1 mOhm, magnetising inductance 1 H, 800 V / 400 V, 22.5 degrees",
+    "reference": "lossless single-phase-shift closed form P = V1 n V2 phi (pi - phi) / (pi w L); series current 100/7 A at the switching instant of bridge 1 (flat top of the current at matched voltages) and, in magnitude, at that of bridge 2; both sampled 3 ns before the ideal instant, where the outgoing devices are gated off, which for bridge 2 lies on the slope (V1 + n V2) / L and lowers the lossless value to the stated reference",
+    "p_reference_W": 10000.000000000002,
+    "p1_W": 10001.1860702633,
+    "p2_W": 9998.822925012708,
+    "p2_relative_error": -0.00011770749872941355,
+    "p1_relative_error": 0.00011860702632993103,
+    "series_current_at_bridge1_switching_A": 14.26246863428969,
+    "series_current_reference_bridge1_A": 14.285714285714286,
+    "current_relative_error_bridge1": -0.001627195599721798,
+    "series_current_magnitude_at_bridge2_sampling_A": 14.234214501906227,
+    "series_current_reference_bridge2_sampling_A": 14.14857142857143,
+    "current_relative_error_bridge2": 0.006053125134729109,
+    "tolerance": {
+      "power": 0.005,
+      "current_bridge1": 0.005,
+      "current_bridge2": 0.01,
+      "note": "bridge-2 tolerance is wider because the remaining 4 ns dead time moves the bridge-1 voltage edge by up to 3 ns, i.e. 0.14 A on that slope"
+    },
+    "pass": true,
+    "t_max_s": 1e-09,
+    "steady_state_stages": [
+      {
+        "stage": 0,
+        "cycles": 6,
+        "solver_variant": "as specified",
+        "il0_A": 14.285714285714286,
+        "im0_A": -0.0004999799999999999,
+        "mean_il_last_A": -0.024810306593505388,
+        "mean_im_last_A": -5.171419226268088e-07,
+        "max_vds_change_cycle_to_cycle_frac_of_bus": 2.282614448720355e-06,
+        "p2_change_cycle_to_cycle_W": -3.018127086925233,
+        "points_last_two_cycles": 20429
+      },
+      {
+        "stage": 1,
+        "cycles": 4,
+        "solver_variant": "as specified",
+        "il0_A": 14.290071306382966,
+        "im0_A": -0.0004989108930510863,
+        "mean_il_last_A": -0.01469656593924673,
+        "mean_im_last_A": 1.1324605058087165e-07,
+        "max_vds_change_cycle_to_cycle_frac_of_bus": 1.7254247163134284e-06,
+        "p2_change_cycle_to_cycle_W": -1.6466328589049226,
+        "points_last_two_cycles": 20171
+      },
+      {
+        "stage": 2,
+        "cycles": 4,
+        "solver_variant": "as specified",
+        "il0_A": 14.273973133664711,
+        "im0_A": -0.0004989415294504949,
+        "mean_il_last_A": -0.013733155865503163,
+        "mean_im_last_A": -9.626710206255546e-08,
+        "max_vds_change_cycle_to_cycle_frac_of_bus": 4.201998393682515e-09,
+        "p2_change_cycle_to_cycle_W": 0.5709735857853957,
+        "points_last_two_cycles": 20184
+      }
+    ]
+  },
+  "resonant_transition_constant_capacitance": {
+    "what": "u(t) - e = (V - e) cos(w0 t) - Z0 I0 sin(w0 t); L = 35 uH, C = Co(tr) of the primary device, V = 800 V, e = 700 V, I0 = 3 A, 0 to 150 ns",
+    "L_H": 3.5e-05,
+    "C_F": 1.36e-10,
+    "V_V": 800.0,
+    "e_V": 700.0,
+    "I0_A": 3.0,
+    "Z0_ohm": 507.29965619589234,
+    "w0_rad_s": 14494275.891311212,
+    "runs": [
+      {
+        "t_max_s": 1e-09,
+        "points": 160,
+        "max_abs_error_V": 0.10917811439890102,
+        "max_abs_error_fraction_of_V": 0.00013647264299862627,
+        "u_at_end_V": -610.0450838289098,
+        "u_reference_at_end_V": -609.9359057145109
+      },
+      {
+        "t_max_s": 5e-10,
+        "points": 309,
+        "max_abs_error_V": 0.027813486019113043,
+        "max_abs_error_fraction_of_V": 3.4766857523891304e-05,
+        "u_at_end_V": -609.96371920053,
+        "u_reference_at_end_V": -609.9359057145109
+      }
+    ],
+    "tolerance_fraction_of_V": 0.005,
+    "pass": true
+  },
+  "single_device_output_capacitance": {
+    "what": "Voltage ramp 0 -> V_hi in 1 us across one complete switch (gate off): integral of i dt and of v i dt from the simulated waveform against Co(tr) V, Co(er) V^2 / 2 and E_oss",
+    "tolerance": 0.01,
+    "devices": {
+      "primary": {
+        "device_id": "datasheet_wolfspeed_c4ms047120k",
+        "charge_to_range_C": 1.0856609110424245e-07,
+        "charge_reference_Co_tr_C": 1.088e-07,
+        "charge_relative_error": -0.002149897938948042,
+        "energy_to_range_J": 2.6560917745911072e-05,
+        "energy_reference_Co_er_J": 2.656e-05,
+        "energy_relative_error": 3.45536864108098e-05,
+        "energy_to_eoss_voltage_J": 3.700253565675719e-05,
+        "eoss_reference_J": 3.7e-05,
+        "eoss_relative_error": 6.853126370787166e-05,
+        "capacitance_near_coss_voltage_F": 5.701715018343139e-11,
+        "coss_reference_F": 5.7e-11,
+        "coss_relative_error": 0.00030088041107712016,
+        "pass": true
+      },
+      "secondary": {
+        "device_id": "datasheet_wolfspeed_c3m0025065k",
+        "charge_to_range_C": 1.357195964720867e-07,
+        "charge_reference_Co_tr_C": 1.36e-07,
+        "charge_relative_error": -0.002061790646421202,
+        "energy_to_range_J": 1.8879806896443366e-05,
+        "energy_reference_Co_er_J": 1.8880000000000002e-05,
+        "energy_relative_error": -1.0227942618512564e-05,
+        "energy_to_eoss_voltage_J": 3.7000643324765426e-05,
+        "eoss_reference_J": 3.7e-05,
+        "eoss_relative_error": 1.7387155822445877e-05,
+        "capacitance_near_coss_voltage_F": 1.7802748627802255e-10,
+        "coss_reference_F": 1.78e-10,
+        "coss_relative_error": 0.00015441729226139955,
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "pass": true
+}

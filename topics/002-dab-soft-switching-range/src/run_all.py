@@ -159,8 +159,9 @@ def level2_anchor(out: Path, phis=(22.5, 10.0, 8.0, 5.0)):
                 v = {}
                 for sw in ("S1", "S5"):
                     g = f["channels"][f"g_{sw}"][:]
-                    k = np.where((g[1:] >= 9.0) & (g[:-1] < 9.0))[0][-1]     # switch model conducts above Vt + Vh = 9 V
-                    v[sw] = float(f["channels"][f"v_ds_{sw}"][k])
+                    k = np.where((g[1:] >= 7.5) & (g[:-1] < 7.5))[0][-1]     # last gate rise through 7.5 V
+                    w = (t >= t[k] - 30e-9) & (t <= t[k])
+                    v[sw] = float(np.max(f["channels"][f"v_ds_{sw}"][:][w]))  # value just before the channel conducts
             summ = json.loads((rd / "summary.json").read_text())
             tool_reading = {sw["id"]: sw["v_ds_before_turn_on"]["values_V"][-1] for sw in summ["switches"] if sw["id"] in ("S1", "S5")}
             rows.append({"phi_deg": phi, "max_step_fraction": frac, "vds_S1_V": v["S1"], "vds_S5_V": v["S5"],
@@ -178,9 +179,10 @@ def level2_anchor(out: Path, phis=(22.5, 10.0, 8.0, 5.0)):
     shutil.rmtree(work)
     return {"status": "run", "circuit": "aipe-electrical v0.6.0 dab-sim Level 2, linear 187 pF per device, L_m 1 mH, "
             "stiff ports, losses as in the reference Level 2 spec; ngspice",
-            "reading": "v_ds of the incoming device at the last sample before its gate reaches the switch model's "
-                       "turn-on level (9 V); the tool's own summary value is sampled at the 7.5 V crossing, "
-                       "after conduction has begun, and is listed for comparison",
+            "reading": "largest v_ds of the incoming device in the 30 ns before its gate crosses 7.5 V, i.e. the value "
+                       "just before the channel conducts (the gate ramp of that circuit is 20 ns long); the tool's own "
+                       "summary value is sampled at the 7.5 V crossing, after conduction has begun, and is listed for "
+                       "comparison",
             "rows": rows, "max_difference_over_bus_bridge1": d1, "max_difference_over_bus_bridge2": d2,
             "time_step_halving_max_change_over_bus": step, "tolerance": 0.05, "pass": d1 < 0.05 and d2 < 0.05}
 
@@ -345,6 +347,8 @@ def main():
         ("corner_high", {"qscale": 1.2, "td": 220e-9, "L": 35e-6 * 1.05, "c_node": 100e-12}),
         ("corner_mixed_a", {"qscale": 1.2, "td": 180e-9, "L": 35e-6 * 0.95, "c_node": 100e-12}),
         ("corner_mixed_b", {"qscale": 0.8, "td": 220e-9, "L": 35e-6 * 1.05}),
+        ("corner_mixed_c", {"qscale": 0.8, "td": 220e-9, "L": 35e-6 * 0.95}),
+        ("corner_mixed_d", {"qscale": 1.2, "td": 180e-9, "L": 35e-6 * 1.05, "c_node": 100e-12}),
     ] + [(f"form={f}", {"form": f}) for f in FORMS if f != NOMINAL_FORM]
     sens_rows, by_name = [], {}
     for name, cfg in sens + unc:
@@ -378,7 +382,7 @@ def main():
                          "low_at": lo_n, "high_at": hi_n,
                          "largest_single_factor": max((n for n in names if not n.startswith("corner") and n != "baseline"),
                                                       key=lambda n: abs(vals[n] - vals["baseline"]) if math.isfinite(vals[n]) else 1e99)}
-        jdump(out / "uncertainty.json", {"method": "one factor at a time and four combined corners; band is the "
+        jdump(out / "uncertainty.json", {"method": "one factor at a time and six combined corners; band is the "
               "envelope of all runs", "factors": [n for n, _ in unc], "band": band,
               "note": "sensitivity grid: port-2 voltage step 10 V, commanded phase shift step 0.5 degree; the baseline here is on that grid"})
 
@@ -480,6 +484,9 @@ def main():
         r = subprocess.run(cmd, cwd=TOPIC, capture_output=True, text=True)
         (out / "run_log_circuit.txt").write_text(r.stdout[-20000:] + "\n--- stderr ---\n" + r.stderr[-5000:])
     if not args.subset:
+        log("hardware-stage predictions with bands")
+        import hardware_predictions
+        hardware_predictions.main(args.jobs)
         import compare
         compare.main()
         import figures

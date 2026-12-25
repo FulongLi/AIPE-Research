@@ -1,0 +1,109 @@
+{
+ "what": "Checker's closed-form values; evidence type: analysis",
+ "device_scalars_origin": "file device_scalars_checker.json",
+ "parameters": {
+  "V1": 800.0,
+  "n": 2.0,
+  "L": 3.5e-05,
+  "Lm": 0.00518,
+  "f": 100000.0
+ },
+ "note": "Eoss and Qoss at 800 V (bridge 1) and 400 V (bridge 2) are the database scalars; at other port-2 voltages they come from the checker's capacitance law (ratio 8).",
+ "boundaries_W": {
+  "350V": {
+   "A": {
+    "bridge1": null,
+    "bridge2": 4479.875251095693
+   },
+   "B1": {
+    "bridge1": null,
+    "bridge2": 5611.750781593817
+   },
+   "B2": {
+    "bridge1": null,
+    "bridge2": 4479.875251095693
+   }
+  },
+  "375V": {
+   "A": {
+    "bridge1": null,
+    "bridge2": 2339.496710075665
+   },
+   "B1": {
+    "bridge1": null,
+    "bridge2": 3711.257875585842
+   },
+   "B2": {
+    "bridge1": null,
+    "bridge2": 2339.496710075665
+   }
+  },
+  "400V": {
+   "A": {
+    "bridge1": null,
+    "bridge2": null
+   },
+   "B1": {
+    "bridge1": 1928.6327556698363,
+    "bridge2": 1332.9859253023774
+   },
+   "B2": {
+    "bridge1": 2453.531547159341,
+    "bridge2": null
+   }
+  },
+  "425V": {
+   "A": {
+    "bridge1": 2773.109243697253,
+    "bridge2": null
+   },
+   "B1": {
+    "bridge1": 4588.293013739688,
+    "bridge2": null
+   },
+   "B2": {
+    "bridge1": 5151.305435614314,
+    "bridge2": null
+   }
+  },
+  "450V": {
+   "A": {
+    "bridge1": 5396.825396825398,
+    "bridge2": null
+   },
+   "B1": {
+    "bridge1": 7111.165624087483,
+    "bridge2": null
+   },
+   "B2": {
+    "bridge1": 7706.0548024776035,
+    "bridge2": null
+   }
+  }
+ },
+ "minimum_currents_A": {
+  "B1_bridge1": 2.4639109445873126,
+  "B1_bridge2_at_400V": 2.0773609632003214,
+  "B2_bridge1_at_400V": 3.1539544339493193,
+  "magnetising_peak_at_400V": 0.38610038610038616
+ },
+ "plane_fraction_all_eight_soft_pct": {
+  "A": 75.49030665313232,
+  "B1": 59.39822299083925,
+  "B2": 61.86949384062058
+ },
+ "plane_grid": {
+  "power_points": 397,
+  "voltage_points": 201
+ },
+ "turn_on_loss": {
+  "fully_hard_bridge1_W": 34.815999999999995,
+  "fully_hard_bridge1_as_4fQV_W": 34.81599999999999,
+  "fully_hard_bridge2_at_350V_W": 17.7044141515396,
+  "fully_hard_bridge2_at_400V_W": 21.759999999999977,
+  "bridge1_at_635V_W": 15.77539901566851,
+  "bridge1_at_690V_W": 19.296741377754188,
+  "bridge1_at_757V_W": 25.598548156277193,
+  "bridge1_at_656.4V_W": 17.046865621957455
+ }
+}

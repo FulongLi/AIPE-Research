@@ -25,12 +25,12 @@ def main():
     pred = {(float(r["v2_V"]), float(r["phi_cmd_deg"])): r for r in _read(RESULTS / "grid_prediction.csv")}
     rows = []
     for r in _read(sim_path):
-        key = (float(r["v2"]), float(r["phi_cmd_deg"]))
+        key = (float(r["v2_V"]), float(r["phi_deg"]))
         p = pred[key]
         rows.append({"v2_V": key[0], "phi_cmd_deg": key[1],
                      "p_model_W": float(p["p_link_W"]), "p1_circuit_W": float(r["p1_W"]), "p2_circuit_W": float(r["p2_W"]),
-                     "vds1_model_V": float(p["vds_on_bridge1_V"]), "vds1_circuit_V": float(r["vds_on_bridge1_max_V"]),
-                     "vds2_model_V": float(p["vds_on_bridge2_V"]), "vds2_circuit_V": float(r["vds_on_bridge2_max_V"])})
+                     "vds1_model_V": float(p["vds_on_bridge1_V"]), "vds1_circuit_V": max(float(r["vds_on_max_b1_V"]), 0.0),
+                     "vds2_model_V": float(p["vds_on_bridge2_V"]), "vds2_circuit_V": max(float(r["vds_on_max_b2_V"]), 0.0)})
     for r in rows:
         r["d_vds1_over_bus"] = (r["vds1_model_V"] - r["vds1_circuit_V"]) / 800.0
         r["d_vds2_over_bus"] = (r["vds2_model_V"] - r["vds2_circuit_V"]) / r["v2_V"]

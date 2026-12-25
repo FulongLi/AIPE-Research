@@ -1,0 +1,120 @@
+{
+ "database_tag": "v3.6.0",
+ "law": "C(v) = cj0/(1+v/vj)^m + clin",
+ "devices": {
+  "bridge1": {
+   "part": "C4MS047120K",
+   "record": "datasheet_wolfspeed_c4ms047120k",
+   "forms": {
+    "junction_plus_constant": {
+     "parameters": {
+      "cj0": 5.82006911866506e-10,
+      "vj": 325.1997800649027,
+      "m": 3.8038520034970276,
+      "clin": 5.421977662861496e-11
+     },
+     "relative_deviation_from_scalars": {
+      "coss": 6.661338147750939e-16,
+      "eoss": 2.220446049250313e-16,
+      "co_er": 2.220446049250313e-16,
+      "co_tr": 0.0
+     },
+     "charge_at_nominal_bus_C": 1.088e-07,
+     "stored_energy_at_nominal_bus_J": 2.6560000000000007e-05,
+     "nominal_bus_V": 800.0
+    },
+    "sqrt_plus_constant": {
+     "parameters": {
+      "cj0": 2.77880318925366e-09,
+      "vj": 0.5000000000000001,
+      "m": 0.5,
+      "clin": 8.85267972292484e-29
+     },
+     "relative_deviation_from_scalars": {
+      "coss": 0.08983158093671872,
+      "eoss": 0.11875131990506005,
+      "co_er": 0.11497336462714447,
+      "co_tr": -0.0036024448979427026
+     },
+     "charge_at_nominal_bus_C": 1.0840805399510383e-07,
+     "stored_energy_at_nominal_bus_J": 2.9613692564496958e-05,
+     "nominal_bus_V": 800.0
+    },
+    "junction_only": {
+     "parameters": {
+      "cj0": 3.930008484694518e-09,
+      "vj": 0.5000000000000001,
+      "m": 0.5625934782056875,
+      "clin": 0.0
+     },
+     "relative_deviation_from_scalars": {
+      "coss": -0.04223590878027694,
+      "eoss": 0.025865246595321745,
+      "co_er": 0.03674300698603039,
+      "co_tr": -0.00024181124230127082
+     },
+     "charge_at_nominal_bus_C": 1.0877369093683762e-07,
+     "stored_energy_at_nominal_bus_J": 2.7535894265548965e-05,
+     "nominal_bus_V": 800.0
+    }
+   }
+  },
+  "bridge2": {
+   "part": "C3M0025065K",
+   "record": "datasheet_wolfspeed_c3m0025065k",
+   "forms": {
+    "junction_plus_constant": {
+     "parameters": {
+      "cj0": 1.1349275542452573e-09,
+      "vj": 138.31605528871978,
+      "m": 3.237439206770892,
+      "clin": 1.7298636288070622e-10
+     },
+     "relative_deviation_from_scalars": {
+      "coss": 2.220446049250313e-16,
+      "eoss": 2.220446049250313e-16,
+      "co_er": 0.0,
+      "co_tr": 0.0
+     },
+     "charge_at_nominal_bus_C": 1.36e-07,
+     "stored_energy_at_nominal_bus_J": 1.8880000000000002e-05,
+     "nominal_bus_V": 400.0
+    },
+    "sqrt_plus_constant": {
+     "parameters": {
+      "cj0": 4.296140700824165e-09,
+      "vj": 0.5000000000000001,
+      "m": 0.5,
+      "clin": 4.660381278679737e-11
+     },
+     "relative_deviation_from_scalars": {
+      "coss": -0.041735561660783405,
+      "eoss": 0.030200684099382924,
+      "co_er": 0.0540832354039229,
+      "co_tr": -0.0004815047749882062
+     },
+     "charge_at_nominal_bus_C": 1.3593451535060162e-07,
+     "stored_energy_at_nominal_bus_J": 1.9901091484426068e-05,
+     "nominal_bus_V": 400.0
+    },
+    "junction_only": {
+     "parameters": {
+      "cj0": 3.4701313317998456e-09,
+      "vj": 0.5000000000000001,
+      "m": 0.42794736919178733,
+      "clin": 0.0
+     },
+     "relative_deviation_from_scalars": {
+      "coss": -0.06234390514790722,
+      "eoss": 0.032373602661993184,
+      "co_er": 0.06907504301734946,
+      "co_tr": -0.0004883476324336611
+     },
+     "charge_at_nominal_bus_C": 1.3593358472198902e-07,
+     "stored_energy_at_nominal_bus_J": 2.018413681216756e-05,
+     "nominal_bus_V": 400.0
+    }
+   }
+  }
+ }
+}

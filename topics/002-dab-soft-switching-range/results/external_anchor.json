@@ -1,0 +1,118 @@
+{
+ "statement": "the fact sheet of the published design (AIPE-Workflows v0.5.1, examples/dab-10kw/references/tida-010054-fact-sheet.md) states that at 800 V, 450 V and 6.5 A the port-2 bridge hard-switches under single phase shift; a statement by its publisher, not a measurement of AIPE",
+ "parameters": "turns ratio 1.6, 35 uH, 200 ns, magnetising inductance 720 uH (placement not stated), 100 kHz",
+ "capacitance": "the database holds no capacitance scalars for the published design's port-2 device, so the capacitances of the AIPE design's devices are used, scaled by 0.5, 1 and 2",
+ "power_W": 2925.0,
+ "cases": [
+  {
+   "magnetising_H": null,
+   "magnetising_side": null,
+   "charge_scale": 0.5,
+   "phi_cmd_deg": -0.3496578356527136,
+   "vds_on_bridge2_V": 450.0,
+   "vds_on_bridge2_over_bus": 1.0,
+   "diode_conducting_at_turn_on": true,
+   "vds_on_bridge1_V": 0.0,
+   "criterion_C_says_bridge2_hard": true,
+   "criterion_A_says_bridge2_hard": true
+  },
+  {
+   "magnetising_H": null,
+   "magnetising_side": null,
+   "charge_scale": 1.0,
+   "phi_cmd_deg": -0.14137199572695894,
+   "vds_on_bridge2_V": 450.0,
+   "vds_on_bridge2_over_bus": 1.0,
+   "diode_conducting_at_turn_on": true,
+   "vds_on_bridge1_V": 0.0,
+   "criterion_C_says_bridge2_hard": true,
+   "criterion_A_says_bridge2_hard": true
+  },
+  {
+   "magnetising_H": null,
+   "magnetising_side": null,
+   "charge_scale": 2.0,
+   "phi_cmd_deg": 0.28021991931675994,
+   "vds_on_bridge2_V": 450.0,
+   "vds_on_bridge2_over_bus": 1.0,
+   "diode_conducting_at_turn_on": true,
+   "vds_on_bridge1_V": 0.0,
+   "criterion_C_says_bridge2_hard": true,
+   "criterion_A_says_bridge2_hard": true
+  },
+  {
+   "magnetising_H": 0.00072,
+   "magnetising_side": 2,
+   "charge_scale": 0.5,
+   "phi_cmd_deg": -0.33166089188546516,
+   "vds_on_bridge2_V": 418.01725564423964,
+   "vds_on_bridge2_over_bus": 0.928927234764977,
+   "diode_conducting_at_turn_on": false,
+   "vds_on_bridge1_V": 0.0,
+   "criterion_C_says_bridge2_hard": true,
+   "criterion_A_says_bridge2_hard": false
+  },
+  {
+   "magnetising_H": 0.00072,
+   "magnetising_side": 2,
+   "charge_scale": 1.0,
+   "phi_cmd_deg": -0.1332881077133693,
+   "vds_on_bridge2_V": 436.1527919553027,
+   "vds_on_bridge2_over_bus": 0.9692284265673393,
+   "diode_conducting_at_turn_on": false,
+   "vds_on_bridge1_V": 0.0,
+   "criterion_C_says_bridge2_hard": true,
+   "criterion_A_says_bridge2_hard": false
+  },
+  {
+   "magnetising_H": 0.00072,
+   "magnetising_side": 2,
+   "charge_scale": 2.0,
+   "phi_cmd_deg": 0.28407675198236587,
+   "vds_on_bridge2_V": 443.51447639459457,
+   "vds_on_bridge2_over_bus": 0.9855877253213212,
+   "diode_conducting_at_turn_on": false,
+   "vds_on_bridge1_V": 0.0,
+   "criterion_C_says_bridge2_hard": true,
+   "criterion_A_says_bridge2_hard": false
+  },
+  {
+   "magnetising_H": 0.00072,
+   "magnetising_side": 1,
+   "charge_scale": 0.5,
+   "phi_cmd_deg": -0.39657683207142236,
+   "vds_on_bridge2_V": 450.0,
+   "vds_on_bridge2_over_bus": 1.0,
+   "diode_conducting_at_turn_on": true,
+   "vds_on_bridge1_V": 0.0,
+   "criterion_C_says_bridge2_hard": true,
+   "criterion_A_says_bridge2_hard": true
+  },
+  {
+   "magnetising_H": 0.00072,
+   "magnetising_side": 1,
+   "charge_scale": 1.0,
+   "phi_cmd_deg": -0.23597996060765122,
+   "vds_on_bridge2_V": 450.0,
+   "vds_on_bridge2_over_bus": 1.0,
+   "diode_conducting_at_turn_on": true,
+   "vds_on_bridge1_V": 0.0,
+   "criterion_C_says_bridge2_hard": true,
+   "criterion_A_says_bridge2_hard": true
+  },
+  {
+   "magnetising_H": 0.00072,
+   "magnetising_side": 1,
+   "charge_scale": 2.0,
+   "phi_cmd_deg": 0.08774813973118568,
+   "vds_on_bridge2_V": 450.0,
+   "vds_on_bridge2_over_bus": 1.0,
+   "diode_conducting_at_turn_on": true,
+   "vds_on_bridge1_V": 0.0,
+   "criterion_C_says_bridge2_hard": true,
+   "criterion_A_says_bridge2_hard": true
+  }
+ ],
+ "agrees_with_statement_in_cases": 9,
+ "cases_total": 9
+}
