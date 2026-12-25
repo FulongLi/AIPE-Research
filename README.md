@@ -15,7 +15,7 @@ evidence this repository holds for them.
 
 | No. | Topic | Question | State |
 | --- | --- | --- | --- |
-| 001 | [Core loss under dual-active-bridge flux waveforms](topics/001-core-loss-under-dab-waveforms/) | How far are the core-loss models used in design from measured loss under the flux waveforms a dual active bridge produces, and does the error move the design? | started |
+| 001 | [Core loss under dual-active-bridge flux waveforms](topics/001-core-loss-under-dab-waveforms/) | How far are the core-loss models used in design from measured loss under the flux waveforms a dual active bridge produces, and does the error move the design? | software stage complete, hardware open. Compared with open measurements (one toroid per material): the error does not move the reference design at 90 °C; the model reads 38 % high on a cold core and has no term for DC bias. |
 | 002 | [Soft-switching range of the 10 kW dual active bridge](topics/002-dab-soft-switching-range/) | Where does each bridge lose zero-voltage switching once output-capacitance charge and dead time are counted, and how far is that from the current-direction condition? | started |
 
 ## How a topic is laid out
