@@ -260,4 +260,44 @@ comparison within it, the topic is closed as inconclusive and says why.
 
 ## Deviations
 
-None.
+2026-12-25, all recorded after the first full run and before the topic page:
+
+1. Power axis. Under criterion C the power at a commanded phase shift departs
+   strongly from the lossless value wherever a bridge is hard-switched (the
+   effective phase shifts by up to the dead time), and forward power is reached
+   at negative commanded phase shifts at 350 V. The commanded phase shift is
+   therefore swept from -34 degrees to +34 degrees (sensitivities: -16 to +45
+   degrees in 0.5 degree steps) and results are mapped to the transferred
+   power (mean of bridge voltage times bridge current). Where the power does
+   not move with the commanded phase shift, the first phase shift that reaches
+   a power is used.
+2. Loss where a body diode still conducts at turn-on. The database tool
+   evaluates its turn-on energy only for events that its input marks hard by
+   current direction. At those points the tool's own turn-on loss is kept and
+   no loss is added. Where criterion C finds a conducting diode but the tool's
+   input marks the event soft, the capacitive balance is used and is a lower
+   bound.
+3. Efficiency. The series inductor has no design in the reference design, so
+   its loss is not in the estimate; the transformer loss is the reference
+   design's recorded value with the copper part scaled by the square of the
+   current. At 450 V the tool extrapolates the manufacturer model of the 650 V
+   part beyond its 400 V envelope (flagged per row).
+4. Sanity anchor 3. The summary value of the tool's Level 2 circuit is sampled
+   after the channel has begun to conduct and cannot serve; the drain-source
+   voltage is read from that circuit's waveform instead (largest value in the
+   30 ns before the gate crosses 7.5 V).
+5. Sanity anchor 2 is evaluated for the other bridge held at the voltage the
+   transition starts from; the closed form is the pre-registered one with that
+   value of e.
+6. Uncertainty band. One factor at a time and six combined corners instead of
+   a full factorial. The first full run had four corners; two were added after
+   it showed that the extremes lie at mixed corners (high charge with short
+   dead time, and the reverse). The band reported is the wider one.
+7. External anchor. The database holds no capacitance scalars for the
+   published design's port-2 device; the AIPE design's capacitances scaled by
+   0.5, 1 and 2 stand in, and the magnetising inductance is tried on either
+   side and absent.
+8. The reverse power direction is reported as boundaries of criterion C only
+   (no separate sensitivities or loss table).
+9. The checker's circuit uses a 2 ns gate ramp, so its interval between the
+   end of turn-off and the start of turn-on is 198 ns.
