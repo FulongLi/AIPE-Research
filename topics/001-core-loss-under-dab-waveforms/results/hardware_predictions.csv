@@ -1,0 +1,6 @@
+id,quantity,operating_point,unit,predicted,band_low,band_high,igse_shipped,igse_inside_band,band_dominated_by
+H1,core loss,"100 kHz, 0.146 T, 50 % triangle, zero bias, core at 25 degC",W,33.916,27.133,40.699,46.62,False,"transfer from the toroid specimen of the table to the E core (shape, lot); assumed, not derived"
+H2,ratio of core loss at 25 degC to core loss at 90 degC,"100 kHz, 0.146 T, 50 % triangle, zero bias",1,1.8676,1.6808,2.0544,2.6558,False,temperature non-uniformity of a large core and lot variation of the temperature of minimum loss; assumed
+H3,core loss,"100 kHz, 0.146 T, 50 % triangle, zero bias, core at 90 degC",W,18.16,14.528,21.792,17.554,True,"transfer from the toroid specimen of the table to the E core (shape, lot); assumed, not derived"
+H4,ratio of core loss with 15 A/m DC field in the ferrite to core loss without,"100 kHz, 0.146 T, 50 % triangle, core at 25 degC",1,1.2,1.128,1.272,1,False,knowledge of the DC field inside the ferrite of a mated E core (residual gap); assumed
+H5,ratio of core loss with flat dwell fraction 0.2 to core loss of the triangle of equal amplitude,"100 kHz, 0.146 T, zero bias, core at 90 degC",1,1.3435,1.2763,1.4107,1.2368,False,lot variation of the relaxation behaviour; assumed

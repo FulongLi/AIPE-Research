@@ -1,0 +1,1003 @@
+{
+ "comparisons": {
+  "A_100degC_as_published": {
+   "difference": {
+    "at_estimated_temperatures": {
+     "core_K_measured": 344.1783331610916,
+     "core_K_tool": 347.70349625053257,
+     "core_loss_change": -0.16260917787843543,
+     "core_loss_measured_W": 17.71146172264296,
+     "core_loss_tool_W": 21.15077124653723,
+     "total_loss_change": -0.0816834931320235,
+     "total_loss_measured_W": 33.90024802224658,
+     "total_loss_tool_W": 36.91564702225298
+    },
+    "core_changed": false,
+    "core_loss_change": -0.1750587690698835,
+    "difference_of_core_loss_resolved_by_reference": true,
+    "hotspot_rise_change_K": -1.8987571477839538,
+    "reference_covered_at_selected_point": true,
+    "reference_rms_ln_scatter_at_selected_point": 0.01240322678964326,
+    "selected_infeasible": false,
+    "tool_design_repriced_with_measured_loss": {
+     "arrangement": "P-S-P",
+     "copper_loss_W": 15.771460596997793,
+     "core_K": 346.3440663464843,
+     "core_loss_W": 18.1549913917235,
+     "core_name": "E 70/33/32",
+     "core_volume_m3": 0.00010200000000000001,
+     "feasible": true,
+     "flux_density_peak_T": 0.14641288433382138,
+     "id": "E70/33/32|N87|20:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+     "loss_density_W_per_m3": 177990.1116835637,
+     "temperature_rise_K": 62.32649222057188,
+     "total_loss_W": 33.92645198872129,
+     "turns": {
+      "primary": 20,
+      "secondary": 10
+     }
+    },
+    "total_loss_change": -0.08398822694984986,
+    "total_loss_change_used_for_verdict": 0.08398822694984986,
+    "turns_changed": true
+   },
+   "measured": {
+    "at_estimated_temperatures": {
+     "core_W": 17.71146172264296,
+     "total_W": 33.90024802224658,
+     "windings_W": {
+      "primary": 9.6836480255838,
+      "secondary": 6.5051382740198225
+     }
+    },
+    "candidate_counts": {
+     "evaluated": 33,
+     "feasible": 9,
+     "infeasible": 24
+    },
+    "core_K_selected": 344.1783331610916,
+    "loss_source": "measured-table reference R",
+    "magnetising": {
+     "current_peak_A": 0.46354880565318324,
+     "effective_permeability": 1698.4455958549222,
+     "inductance_H": 0.004314540293511952
+    },
+    "ranking": [
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 16.18937571343248,
+      "core_K": 344.1783331610916,
+      "core_loss_W": 15.784320214447943,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.13944084222268702,
+      "id": "E70/33/32|N87|21:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 154748.23739654844,
+      "temperature_rise_K": 61.05416424830747,
+      "total_loss_W": 31.97369592788042,
+      "turns": {
+       "primary": 21,
+       "secondary": 10
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 13.533787727425072,
+      "core_K": null,
+      "core_loss_W": 19.72189464339318,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.13736263736263737,
+      "id": "PM87/70|N87|16:8|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 148284.92213077578,
+      "temperature_rise_K": 22.81476010803061,
+      "total_loss_W": 33.25568237081825,
+      "turns": {
+       "primary": 16,
+       "secondary": 8
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 15.771460596997793,
+      "core_K": 346.3440663464843,
+      "core_loss_W": 18.1549913917235,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.14641288433382138,
+      "id": "E70/33/32|N87|20:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 177990.1116835637,
+      "temperature_rise_K": 62.32649222057188,
+      "total_loss_W": 33.92645198872129,
+      "turns": {
+       "primary": 20,
+       "secondary": 10
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 15.265133229726288,
+      "core_K": 349.3424657308762,
+      "core_loss_W": 21.012394650725255,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.15411882561454882,
+      "id": "E70/33/32|N87|19:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 206003.8691247574,
+      "temperature_rise_K": 62.912260096822365,
+      "total_loss_W": 36.277527880451544,
+      "turns": {
+       "primary": 19,
+       "secondary": 10
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 15.793934205730707,
+      "core_K": 354.0884419664852,
+      "core_loss_W": 21.425473313244492,
+      "core_name": "E 65/32/27",
+      "core_volume_m3": 7.865e-05,
+      "feasible": true,
+      "flux_density_peak_T": 0.16992353440951574,
+      "id": "E65/32/27|N87|22:11|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 272415.4267418244,
+      "temperature_rise_K": 64.51092981171877,
+      "total_loss_W": 37.2194075189752,
+      "turns": {
+       "primary": 22,
+       "secondary": 11
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 14.194314537298013,
+      "core_K": 352.74330819686026,
+      "core_loss_W": 24.526026591197578,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.16268098259313488,
+      "id": "E70/33/32|N87|18:9|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 240451.2410901723,
+      "temperature_rise_K": 65.27184324646396,
+      "total_loss_W": 38.72034112849559,
+      "turns": {
+       "primary": 18,
+       "secondary": 9
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 11.842064261496947,
+      "core_K": null,
+      "core_loss_W": 28.875704530268713,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.15698587127158556,
+      "id": "PM87/70|N87|14:7|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 217110.56037796024,
+      "temperature_rise_K": 27.834784163726056,
+      "total_loss_W": 40.717768791765664,
+      "turns": {
+       "primary": 14,
+       "secondary": 7
+      }
+     },
+     {
+      "arrangement": "P-S",
+      "copper_loss_W": 21.07552349196414,
+      "core_K": null,
+      "core_loss_W": 19.72189464339318,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.13736263736263737,
+      "id": "PM87/70|N87|16:8|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S",
+      "loss_density_W_per_m3": 148284.92213077578,
+      "temperature_rise_K": 27.888169343189475,
+      "total_loss_W": 40.79741813535732,
+      "turns": {
+       "primary": 16,
+       "secondary": 8
+      }
+     },
+     {
+      "arrangement": "P-S",
+      "copper_loss_W": 18.441083055468596,
+      "core_K": null,
+      "core_loss_W": 28.875704530268713,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.15698587127158556,
+      "id": "PM87/70|N87|14:7|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S",
+      "loss_density_W_per_m3": 217110.56037796024,
+      "temperature_rise_K": 32.24346593515645,
+      "total_loss_W": 47.31678758573731,
+      "turns": {
+       "primary": 14,
+       "secondary": 7
+      }
+     }
+    ],
+    "reference_notes": [
+     "some evaluations asked for 90 to 110 degC, outside the measured range; the value at the nearest measured temperature was used for them (see core_K of each candidate)"
+    ],
+    "selected": {
+     "arrangement": "P-S-P",
+     "copper_loss_W": 16.18937571343248,
+     "core_loss_W": 15.784320214447943,
+     "core_name": "E 70/33/32",
+     "core_volume_m3": 0.00010200000000000001,
+     "feasible": true,
+     "flux_density_peak_T": 0.13944084222268702,
+     "id": "E70/33/32|N87|21:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+     "loss_density_W_per_m3": 154748.23739654844,
+     "temperature_rise_K": 61.05416424830747,
+     "total_loss_W": 31.97369592788042,
+     "turns": {
+      "primary": 21,
+      "secondary": 10
+     }
+    },
+    "temperature_K": 373.15,
+    "tool_warnings": [
+     "code='core_loss_model' message='temperature 100 degC is outside the measured range: value at the nearest measured temperature used' severity='warning'"
+    ],
+    "v2_V": 400.0
+   },
+   "tool": {
+    "at_estimated_temperatures": {
+     "core_W": 21.15077124653723,
+     "total_W": 36.91564702225298,
+     "windings_W": {
+      "primary": 9.275568015082479,
+      "secondary": 6.489307760633274
+     }
+    },
+    "candidate_counts": {
+     "evaluated": 35,
+     "feasible": 12,
+     "infeasible": 23
+    },
+    "core_K_selected": 347.70349625053257,
+    "loss_source": "tool iGSE (shipped sets)",
+    "magnetising": {
+     "current_peak_A": 0.5110625582326345,
+     "effective_permeability": 1698.4455958549222,
+     "inductance_H": 0.003913415232210388
+    },
+    "ranking": [
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 15.771460596997793,
+      "core_K": 347.70349625053257,
+      "core_loss_W": 19.133872356763174,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.14641288433382138,
+      "id": "E70/33/32|N87|20:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 187586.983889835,
+      "temperature_rise_K": 62.952921396091426,
+      "total_loss_W": 34.90533295376097,
+      "turns": {
+       "primary": 20,
+       "secondary": 10
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 15.793934205730707,
+      "core_K": 354.0823078744953,
+      "core_loss_W": 19.686227012649372,
+      "core_name": "E 65/32/27",
+      "core_volume_m3": 7.865e-05,
+      "feasible": true,
+      "flux_density_peak_T": 0.16992353440951574,
+      "id": "E65/32/27|N87|22:11|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 250301.6784825095,
+      "temperature_rise_K": 64.50871532230485,
+      "total_loss_W": 35.480161218380076,
+      "turns": {
+       "primary": 22,
+       "secondary": 11
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 13.533787727425072,
+      "core_K": null,
+      "core_loss_W": 22.04876684701864,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.13736263736263737,
+      "id": "PM87/70|N87|16:8|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 165780.201857283,
+      "temperature_rise_K": 24.384120558416498,
+      "total_loss_W": 35.58255457444371,
+      "turns": {
+       "primary": 16,
+       "secondary": 8
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 14.732640942657927,
+      "core_K": 356.8752910299713,
+      "core_loss_W": 21.542316738091074,
+      "core_name": "E 65/32/27",
+      "core_volume_m3": 7.865e-05,
+      "feasible": true,
+      "flux_density_peak_T": 0.1780151312861593,
+      "id": "E65/32/27|N87|21:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 273901.0392637136,
+      "temperature_rise_K": 65.84231906135432,
+      "total_loss_W": 36.274957680749,
+      "turns": {
+       "primary": 21,
+       "secondary": 10
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 15.265133229726288,
+      "core_K": 350.3278237006331,
+      "core_loss_W": 21.13234993792576,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.15411882561454882,
+      "id": "E70/33/32|N87|19:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 207179.9013522133,
+      "temperature_rise_K": 63.37296298282638,
+      "total_loss_W": 36.39748316765205,
+      "turns": {
+       "primary": 19,
+       "secondary": 10
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 14.194314537298013,
+      "core_K": 353.12453025750654,
+      "core_loss_W": 23.465292931767962,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.16268098259313488,
+      "id": "E70/33/32|N87|18:9|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 230051.89148792118,
+      "temperature_rise_K": 65.44773680828047,
+      "total_loss_W": 37.659607469065975,
+      "turns": {
+       "primary": 18,
+       "secondary": 9
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 11.842064261496947,
+      "core_K": null,
+      "core_loss_W": 28.556377073580034,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.15698587127158556,
+      "id": "PM87/70|N87|14:7|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 214709.60205699274,
+      "temperature_rise_K": 27.620811336909583,
+      "total_loss_W": 40.39844133507698,
+      "turns": {
+       "primary": 14,
+       "secondary": 7
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 12.61716847759823,
+      "core_K": 360.2818523889512,
+      "core_loss_W": 29.478011613970164,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.18301610541727673,
+      "id": "E70/33/32|N87|16:8|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 289000.11386245256,
+      "temperature_rise_K": 68.7392554666211,
+      "total_loss_W": 42.095180091568395,
+      "turns": {
+       "primary": 16,
+       "secondary": 8
+      }
+     },
+     {
+      "arrangement": "P-S",
+      "copper_loss_W": 21.07552349196414,
+      "core_K": null,
+      "core_loss_W": 22.04876684701864,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.13736263736263737,
+      "id": "PM87/70|N87|16:8|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S",
+      "loss_density_W_per_m3": 165780.201857283,
+      "temperature_rise_K": 29.445898999755002,
+      "total_loss_W": 43.12429033898278,
+      "turns": {
+       "primary": 16,
+       "secondary": 8
+      }
+     },
+     {
+      "arrangement": "P-S",
+      "copper_loss_W": 18.441083055468596,
+      "core_K": null,
+      "core_loss_W": 28.556377073580034,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.15698587127158556,
+      "id": "PM87/70|N87|14:7|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S",
+      "loss_density_W_per_m3": 214709.60205699274,
+      "temperature_rise_K": 32.03079828473557,
+      "total_loss_W": 46.99746012904863,
+      "turns": {
+       "primary": 14,
+       "secondary": 7
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 10.150340795568813,
+      "core_K": null,
+      "core_loss_W": 38.49157218127884,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.18315018315018317,
+      "id": "PM87/70|N87|12:6|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 289410.31715247245,
+      "temperature_rise_K": 33.12525226932962,
+      "total_loss_W": 48.64191297684765,
+      "turns": {
+       "primary": 12,
+       "secondary": 6
+      }
+     },
+     {
+      "arrangement": "P-S",
+      "copper_loss_W": 15.806642618973079,
+      "core_K": null,
+      "core_loss_W": 38.49157218127884,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.18315018315018317,
+      "id": "PM87/70|N87|12:6|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S",
+      "loss_density_W_per_m3": 289410.31715247245,
+      "temperature_rise_K": 36.87586071016642,
+      "total_loss_W": 54.29821480025192,
+      "turns": {
+       "primary": 12,
+       "secondary": 6
+      }
+     }
+    ],
+    "reference_notes": [],
+    "selected": {
+     "arrangement": "P-S-P",
+     "copper_loss_W": 15.771460596997793,
+     "core_loss_W": 19.133872356763174,
+     "core_name": "E 70/33/32",
+     "core_volume_m3": 0.00010200000000000001,
+     "feasible": true,
+     "flux_density_peak_T": 0.14641288433382138,
+     "id": "E70/33/32|N87|20:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+     "loss_density_W_per_m3": 187586.983889835,
+     "temperature_rise_K": 62.952921396091426,
+     "total_loss_W": 34.90533295376097,
+     "turns": {
+      "primary": 20,
+      "secondary": 10
+     }
+    },
+    "temperature_K": 373.15,
+    "tool_warnings": [],
+    "v2_V": 400.0
+   },
+   "verdict": "not decided here: the design temperature is outside the measured range"
+  },
+  "B_90degC_covered": {
+   "difference": {
+    "at_estimated_temperatures": {
+     "core_K_measured": 344.195237070015,
+     "core_K_tool": 345.7453969490612,
+     "core_loss_change": -0.06896033617163422,
+     "core_loss_measured_W": 17.725404270525956,
+     "core_loss_tool_W": 19.038291234167634,
+     "total_loss_change": -0.037198372961821824,
+     "total_loss_measured_W": 33.91491419373296,
+     "total_loss_tool_W": 35.22523564699806
+    },
+    "core_changed": false,
+    "core_loss_change": 0.02190505720694036,
+    "difference_of_core_loss_resolved_by_reference": true,
+    "hotspot_rise_change_K": -0.7504243262559953,
+    "reference_covered_at_selected_point": true,
+    "reference_rms_ln_scatter_at_selected_point": 0.01240322678964326,
+    "selected_infeasible": false,
+    "tool_design_repriced_with_measured_loss": {
+     "arrangement": "P-S-P",
+     "copper_loss_W": 16.235334917645186,
+     "core_K": 344.195237070015,
+     "core_loss_W": 15.784320214447943,
+     "core_name": "E 70/33/32",
+     "core_volume_m3": 0.00010200000000000001,
+     "feasible": true,
+     "flux_density_peak_T": 0.13944084222268702,
+     "id": "E70/33/32|N87|21:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+     "loss_density_W_per_m3": 154748.23739654844,
+     "temperature_rise_K": 61.063841563361734,
+     "total_loss_W": 32.01965513209313,
+     "turns": {
+      "primary": 21,
+      "secondary": 10
+     }
+    },
+    "total_loss_change": 0.01067963949725348,
+    "total_loss_change_used_for_verdict": 0.037198372961821824,
+    "turns_changed": false
+   },
+   "measured": {
+    "at_estimated_temperatures": {
+     "core_W": 17.725404270525956,
+     "total_W": 33.91491419373296,
+     "windings_W": {
+      "primary": 9.684785557834505,
+      "secondary": 6.504724365372501
+     }
+    },
+    "candidate_counts": {
+     "evaluated": 33,
+     "feasible": 9,
+     "infeasible": 24
+    },
+    "core_K_selected": 344.195237070015,
+    "loss_source": "measured-table reference R",
+    "magnetising": {
+     "current_peak_A": 0.46354880565318324,
+     "effective_permeability": 1698.4455958549222,
+     "inductance_H": 0.004314540293511952
+    },
+    "ranking": [
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 16.235334917645186,
+      "core_K": 344.195237070015,
+      "core_loss_W": 15.784320214447943,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.13944084222268702,
+      "id": "E70/33/32|N87|21:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 154748.23739654844,
+      "temperature_rise_K": 61.063841563361734,
+      "total_loss_W": 32.01965513209313,
+      "turns": {
+       "primary": 21,
+       "secondary": 10
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 13.570413802007254,
+      "core_K": null,
+      "core_loss_W": 19.72189464339318,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.13736263736263737,
+      "id": "PM87/70|N87|16:8|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 148284.92213077578,
+      "temperature_rise_K": 22.839490286546663,
+      "total_loss_W": 33.29230844540044,
+      "turns": {
+       "primary": 16,
+       "secondary": 8
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 15.814142417027018,
+      "core_K": 346.36114598360194,
+      "core_loss_W": 18.1549913917235,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.14641288433382138,
+      "id": "E70/33/32|N87|20:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 177990.1116835637,
+      "temperature_rise_K": 62.33566544006112,
+      "total_loss_W": 33.96913380875051,
+      "turns": {
+       "primary": 20,
+       "secondary": 10
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 15.30494624881976,
+      "core_K": 349.35958871916125,
+      "core_loss_W": 21.012394650725255,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.15411882561454882,
+      "id": "E70/33/32|N87|19:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 206003.8691247574,
+      "temperature_rise_K": 62.92136902981986,
+      "total_loss_W": 36.317340899545016,
+      "turns": {
+       "primary": 19,
+       "secondary": 10
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 15.836676845397868,
+      "core_K": 354.105552748623,
+      "core_loss_W": 21.425473313244492,
+      "core_name": "E 65/32/27",
+      "core_volume_m3": 7.865e-05,
+      "feasible": true,
+      "flux_density_peak_T": 0.16992353440951574,
+      "id": "E65/32/27|N87|22:11|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 272415.4267418244,
+      "temperature_rise_K": 64.51960299914981,
+      "total_loss_W": 37.262150158642356,
+      "turns": {
+       "primary": 22,
+       "secondary": 11
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 14.232728175324304,
+      "core_K": 352.7602931179425,
+      "core_loss_W": 24.526026591197578,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.16268098259313488,
+      "id": "E70/33/32|N87|18:9|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 240451.2410901723,
+      "temperature_rise_K": 65.28070174550578,
+      "total_loss_W": 38.75875476652188,
+      "turns": {
+       "primary": 18,
+       "secondary": 9
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 11.874112076756358,
+      "core_K": null,
+      "core_loss_W": 28.875704530268713,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.15698587127158556,
+      "id": "PM87/70|N87|14:7|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 217110.56037796024,
+      "temperature_rise_K": 27.856264802176383,
+      "total_loss_W": 40.74981660702507,
+      "turns": {
+       "primary": 14,
+       "secondary": 7
+      }
+     },
+     {
+      "arrangement": "P-S",
+      "copper_loss_W": 21.33450462340226,
+      "core_K": null,
+      "core_loss_W": 19.72189464339318,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.13736263736263737,
+      "id": "PM87/70|N87|16:8|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S",
+      "loss_density_W_per_m3": 148284.92213077578,
+      "temperature_rise_K": 28.061722969315838,
+      "total_loss_W": 41.05639926679544,
+      "turns": {
+       "primary": 16,
+       "secondary": 8
+      }
+     },
+     {
+      "arrangement": "P-S",
+      "copper_loss_W": 18.667691545476952,
+      "core_K": null,
+      "core_loss_W": 28.875704530268713,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.15698587127158556,
+      "id": "PM87/70|N87|14:7|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S",
+      "loss_density_W_per_m3": 217110.56037796024,
+      "temperature_rise_K": 32.39434268035177,
+      "total_loss_W": 47.54339607574566,
+      "turns": {
+       "primary": 14,
+       "secondary": 7
+      }
+     }
+    ],
+    "reference_notes": [
+     "some evaluations asked for 91 to 107 degC, outside the measured range; the value at the nearest measured temperature was used for them (see core_K of each candidate)"
+    ],
+    "selected": {
+     "arrangement": "P-S-P",
+     "copper_loss_W": 16.235334917645186,
+     "core_loss_W": 15.784320214447943,
+     "core_name": "E 70/33/32",
+     "core_volume_m3": 0.00010200000000000001,
+     "feasible": true,
+     "flux_density_peak_T": 0.13944084222268702,
+     "id": "E70/33/32|N87|21:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+     "loss_density_W_per_m3": 154748.23739654844,
+     "temperature_rise_K": 61.063841563361734,
+     "total_loss_W": 32.01965513209313,
+     "turns": {
+      "primary": 21,
+      "secondary": 10
+     }
+    },
+    "temperature_K": 363.15,
+    "tool_warnings": [],
+    "v2_V": 400.0
+   },
+   "tool": {
+    "at_estimated_temperatures": {
+     "core_W": 19.038291234167634,
+     "total_W": 35.22523564699806,
+     "windings_W": {
+      "primary": 9.680731284527804,
+      "secondary": 6.5062131283026226
+     }
+    },
+    "candidate_counts": {
+     "evaluated": 33,
+     "feasible": 10,
+     "infeasible": 23
+    },
+    "core_K_selected": 345.7453969490612,
+    "loss_source": "tool iGSE (shipped sets)",
+    "magnetising": {
+     "current_peak_A": 0.46354880565318324,
+     "effective_permeability": 1698.4455958549222,
+     "inductance_H": 0.004314540293511952
+    },
+    "ranking": [
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 16.235334917645186,
+      "core_K": 345.7453969490612,
+      "core_loss_W": 15.44597524313019,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.13944084222268702,
+      "id": "E70/33/32|N87|21:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 151431.1298346097,
+      "temperature_rise_K": 61.81426588961773,
+      "total_loss_W": 31.681310160775375,
+      "turns": {
+       "primary": 21,
+       "secondary": 10
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 13.570413802007254,
+      "core_K": null,
+      "core_loss_W": 19.36415986473394,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.13736263736263737,
+      "id": "PM87/70|N87|16:8|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 145595.18695288675,
+      "temperature_rise_K": 22.597907397612175,
+      "total_loss_W": 32.934573666741194,
+      "turns": {
+       "primary": 16,
+       "secondary": 8
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 15.814142417027018,
+      "core_K": 347.7167284745796,
+      "core_loss_W": 17.549843963089664,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.14641288433382138,
+      "id": "E70/33/32|N87|20:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 172057.293755781,
+      "temperature_rise_K": 62.96002865074996,
+      "total_loss_W": 33.363986380116685,
+      "turns": {
+       "primary": 20,
+       "secondary": 10
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 15.30494624881976,
+      "core_K": 350.3353704703472,
+      "core_loss_W": 20.07134137483011,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.15411882561454882,
+      "id": "E70/33/32|N87|19:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 196777.85661598144,
+      "temperature_rise_K": 63.37729779350656,
+      "total_loss_W": 35.37628762364987,
+      "turns": {
+       "primary": 19,
+       "secondary": 10
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 15.836676845397868,
+      "core_K": 354.08465243143723,
+      "core_loss_W": 19.98210186020874,
+      "core_name": "E 65/32/27",
+      "core_volume_m3": 7.865e-05,
+      "feasible": true,
+      "flux_density_peak_T": 0.16992353440951574,
+      "id": "E65/32/27|N87|22:11|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 254063.59644257775,
+      "temperature_rise_K": 64.51055542935228,
+      "total_loss_W": 35.818778705606604,
+      "turns": {
+       "primary": 22,
+       "secondary": 11
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 14.774441392101497,
+      "core_K": 356.87552857537924,
+      "core_loss_W": 22.569331836037048,
+      "core_name": "E 65/32/27",
+      "core_volume_m3": 7.865e-05,
+      "feasible": true,
+      "flux_density_peak_T": 0.1780151312861593,
+      "id": "E65/32/27|N87|21:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 286959.08246709534,
+      "temperature_rise_K": 65.84304716582369,
+      "total_loss_W": 37.343773228138545,
+      "turns": {
+       "primary": 21,
+       "secondary": 10
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 14.232728175324304,
+      "core_K": 353.12729304512294,
+      "core_loss_W": 23.12238098826969,
+      "core_name": "E 70/33/32",
+      "core_volume_m3": 0.00010200000000000001,
+      "feasible": true,
+      "flux_density_peak_T": 0.16268098259313488,
+      "id": "E70/33/32|N87|18:9|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 226690.0096889185,
+      "temperature_rise_K": 65.44784412808059,
+      "total_loss_W": 37.355109163593994,
+      "turns": {
+       "primary": 18,
+       "secondary": 9
+      }
+     },
+     {
+      "arrangement": "P-S-P",
+      "copper_loss_W": 11.874112076756358,
+      "core_K": null,
+      "core_loss_W": 27.464943994484305,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.15698587127158556,
+      "id": "PM87/70|N87|14:7|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+      "loss_density_W_per_m3": 206503.33830439326,
+      "temperature_rise_K": 26.910133287114945,
+      "total_loss_W": 39.33905607124066,
+      "turns": {
+       "primary": 14,
+       "secondary": 7
+      }
+     },
+     {
+      "arrangement": "P-S",
+      "copper_loss_W": 21.33450462340226,
+      "core_K": null,
+      "core_loss_W": 19.36415986473394,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.13736263736263737,
+      "id": "PM87/70|N87|16:8|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S",
+      "loss_density_W_per_m3": 145595.18695288675,
+      "temperature_rise_K": 27.821978827570376,
+      "total_loss_W": 40.6986644881362,
+      "turns": {
+       "primary": 16,
+       "secondary": 8
+      }
+     },
+     {
+      "arrangement": "P-S",
+      "copper_loss_W": 18.667691545476952,
+      "core_K": null,
+      "core_loss_W": 27.464943994484305,
+      "core_name": "PM 87/70",
+      "core_volume_m3": 0.000133,
+      "feasible": true,
+      "flux_density_peak_T": 0.15698587127158556,
+      "id": "PM87/70|N87|14:7|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S",
+      "loss_density_W_per_m3": 206503.33830439326,
+      "temperature_rise_K": 31.45449487629145,
+      "total_loss_W": 46.13263553996126,
+      "turns": {
+       "primary": 14,
+       "secondary": 7
+      }
+     }
+    ],
+    "reference_notes": [],
+    "selected": {
+     "arrangement": "P-S-P",
+     "copper_loss_W": 16.235334917645186,
+     "core_loss_W": 15.44597524313019,
+     "core_name": "E 70/33/32",
+     "core_volume_m3": 0.00010200000000000001,
+     "feasible": true,
+     "flux_density_peak_T": 0.13944084222268702,
+     "id": "E70/33/32|N87|21:10|litz 436 x 0.1 mm/litz 871 x 0.1 mm|P-S-P",
+     "loss_density_W_per_m3": 151431.1298346097,
+     "temperature_rise_K": 61.81426588961773,
+     "total_loss_W": 31.681310160775375,
+     "turns": {
+      "primary": 21,
+      "secondary": 10
+     }
+    },
+    "temperature_K": 363.15,
+    "tool_warnings": [],
+    "v2_V": 400.0
+   },
+   "verdict": "does not move the design"
+  }
+ },
+ "core": {
+  "effective_area_m2": 0.000683,
+  "effective_length_m": 0.149,
+  "effective_volume_m3": 0.00010200000000000001,
+  "id": "core.tdk-e70-33-32"
+ },
+ "material_initial_permeability": 2200.0
+}

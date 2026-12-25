@@ -1,0 +1,5 @@
+T_degC,Pv_window_full_W_per_m3,rows_full,Pv_window_halved_W_per_m3,rows_halved,covered_halved,relative_change
+25,332510,19,331345,5,True,-0.0035043
+50,244687,20,243777,6,True,-0.00371865
+70,200002,20,199116,6,True,-0.00443027
+90,178041,20,177026,6,True,-0.00570007
