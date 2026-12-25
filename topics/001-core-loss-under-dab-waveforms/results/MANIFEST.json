@@ -1,0 +1,183 @@
+{
+ "command": "python src/run_all.py",
+ "data": {
+  "3C90": {
+   "database_table_sha256": "4cfbc9ec256021b8fb7e14a5c214998e800117b3d09ff547fa8c510aa96c3be1",
+   "exported_csv_sha256": "2c2bdad30dabae61c76895aa6fcfcab065e09ff8ec6b9b7325424a71d1a6e574",
+   "licence": "MIT",
+   "record": "measurement.princeton-magnet-3c90-core-loss",
+   "rows": 108494,
+   "upstream": {
+    "license": "MIT",
+    "locator": "src/magnet/data/3C90_database.h5",
+    "reference": "PrincetonUniversity/magnet",
+    "sha256": "421d9fd33e4c1626dd3a22ca26755b2b98a98f4175f44df2622d7ead8d5417f2",
+    "version": "8a6892e91ac622e42f8b9182a6dfe9094ceea97a"
+   }
+  },
+  "3C94": {
+   "database_table_sha256": "e15f7499785ff442028a09e7b66bd627c256ba181dcab877591ebf5853864845",
+   "exported_csv_sha256": "dba270a7efc17c7b7e8b278014f7b1d303cbc66c8b9578a8534651b931144cc1",
+   "licence": "MIT",
+   "record": "measurement.princeton-magnet-3c94-core-loss",
+   "rows": 113691,
+   "upstream": {
+    "license": "MIT",
+    "locator": "src/magnet/data/3C94_database.h5",
+    "reference": "PrincetonUniversity/magnet",
+    "sha256": "7859a037a0d1225e3d60c61d285c506445b32fbcf642309a5fd18f07c71fdbd5",
+    "version": "8a6892e91ac622e42f8b9182a6dfe9094ceea97a"
+   }
+  },
+  "3E6": {
+   "database_table_sha256": "2bcdc7820ff2391df8ca6aabaff17a6e3a965104e4391ee962a9a2bc63214bd8",
+   "exported_csv_sha256": "c8202a784fb41f093e3cf82c9ed1e45c032e36dc181a2b9fa9d10652b66f3864",
+   "licence": "MIT",
+   "record": "measurement.princeton-magnet-3e6-core-loss",
+   "rows": 6996,
+   "upstream": {
+    "license": "MIT",
+    "locator": "src/magnet/data/3E6_database.h5",
+    "reference": "PrincetonUniversity/magnet",
+    "sha256": "7198d2cfddde46f50e85a9d2e320b402b6322677632ff3697f8916e497e47921",
+    "version": "8a6892e91ac622e42f8b9182a6dfe9094ceea97a"
+   }
+  },
+  "3F4": {
+   "database_table_sha256": "4ae599674de82b4c594094f63d50199def148012b3a8597058a02bdef30d6ab3",
+   "exported_csv_sha256": "4f3d54dc24fd5ac1c57cacf8d514038d6cad7c10370cf85bc90b3ab13956a20b",
+   "licence": "MIT",
+   "record": "measurement.princeton-magnet-3f4-core-loss",
+   "rows": 50630,
+   "upstream": {
+    "license": "MIT",
+    "locator": "src/magnet/data/3F4_database.h5",
+    "reference": "PrincetonUniversity/magnet",
+    "sha256": "bc166e60edf37150d30224f785378c0f1b0160f580402f447cd770617ee20de5",
+    "version": "8a6892e91ac622e42f8b9182a6dfe9094ceea97a"
+   }
+  },
+  "77": {
+   "database_table_sha256": "52bb02d06d8d926017ed25cf1662602082ad01beec7a382aa346afcabb9b47a8",
+   "exported_csv_sha256": "edfddb62dd6fe5d775826f0549c4e58285794145dbc25c718d2119ace147d00f",
+   "licence": "MIT",
+   "record": "measurement.princeton-magnet-77-core-loss",
+   "rows": 29986,
+   "upstream": {
+    "license": "MIT",
+    "locator": "src/magnet/data/77_database.h5",
+    "reference": "PrincetonUniversity/magnet",
+    "sha256": "7e2a9044b92ab6ebea40fa971747a3b3af491c8f7f66c030e53f5e85ee099a39",
+    "version": "8a6892e91ac622e42f8b9182a6dfe9094ceea97a"
+   }
+  },
+  "78": {
+   "database_table_sha256": "7396ddfd1995082bbed149b2c758c732ea802cc5f28f08fb0962849bd39aea90",
+   "exported_csv_sha256": "2efbb5fd279afb2d9be69aff0871b4fead5d23bc3a51f4be391955e993119e0f",
+   "licence": "MIT",
+   "record": "measurement.princeton-magnet-78-core-loss",
+   "rows": 24091,
+   "upstream": {
+    "license": "MIT",
+    "locator": "src/magnet/data/78_database.h5",
+    "reference": "PrincetonUniversity/magnet",
+    "sha256": "160643789e6d210cacbe60364ab64a1decab87f5ab321e6cc1d9f083a9434fcd",
+    "version": "8a6892e91ac622e42f8b9182a6dfe9094ceea97a"
+   }
+  },
+  "N27": {
+   "database_table_sha256": "63eb5bf278f4f5e320c9ba9b1acbd6975a65a2415ad0f84dd3474b82c82e53de",
+   "exported_csv_sha256": "d10d1eacb7f200c99734ce7c96bcdcf22212594c31e3c59449015fd3b4558bfb",
+   "licence": "MIT",
+   "record": "measurement.princeton-magnet-n27-core-loss",
+   "rows": 42948,
+   "upstream": {
+    "license": "MIT",
+    "locator": "src/magnet/data/N27_database.h5",
+    "reference": "PrincetonUniversity/magnet",
+    "sha256": "1fbfe3e94511c70c5c95a3d9bb768d91040321685c6b3cb8e8bd24e3305093c8",
+    "version": "8a6892e91ac622e42f8b9182a6dfe9094ceea97a"
+   }
+  },
+  "N30": {
+   "database_table_sha256": "500969beb97cc9758ed409c699df447acf63106f4ca8455e961254c80b5fb4c7",
+   "exported_csv_sha256": "77ecfc4bc61ea48872ec403e08d78228fd849f267c260357452adcbb7e66e704",
+   "licence": "MIT",
+   "record": "measurement.princeton-magnet-n30-core-loss",
+   "rows": 14134,
+   "upstream": {
+    "license": "MIT",
+    "locator": "src/magnet/data/N30_database.h5",
+    "reference": "PrincetonUniversity/magnet",
+    "sha256": "f41f08b0516e8bff35968b6b5e0d6730ed713400dd06bdf784e7a09fb8d41b02",
+    "version": "8a6892e91ac622e42f8b9182a6dfe9094ceea97a"
+   }
+  },
+  "N49": {
+   "database_table_sha256": "fe692f49359b79d0992481c7a848526df49839db245eece8048671b123dc612c",
+   "exported_csv_sha256": "6d784d1ad7f6efd1bbe74390a96201f4ec339e997811dc07726d5ae42d20c4e1",
+   "licence": "MIT",
+   "record": "measurement.princeton-magnet-n49-core-loss",
+   "rows": 41168,
+   "upstream": {
+    "license": "MIT",
+    "locator": "src/magnet/data/N49_database.h5",
+    "reference": "PrincetonUniversity/magnet",
+    "sha256": "860319862452636277260a83f214179f4b964b431b63b9f7d630eb312f1c3f82",
+    "version": "8a6892e91ac622e42f8b9182a6dfe9094ceea97a"
+   }
+  },
+  "N87": {
+   "database_table_sha256": "e8057e48f04cf6dfa3784609b29bdbf75a605d5960e6e62f85bb0000159d5753",
+   "exported_csv_sha256": "db6a18450b6a5ab1f298f9acb885e67997b4b174a564223303c2b1d87107a58c",
+   "licence": "MIT",
+   "record": "measurement.princeton-magnet-n87-core-loss",
+   "rows": 142871,
+   "upstream": {
+    "license": "MIT",
+    "locator": "src/magnet/data/N87_database.h5",
+    "reference": "PrincetonUniversity/magnet",
+    "sha256": "263c0087f6f43ccfd1b338d105abb6b9432be2cb85c59528539317f99b25bd63",
+    "version": "8a6892e91ac622e42f8b9182a6dfe9094ceea97a"
+   }
+  }
+ },
+ "figures_sha256": {
+  "fig1_design_point_error.png": "ac06c42b752b1b91dc7d43a4703a26f0b309e44f985793166cb6c64ac7dfd48b",
+  "fig2_error_vs_dwell.png": "c971f6862de1aff3ecf8fa4fa9f5b7b5a922b51ebb28bdb641c88de8600f3a39",
+  "fig3_dc_bias.png": "eca7490e37d6ec6db1a72bba025c14427551e5a576b0adec2422b4ee370acc26"
+ },
+ "packages": {
+  "aipe-core": "0.2.3",
+  "aipe-electrical": "0.6.0",
+  "aipe-magnetics-database": "0.5.0",
+  "aipe-magnetics-design": "0.8.0",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scipy": "1.18.1"
+ },
+ "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+ "python": "3.13.18",
+ "repository_commit_at_run": "49d6c5a934ee19f3a0d86d4e7e1254841e409278",
+ "results_sha256": {
+  "anchors.json": "eb82652388830b99ce61c60cf5b176f986644218e874bc9b1f5c3ecf8dc9719a",
+  "correction_fit_dev.json": "52515d5f7a4eaac018eb8f7f57b4f6b4e307b53074bdc7b87079a1b8324c624e",
+  "correction_heldout.csv": "1d8d06c5bf7bde91d47d020ac8c3be81cde515a5d2220c85ae4e2c7f1f492a8f",
+  "design_bias_sensitivity.csv": "58401b33b969c637f550e33e720da461c0ff67d7c18faf8e6887f0f06dfb3a2e",
+  "design_consequence.json": "7cdd7e942f2603a4cdc5fa92649c47392e1fcfae52cf452682541253bb3ae04d",
+  "design_fixed_published.csv": "06eaeb3a0658da62f327701d91c43520fe5561c14587cb6f859275a7ee49e263",
+  "heldout_verdicts.json": "ec69f8b585f06fa8ee2a741ad4420986a64b9099248191f61683f6493f24f704",
+  "map_dev_by_bias.csv": "100c397813a9b21e598ebedbc5abb488f1849b2f1347e345c0d1c3bca93f6c5c",
+  "map_dev_by_waveform_T.csv": "1639eb5d442fe84020a1d2da7e335775cca11798ae9630648d7da4e812b0a856",
+  "map_dev_by_waveform_f_B_T.csv": "5af004ba17da202d4585b62921545cf9c6085a67368fe9eebf69e56a6f9bb0a8",
+  "map_dev_sets_used.json": "3606744c72ab4b0e54a3ee93486e67caf30d5f3ed80beb63314f5f0792358ecc",
+  "map_heldout_by_bias.csv": "f162e6088d8028b3e58c0438ec53be7143072d6d30232c5a2cf2a7dc9c0cdd8b",
+  "map_heldout_by_waveform_T.csv": "ba4a0422ec1fdfadd891b7e1fdea90cf8ff87c0d3658a552d03b36b00189b2da",
+  "map_heldout_by_waveform_f_B_T.csv": "4f1e1b8925bbfd1877c188b8c06a37cb4ae55be6260009b7f6d873257ee92fb4",
+  "map_heldout_sets_used.json": "0c8258cf4cc815cb1e63b70c1f30180c215c98cfb09a1223fc05b52f198e19d0",
+  "reference_window_sensitivity.csv": "5c0d6c10f5ea346ea85b71487b985b5e8964b1f4d85b946edc54bfbc2062c407",
+  "run-log.txt": "987d9c2d5363cac2558feb881cf80d64858c6f9b69286b752e4efea06175420b",
+  "sinusoidal_fits_n87.json": "e05956ad2d8d38f1025c587fbc194910c823dd6a50aeff30e706ba17a81b39b3"
+ }
+}

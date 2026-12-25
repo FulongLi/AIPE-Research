@@ -1,0 +1,92 @@
+{
+ "H1": {
+  "by_temperature_degC": {
+   "25": {
+    "median_abs_e": 0.3752295750507053,
+    "median_e": 0.3752295750507053,
+    "n": 17,
+    "p05_e": 0.2940070527784703,
+    "p95_e": 0.4749951342606909,
+    "share_negative": 0.0
+   },
+   "50": {
+    "median_abs_e": 0.21021598957601273,
+    "median_e": 0.21021598957601273,
+    "n": 18,
+    "p05_e": 0.15832261401737424,
+    "p95_e": 0.2413286397740121,
+    "share_negative": 0.0
+   },
+   "70": {
+    "median_abs_e": 0.09501888295576388,
+    "median_e": 0.09501888295576388,
+    "n": 18,
+    "p05_e": 0.015990970303193342,
+    "p95_e": 0.17713169299676795,
+    "share_negative": 0.0
+   },
+   "90": {
+    "median_abs_e": 0.054441404894346845,
+    "median_e": -0.026056858877088973,
+    "n": 18,
+    "p05_e": -0.13932989609012686,
+    "p95_e": 0.08426530431280237,
+    "share_negative": 0.6111111111111112
+   }
+  },
+  "cell": "N87, held-out band, design box 0.10-0.20 T, triangular 50 %, |H_dc| <= 2 A/m, model M2",
+  "threshold_median_abs_e": 0.2,
+  "verdict": "inconclusive"
+ },
+ "correction": {
+  "3C90": {
+   "change_outside_region_points": 0.020254556165211213,
+   "reduction_of_median_abs_e_vs_baseline": 0.36066832146056527,
+   "survives": true
+  },
+  "3C94": {
+   "change_outside_region_points": 0.007388356574972166,
+   "reduction_of_median_abs_e_vs_baseline": 0.3521982788191156,
+   "survives": true
+  },
+  "3E6": {
+   "note": "no held-out rows with DC bias for this material: not testable",
+   "survives": null
+  },
+  "3F4": {
+   "change_outside_region_points": 0.0,
+   "reduction_of_median_abs_e_vs_baseline": 0.20469051865007237,
+   "survives": false
+  },
+  "77": {
+   "change_outside_region_points": 0.0,
+   "reduction_of_median_abs_e_vs_baseline": 0.31288340956673133,
+   "survives": false
+  },
+  "78": {
+   "change_outside_region_points": 0.0,
+   "reduction_of_median_abs_e_vs_baseline": 0.06298857747288189,
+   "survives": false
+  },
+  "N27": {
+   "change_outside_region_points": 0.0,
+   "reduction_of_median_abs_e_vs_baseline": 0.4188648806651667,
+   "survives": true
+  },
+  "N30": {
+   "change_outside_region_points": 0.0,
+   "reduction_of_median_abs_e_vs_baseline": 0.34514085050241294,
+   "survives": true
+  },
+  "N49": {
+   "change_outside_region_points": 0.0,
+   "reduction_of_median_abs_e_vs_baseline": -0.15769979728019923,
+   "survives": false
+  },
+  "N87": {
+   "change_outside_region_points": 0.005105133590666,
+   "reduction_of_median_abs_e_vs_baseline": 0.4257587693906908,
+   "survives": true
+  }
+ }
+}

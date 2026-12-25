@@ -1,0 +1,13 @@
+H_dc_A_per_m,T_degC,covered,reason,measured_ratio_to_zero_bias,I_dc_ungapped_A,H_dc_for_plus_10_percent_A_per_m,I_dc_for_plus_10_percent_A
+15,25,True,,1.20003,0.11175,10.6059,0.0790141
+15,50,True,,1.22578,0.11175,9.98275,0.0743715
+15,70,True,,1.18641,0.11175,10.9864,0.0818487
+15,90,True,,1.13075,0.11175,13.1181,0.0977296
+30,25,False,rows do not bracket the point,,0.2235,,
+30,50,False,rows do not bracket the point,,0.2235,,
+30,70,False,rows do not bracket the point,,0.2235,,
+30,90,False,rows do not bracket the point,,0.2235,,
+45,25,False,0 rows in the window (< 8),,0.33525,,
+45,50,False,0 rows in the window (< 8),,0.33525,,
+45,70,False,0 rows in the window (< 8),,0.33525,,
+45,90,False,0 rows in the window (< 8),,0.33525,,

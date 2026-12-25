@@ -1,0 +1,96 @@
+== anchors
+PASS iGSE on a sampled sinusoid equals Steinmetz (own) 8.025886844009733e-09
+PASS Steinmetz, own against tool, 100 kHz 0.1 T 90 degC 0.0
+PASS iGSE 50 % triangle, own against tool 2.723599124010434e-12
+PASS iGSE triangle / sinusoid ratio against closed form (tool) 2.723599124010434e-12
+PASS alpha of set.magnet-fit-n87-25c refitted from the table 6.661338147750939e-16
+PASS beta of set.magnet-fit-n87-25c refitted from the table 8.881784197001252e-16
+PASS loss at 100 kHz, 0.1 T, 25 degC: refit against shipped set 1.3322676295501878e-15
+PASS alpha of set.magnet-fit-n87-50c refitted from the table 4.440892098500626e-16
+PASS beta of set.magnet-fit-n87-50c refitted from the table 8.881784197001252e-16
+PASS loss at 100 kHz, 0.1 T, 50 degC: refit against shipped set 4.440892098500626e-16
+PASS alpha of set.magnet-fit-n87-70c refitted from the table 4.440892098500626e-16
+PASS beta of set.magnet-fit-n87-70c refitted from the table 4.440892098500626e-16
+PASS loss at 100 kHz, 0.1 T, 70 degC: refit against shipped set 1.9984014443252818e-15
+PASS alpha of set.magnet-fit-n87-90c refitted from the table 2.886579864025407e-15
+PASS beta of set.magnet-fit-n87-90c refitted from the table 1.7763568394002505e-15
+PASS loss at 100 kHz, 0.1 T, 90 degC: refit against shipped set 1.4099832412739488e-14
+PASS selected core and turns of the published design 
+PASS peak flux density of the published design 9.988447559894365e-05
+PASS core loss of the published design 0.00020170156729637512
+PASS total loss of the published design 0.004003819677536047
+== map_dev
+N87 121652
+3C90 93280
+3C94 100084
+3E6 6547
+3F4 45032
+77 27554
+78 22182
+N27 39683
+N30 13269
+N49 37973
+== correction
+N87 {'c': 0.9671826961341727, 's': 0.627080014798936, 'n': 121652, 'rms_ln_residual': 0.33349979972003, 'form': 'F = 1 + c (1 - s ((T_degC - 25)/65)^2) (H_dc/30 A/m)^2'}
+3C90 {'c': 1.0437051949775984, 's': 0.556743636866404, 'n': 93280, 'rms_ln_residual': 0.37011521753240656, 'form': 'F = 1 + c (1 - s ((T_degC - 25)/65)^2) (H_dc/30 A/m)^2'}
+3C94 {'c': 0.7833584848270856, 's': 0.7395746895035016, 'n': 100084, 'rms_ln_residual': 0.3557994910077346, 'form': 'F = 1 + c (1 - s ((T_degC - 25)/65)^2) (H_dc/30 A/m)^2'}
+3E6 {'c': 2.632451030818253, 's': -48.95859468034504, 'n': 6547, 'rms_ln_residual': 0.2963621971996303, 'form': 'F = 1 + c (1 - s ((T_degC - 25)/65)^2) (H_dc/30 A/m)^2'}
+3F4 {'c': 0.10626302697892145, 's': 0.45333592266623074, 'n': 45032, 'rms_ln_residual': 0.27611005992604404, 'form': 'F = 1 + c (1 - s ((T_degC - 25)/65)^2) (H_dc/30 A/m)^2'}
+77 {'c': 1.8388258910218207, 's': 0.8579352850684844, 'n': 27554, 'rms_ln_residual': 0.38314031398846415, 'form': 'F = 1 + c (1 - s ((T_degC - 25)/65)^2) (H_dc/30 A/m)^2'}
+78 {'c': 1.674698901708012, 's': 0.7261591619258101, 'n': 22182, 'rms_ln_residual': 0.4097942002367116, 'form': 'F = 1 + c (1 - s ((T_degC - 25)/65)^2) (H_dc/30 A/m)^2'}
+N27 {'c': 0.7351077378874906, 's': 0.7094914008612523, 'n': 39683, 'rms_ln_residual': 0.3637197095518591, 'form': 'F = 1 + c (1 - s ((T_degC - 25)/65)^2) (H_dc/30 A/m)^2'}
+N30 {'c': 0.1070012251967892, 's': -0.1890341224540132, 'n': 13269, 'rms_ln_residual': 0.3192165418096004, 'form': 'F = 1 + c (1 - s ((T_degC - 25)/65)^2) (H_dc/30 A/m)^2'}
+N49 {'c': 0.32250536363709675, 's': -0.7533578126720489, 'n': 37973, 'rms_ln_residual': 0.43674242889147613, 'form': 'F = 1 + c (1 - s ((T_degC - 25)/65)^2) (H_dc/30 A/m)^2'}
+== heldout
+N87 21219
+3C90 15214
+3C94 13607
+3E6 449
+3F4 5598
+77 2432
+78 1909
+N27 3265
+N30 865
+N49 3195
+{
+ "reduction_of_median_abs_e_vs_baseline": 0.4257587693906908,
+ "change_outside_region_points": 0.005105133590666,
+ "survives": true
+} {
+ "25": {
+  "n": 17,
+  "median_e": 0.3752295750507053,
+  "p05_e": 0.2940070527784703,
+  "p95_e": 0.4749951342606909,
+  "median_abs_e": 0.3752295750507053,
+  "share_negative": 0.0
+ },
+ "50": {
+  "n": 18,
+  "median_e": 0.21021598957601273,
+  "p05_e": 0.15832261401737424,
+  "p95_e": 0.2413286397740121,
+  "median_abs_e": 0.21021598957601273,
+  "share_negative": 0.0
+ },
+ "70": {
+  "n": 18,
+  "median_e": 0.09501888295576388,
+  "p05_e": 0.015990970303193342,
+  "p95_e": 0.17713169299676795,
+  "median_abs_e": 0.09501888295576388,
+  "share_negative": 0.0
+ },
+ "90": {
+  "n": 18,
+  "median_e": -0.026056858877088973,
+  "p05_e": -0.13932989609012686,
+  "p95_e": 0.08426530431280237,
+  "median_abs_e": 0.054441404894346845,
+  "share_negative": 0.6111111111111112
+ }
+}
+== design
+A_100degC_as_published not decided here: the design temperature is outside the measured range {'core_changed': False, 'turns_changed': True, 'total_loss_change': -0.08398822694984986, 'core_loss_change': -0.1750587690698835, 'hotspot_rise_change_K': -1.8987571477839538, 'selected_infeasible': False, 'reference_rms_ln_scatter_at_selected_point': 0.01240322678964326, 'reference_covered_at_selected_point': True, 'difference_of_core_loss_resolved_by_reference': True}
+B_90degC_covered does not move the design {'core_changed': False, 'turns_changed': False, 'total_loss_change': 0.01067963949725348, 'core_loss_change': 0.02190505720694036, 'hotspot_rise_change_K': -0.7504243262559953, 'selected_infeasible': False, 'reference_rms_ln_scatter_at_selected_point': 0.01240322678964326, 'reference_covered_at_selected_point': True, 'difference_of_core_loss_resolved_by_reference': True}
+== figures

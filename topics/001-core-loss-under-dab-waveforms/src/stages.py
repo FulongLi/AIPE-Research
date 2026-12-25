@@ -13,14 +13,18 @@ import pandas as pd
 
 import analysis
 import common
-import design
+import design as design_mod
 import models
 from common import MATERIALS, load_table, write_json
 
 
 def _table(grade: str, subset: bool) -> pd.DataFrame:
     d = load_table(grade)
-    return d.iloc[::25].reset_index(drop=True) if subset else d
+    if not subset:
+        return d
+    keep = d.held.values.copy()          # subset: the held-out band in full, every 25th row elsewhere
+    keep[::25] = True
+    return d[keep].reset_index(drop=True)
 
 
 def _grades(subset: bool) -> list[str]:
@@ -71,7 +75,7 @@ def anchors(subset: bool = False) -> None:
         ]
     out["sinusoidal_fit_residual"] = {str(T): {"rms_ln_residual": p["rms_ln_residual"], "n": p["n"]} for T, p in fits.items()}
     # 3. the published reference design
-    r = design.run_design(373.15)
+    r = design_mod.run_design(373.15)
     sel = r["selected"]
     published = {"core_name": "E 70/33/32", "turns": {"primary": 20, "secondary": 10}, "flux_density_peak_T": 0.14642751016888786,
                  "core_loss_W": 19.137732467396347, "total_loss_W": 35.04564941449877}
@@ -195,6 +199,9 @@ def heldout(subset: bool = False) -> None:
     t.to_csv(common.RESULTS / "correction_heldout.csv", index=False, float_format="%.5g")
     verdicts = {}
     for grade, g in t.groupby("material"):
+        if not g.region.str.startswith("biased (").any():
+            verdicts[grade] = {"survives": None, "note": "no held-out rows with DC bias for this material: not testable"}
+            continue
         b = g[g.region.str.startswith("biased (")].iloc[0]
         z = g[g.region == "zero bias"]
         gain = 1.0 - b.median_abs_e_corrected / b.median_abs_e_baseline
@@ -208,3 +215,128 @@ def heldout(subset: bool = False) -> None:
                "verdict": "inconclusive" if not ok else ("confirmed" if all(v["median_abs_e"] <= 0.20 for v in h1.values()) else "refuted")},
         "correction": verdicts})
     print(json.dumps(verdicts.get("N87"), indent=1), json.dumps(h1, indent=1))
+
+
+def design(subset: bool = False) -> None:
+    """Design consequence: the reference transformer with core loss from the measured table."""
+    from aipe_magnetics_design.data_access import FluxShape, core_data
+    from reference import Reference
+    d = _table("N87", subset)
+    R = Reference(d)
+    ev = models.tool_evaluator("N87")
+    core = core_data("core.tdk-e70-33-32")
+    ve, le = core.effective_volume, core.effective_length
+    pub = json.loads((common.RESULTS / "anchors.json").read_text())["published_record"]["values"]
+    b_nom, n1 = pub["flux_density_peak_T"], pub["turns"]["primary"]
+
+    # 1. the published design held fixed (E 70/33/32, 20 : 10): loss density by temperature, output voltage and dwell
+    rows = []
+    for v2 in (350.0, 400.0, 450.0):
+        B = b_nom * v2 / 400.0
+        for T in (25, 50, 70, 90, 100):
+            for dwell in (0.0, 0.125, 0.2, 0.4):
+                if dwell and v2 != 400.0:
+                    continue        # flat dwell needs a voltage ratio of 1
+                shape = FluxShape.triangular(0.5) if dwell == 0 else FluxShape.trapezoidal(0.5 - dwell / 2.0)
+                tool = ev.loss_density(100e3, B, T + 273.15, shape, policy="warn")
+                r = R.at(100e3, B, T, dwell)
+                rows.append({"v2_V": v2, "B_T": B, "T_degC": T, "dwell_fraction": dwell, "Pv_tool_W_per_m3": tool.loss_density,
+                             "tool_sets": "+".join(tool.sets), "Pv_measured_W_per_m3": r["Pv"], "measured_rms_ln_scatter": r["rms_ln"],
+                             "measured_covered": r["covered"], "measured_temperature_clamped": r["clamped"],
+                             "core_loss_tool_W": tool.loss_density * ve, "core_loss_measured_W": r["Pv"] * ve,
+                             "e_tool": tool.loss_density / r["Pv"] - 1 if r["covered"] else float("nan")})
+    fixed = pd.DataFrame(rows)
+    fixed.to_csv(common.RESULTS / "design_fixed_published.csv", index=False, float_format="%.6g")
+
+    # 1b. the reference at the design point with the regression window halved (in log space): numerical sensitivity
+    import reference as refmod
+    sens = []
+    for T in (25, 50, 70, 90):
+        full = R.at(100e3, b_nom, T)
+        saved = (refmod.F_WINDOW, refmod.B_WINDOW, refmod.MIN_ROWS)
+        refmod.F_WINDOW, refmod.B_WINDOW, refmod.MIN_ROWS = math.sqrt(saved[0]), math.sqrt(saved[1]), 4
+        try:
+            half = Reference(d).at(100e3, b_nom, T)
+        finally:
+            refmod.F_WINDOW, refmod.B_WINDOW, refmod.MIN_ROWS = saved
+        sens.append({"T_degC": T, "Pv_window_full_W_per_m3": full["Pv"], "rows_full": full.get("n"), "Pv_window_halved_W_per_m3": half["Pv"],
+                     "rows_halved": half.get("n"), "covered_halved": half["covered"], "relative_change": half["Pv"] / full["Pv"] - 1})
+    pd.DataFrame(sens).to_csv(common.RESULTS / "reference_window_sensitivity.csv", index=False, float_format="%.6g")
+
+    # 2. DC bias at the design point (triangular 50 %, 100 kHz, published flux amplitude)
+    bias = []
+    for level in (15, 30, 45):
+        Rb = Reference(d, level - 2.0, level + 2.0)
+        for T in (25, 50, 70, 90):
+            a, b = R.at(100e3, b_nom, T), Rb.at(100e3, b_nom, T)
+            g = b["Pv"] / a["Pv"] if (a["covered"] and b["covered"]) else float("nan")
+            bias.append({"H_dc_A_per_m": level, "T_degC": T, "covered": bool(a["covered"] and b["covered"]), "reason": b["reason"],
+                         "measured_ratio_to_zero_bias": g, "I_dc_ungapped_A": level * le / n1,
+                         "H_dc_for_plus_10_percent_A_per_m": level * math.sqrt(0.10 / (g - 1.0)) if g == g and g > 1 else float("nan")})
+    bias = pd.DataFrame(bias)
+    bias["I_dc_for_plus_10_percent_A"] = bias.H_dc_for_plus_10_percent_A_per_m * le / n1
+    bias.to_csv(common.RESULTS / "design_bias_sensitivity.csv", index=False, float_format="%.6g")
+
+    # 3. the design rerun: A as published (100 degC, not covered by the table), B covered (90 degC)
+    out = {"core": {"id": core.id, "effective_volume_m3": ve, "effective_length_m": le}, "comparisons": {}}
+    for name, T in (("A_100degC_as_published", 373.15), ("B_90degC_covered", 363.15)):
+        tool, meas = design_mod.run_design(T), design_mod.run_design(T, reference=R)
+        st, sm = tool["selected"], meas["selected"]
+        # the tool's selected design, re-priced with measured loss (same core, turns, winding)
+        same = next((c for c in meas["ranking"] if c["id"] == st["id"]), None)
+        point = R.at(100e3, sm["flux_density_peak_T"], min(T - 273.15, 90.0))
+        diff = {"core_changed": st["core_name"] != sm["core_name"], "turns_changed": st["turns"] != sm["turns"],
+                "total_loss_change": sm["total_loss_W"] / st["total_loss_W"] - 1, "core_loss_change": sm["core_loss_W"] / st["core_loss_W"] - 1,
+                "hotspot_rise_change_K": sm["temperature_rise_K"] - st["temperature_rise_K"], "selected_infeasible": not sm["feasible"],
+                "reference_rms_ln_scatter_at_selected_point": point["rms_ln"], "reference_covered_at_selected_point": point["covered"],
+                "tool_design_repriced_with_measured_loss": same}
+        moves = (diff["core_changed"] or diff["turns_changed"] or abs(diff["total_loss_change"]) > 0.10
+                 or abs(diff["hotspot_rise_change_K"]) > 5 or diff["selected_infeasible"])
+        stays = (not diff["core_changed"] and not diff["turns_changed"] and abs(diff["total_loss_change"]) <= 0.05
+                 and abs(diff["hotspot_rise_change_K"]) <= 3)
+        unresolved = (not point["covered"]) or point["rms_ln"] > abs(math.log(sm["core_loss_W"] / st["core_loss_W"]))
+        if name.startswith("A"):
+            verdict = "not decided here: the design temperature is outside the measured range"
+        elif moves:
+            verdict = "moves the design"
+        elif stays:
+            verdict = "does not move the design"
+        else:
+            verdict = "inconclusive"
+        diff["difference_of_core_loss_resolved_by_reference"] = not unresolved
+        out["comparisons"][name] = {"tool": tool, "measured": meas, "difference": diff, "verdict": verdict}
+        print(name, verdict, {k: v for k, v in diff.items() if k != "tool_design_repriced_with_measured_loss"})
+    write_json("design_consequence.json", out)
+
+
+def figures(subset: bool = False) -> None:
+    import figures as fig
+    fig.make()
+
+
+def manifest() -> None:
+    """Checksums of inputs and results, tool versions, and the commit of this repository."""
+    def version(name):
+        try:
+            return metadata.version(name)
+        except metadata.PackageNotFoundError:
+            return None
+    data = {}
+    for grade in MATERIALS:
+        rec = common.record(grade)
+        art = rec["artifacts"][0]
+        csv = common.CACHE / f"{MATERIALS[grade]}.csv"
+        data[grade] = {"record": rec["id"], "licence": rec["license"], "rows": len(load_table(grade)),
+                       "database_table_sha256": art["sha256"], "exported_csv_sha256": common.sha256(csv),
+                       "upstream": {k: rec["evidence"][0][k] for k in ("reference", "locator", "version", "sha256", "license")}}
+    results = {p.name: common.sha256(p) for p in sorted(common.RESULTS.glob("*")) if p.is_file() and p.name != "MANIFEST.json"}
+    figs = {p.name: common.sha256(p) for p in sorted(common.FIGURES.glob("*.png"))}
+    try:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=common.TOPIC).stdout.strip()
+    except OSError:
+        commit = None
+    write_json("MANIFEST.json", {
+        "command": "python src/run_all.py", "repository_commit_at_run": commit,
+        "python": platform.python_version(), "platform": platform.platform(),
+        "packages": {n: version(n) for n in ("aipe-magnetics-database", "aipe-magnetics-design", "aipe-electrical", "aipe-core", "numpy", "scipy", "pandas", "matplotlib")},
+        "data": data, "results_sha256": results, "figures_sha256": figs})

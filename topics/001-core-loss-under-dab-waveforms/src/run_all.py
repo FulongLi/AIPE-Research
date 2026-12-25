@@ -2,7 +2,7 @@
 
 Stages, in the order the pre-registration fixes: anchors -> map on development rows -> correction fitted on
 development rows -> held-out band opened once -> design consequence -> figures. ``--stage`` runs one stage;
-``--subset`` runs a small subset (N87 only, every 25th row) into a separate results folder for the test.
+``--subset`` runs a small subset (N87 only; the held-out band in full, every 25th row elsewhere) into a separate results folder for the test.
 """
 from __future__ import annotations
 

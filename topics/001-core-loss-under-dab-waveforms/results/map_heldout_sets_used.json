@@ -1,0 +1,62 @@
+{
+ "3C90": {
+  "set.magnet-fit-3c90-25c": 3844,
+  "set.magnet-fit-3c90-50c": 3833,
+  "set.magnet-fit-3c90-70c": 3812,
+  "set.magnet-fit-3c90-90c": 3725
+ },
+ "3C94": {
+  "set.magnet-fit-3c94-25c": 3408,
+  "set.magnet-fit-3c94-50c": 3401,
+  "set.magnet-fit-3c94-70c": 3404,
+  "set.magnet-fit-3c94-90c": 3394
+ },
+ "3E6": {
+  "set.magnet-fit-3e6-25c": 111,
+  "set.magnet-fit-3e6-50c": 116,
+  "set.magnet-fit-3e6-70c": 112,
+  "set.magnet-fit-3e6-90c": 110
+ },
+ "3F4": {
+  "set.magnet-fit-3f4-25c": 1614,
+  "set.magnet-fit-3f4-50c": 1454,
+  "set.magnet-fit-3f4-70c": 1308,
+  "set.magnet-fit-3f4-90c": 1222
+ },
+ "77": {
+  "set.magnet-fit-77-25c": 609,
+  "set.magnet-fit-77-50c": 607,
+  "set.magnet-fit-77-70c": 608,
+  "set.magnet-fit-77-90c": 608
+ },
+ "78": {
+  "set.magnet-fit-78-25c": 477,
+  "set.magnet-fit-78-50c": 479,
+  "set.magnet-fit-78-70c": 476,
+  "set.magnet-fit-78-90c": 477
+ },
+ "N27": {
+  "set.magnet-fit-n27-25c": 815,
+  "set.magnet-fit-n27-50c": 817,
+  "set.magnet-fit-n27-70c": 814,
+  "set.magnet-fit-n27-90c": 819
+ },
+ "N30": {
+  "set.magnet-fit-n30-25c": 219,
+  "set.magnet-fit-n30-50c": 219,
+  "set.magnet-fit-n30-70c": 212,
+  "set.magnet-fit-n30-90c": 215
+ },
+ "N49": {
+  "set.magnet-fit-n49-25c": 825,
+  "set.magnet-fit-n49-50c": 730,
+  "set.magnet-fit-n49-70c": 789,
+  "set.magnet-fit-n49-90c": 851
+ },
+ "N87": {
+  "set.magnet-fit-n87-25c": 5308,
+  "set.magnet-fit-n87-50c": 5303,
+  "set.magnet-fit-n87-70c": 5319,
+  "set.magnet-fit-n87-90c": 5289
+ }
+}

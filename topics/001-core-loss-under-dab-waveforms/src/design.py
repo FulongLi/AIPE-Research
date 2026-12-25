@@ -59,9 +59,15 @@ class MeasuredEvaluator:
 
     def loss_density(self, frequency, flux_density_peak, temperature, shape, **_):
         from aipe_magnetics_design.engineering.loss_evaluator import LossEvaluation
-        dwell = sum(x for x, db in shape.segments if db == 0.0)
-        duty = [x for x, db in shape.segments if db != 0.0]
-        if len(duty) != 2 or abs(duty[0] - duty[1]) > 0.05:
+        # the flux must be one rising and one falling ramp of equal duration with flat dwell in between
+        # (a ramp may be split over the period boundary); anything else is not in the measured table
+        seg = [(x, db) for x, db in shape.segments if x > 0]
+        tol = 1e-6
+        dwell = sum(x for x, db in seg if abs(db) <= tol)
+        rise = sum(x for x, db in seg if db > tol)
+        fall = sum(x for x, db in seg if db < -tol)
+        slopes = [abs(db) / x for x, db in seg if abs(db) > tol]
+        if abs(rise - fall) > 0.05 or max(slopes) / min(slopes) > 1.02:
             raise ValueError("the measured table holds symmetric triangular / flat trapezoidal flux only")
         peak = np.asarray(flux_density_peak, float)
         vals, warn = [], []
@@ -70,7 +76,7 @@ class MeasuredEvaluator:
             if not r["covered"]:
                 warn.append(f"measured reference does not cover f={frequency:g} Hz, B={b:.3f} T: {r['reason']}")
             if r.get("clamped"):
-                warn.append("temperature above the measured range: value at the highest measured temperature used")
+                warn.append(f"temperature {temperature - 273.15:.0f} degC is outside the measured range: value at the nearest measured temperature used")
             vals.append(r["Pv"])
         self.notes.extend(warn)
         v = np.array(vals)
@@ -105,11 +111,18 @@ def run_design(temperature_K: float, *, reference=None, v2: float = SPEC["v2"], 
     sel = next(c for c in r.data["candidates"] if c["id"] == r.data["selected_candidate"])
     keep = ("id", "core_name", "turns", "arrangement", "flux_density_peak_T", "loss_density_W_per_m3", "core_loss_W",
             "copper_loss_W", "total_loss_W", "temperature_rise_K", "core_volume_m3", "feasible")
+    def core_K(c):
+        return c["thermal"]["temperatures_K"].get("core") if isinstance(c.get("thermal"), dict) and "temperatures_K" in c["thermal"] else None
+
+    clamped = sorted({int(n.split()[1]) for n in notes if n.startswith("temperature ")})
+    not_covered = sorted({n for n in notes if not n.startswith("temperature ")})
+    notes = not_covered + ([f"some evaluations asked for {clamped[0]} to {clamped[-1]} degC, outside the measured range; the value at the "
+                            "nearest measured temperature was used for them (see core_K of each candidate)"] if clamped else [])
     return {
         "temperature_K": temperature_K, "v2_V": v2, "loss_source": "tool iGSE (shipped sets)" if reference is None else "measured-table reference R",
         "selected": {k: sel[k] for k in keep},
-        "hotspot_core_K": sel["thermal"]["temperatures_K"].get("core") if isinstance(sel.get("thermal"), dict) else None,
-        "ranking": [{k: c[k] for k in keep} for c in r.data["candidates"]],
+        "core_K_selected": core_K(sel),
+        "ranking": [{**{k: c[k] for k in keep}, "core_K": core_K(c)} for c in r.data["candidates"]],
         "candidate_counts": r.data["candidate_counts"],
         "reference_notes": sorted(set(notes)),
         "tool_warnings": [str(w) for w in r.warnings][:20],
