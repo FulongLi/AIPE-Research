@@ -1,0 +1,12 @@
+# Locked environment of topic 002 (Python 3.13.18, Ubuntu 24.04, ngspice 42+ds-3build1 from apt).
+# pip install -r requirements.lock
+aipe-electrical[sim,core] @ git+https://github.com/AIPE-Labs/AIPE-Electrical-Design@v0.6.0
+aipe-devices @ git+https://github.com/AIPE-Labs/AIPE-Semiconductor-Database@v3.6.0
+aipe-core==0.2.3
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+h5py==3.16.0
+pydantic==2.14.4
+PyYAML==6.0.5
+pytest==9.2.0
