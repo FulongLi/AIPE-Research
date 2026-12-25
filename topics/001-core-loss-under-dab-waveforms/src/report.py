@@ -473,8 +473,19 @@ unreviewed by AIPE.
     def val(p, x):
         return f"{x:.1f}" if p.unit == "W" else f"{x:.2f}"
 
+    site_rows = []
+
     def row(p, prediction, build, measurement, iclass, requirement):
         unit = "W" if p.unit == "W" else "1 (ratio)"
+        site_rows.append({
+            "id": p.id, "prediction": prediction, "quantity": p.quantity, "operating_point": p.operating_point,
+            "predicted": {"value": float(val(p, p.predicted)), "low": float(val(p, p.band_low)), "high": float(val(p, p.band_high)),
+                          "unit": "W" if p.unit == "W" else "1", "dominated_by": p.band_dominated_by},
+            "build": build if not build.startswith("As H") else build + " The transformer is the one of H1.",
+            "measurement": measurement, "instrument": {"class": iclass, "requirement": requirement},
+            "criterion": {"confirmed": f"measured value inside {val(p, p.band_low)} to {val(p, p.band_high)}",
+                          "refuted": "measured value outside that band",
+                          "inconclusive": f"measurement uncertainty wider than the band (half-width {val(p, (p.band_high - p.band_low) / 2)})"}})
         return f"""### {p.id}
 
 - **id:** `{p.id}`
@@ -595,3 +606,122 @@ which reads `results/hardware_predictions.csv`, writes
 inconclusive by the criteria above.
 """
     (T / "HARDWARE-STAGE.md").write_text(hw)
+
+    # ------------------------------------------------------------------ draft of the website page
+    def y(v, ind=0):
+        """Minimal YAML writer (strings as JSON strings, which YAML accepts)."""
+        pad = "  " * ind
+        if isinstance(v, dict):
+            return "".join(f"{pad}{k}:" + (f" {json.dumps(x)}{chr(10)}" if not isinstance(x, (dict, list)) else chr(10) + y(x, ind + 1)) for k, x in v.items())
+        out = ""
+        for item in v:
+            body = y(item, ind + 1)
+            out += f"{pad}- " + body[len(pad) + 2:]
+        return out
+
+    repo = "https://github.com/FulongLi/AIPE-Research/tree/9a6c9546a75971d67a5f3fe10da57826f1aa9511/topics/001-core-loss-under-dab-waveforms"
+    rec = common.record("N87")
+    up = rec["evidence"][0]
+    e15 = [cell(bias, H_dc_A_per_m=15, T_degC=t).measured_ratio_to_zero_bias for t in (25, 50, 70, 90)]
+    done = (f"Compared the design tool's Steinmetz and iGSE loss with {len(common.load_table('N87'))} measured rows for N87 and nine more ferrites; "
+            "held out the 85 to 120 kHz band; reran the 10 kW transformer design with measured loss; fitted and tested one DC-bias "
+            "correction; an independent checker recomputed the headline numbers; wrote five hardware predictions.")
+    limits = ("One small toroid per material: nothing here is agreement with a built E-core transformer. No data above 90 degC; the "
+              "published design is at 100 degC. Three-slope flux is not covered. DC bias is covered at the design flux only up to "
+              "15 A/m. Copper loss and temperature rise are the tool's unvalidated estimates. Not reviewed by a person.")
+    assert len(done) <= 400 and len(limits) <= 400, (len(done), len(limits))
+    front = {
+        "title": "Core loss under dual-active-bridge flux waveforms",
+        "question": ("How far are the Steinmetz equation and iGSE, as a converter design tool uses them, from measured core loss under the "
+                     "flux waveforms of a dual active bridge, and does the error move the transformer design of a 10 kW reference converter?"),
+        "status": "compared-with-open-data", "schema": 2,
+        "finding": (f"With measured loss in place of iGSE the design tool selects the same core and turns for the 10 kW transformer and the "
+                    f"total loss changes by at most {pct(abs(B['difference']['total_loss_change_used_for_verdict']), False, 1)}; the model is far off only for a cold core "
+                    f"({pct(h1T['25']['median_e'])} at 25 degC) and has no term for DC bias."),
+        "done": done, "limits": limits,
+        "evidence": [
+            {"kind": "open-data-comparison", "data_set": "Princeton MagNet packaged scalar core-loss databases (N87 and nine more ferrites)",
+             "source": f"{up['reference']}, commit {up['version']}, read through AIPE Magnetics Database 0.5.0 (record {rec['id']})",
+             "licence": rec["license"], "link": repo + "/results",
+             "note": "Third-party measurements on one toroid per material; marked by the database as unreviewed by AIPE."},
+            {"kind": "model", "description": ("Design rerun: analytical single-phase-shift model (AIPE Electrical Design 0.6.0) into the "
+                                              "waveform-informed transformer design (AIPE Magnetics Design 0.8.0), once with its iGSE and once "
+                                              "with loss read from the measured table"),
+             "link": repo + "/results/design_consequence.json"}],
+        "hardware_stage": site_rows, "software_stage_complete": True,
+        "ai_disclosure": ("Planned, computed, checked and written by AI agents: a builder and a separate checker that recomputed the headline "
+                          "numbers with its own code, supervised by a planning agent that rebuilt the results. No person has reviewed the "
+                          "code, the numbers or this text. Nothing was built or measured by AIPE."),
+    }
+    body = f"""
+## Research question
+
+Converter design tools compute transformer core loss with the Steinmetz equation or iGSE, fitted to sinusoidal data. A dual active
+bridge puts a triangular or trapezoidal flux on the core. How large is the error for the transformer of a 10 kW, 800 V to 400 V,
+100 kHz reference design, and does it change the design?
+
+## Hypothesis
+
+Written down before the first result: at zero DC bias and 50 % triangular flux, iGSE is within 20 % of the measured loss at the design
+point; and the error does not move the design (same core and turns, total loss within 10 %).
+
+## Existing knowledge
+
+That Steinmetz-type models err under non-sinusoidal flux and DC bias is established and is not claimed here. The design tool itself
+declares that its iGSE uses sinusoidal-fit parameters and models neither DC bias nor relaxation. What was missing is the size of the
+error for this tool, material and design. No literature reference is listed, because none was opened and checked for this page.
+
+## AI-assisted investigation
+
+The metric, the held-out data and the thresholds were registered first. The models as shipped were evaluated on every measured row;
+the 85 to 120 kHz band was held out and opened once. The reference transformer was redesigned with core loss read from the measured
+table. One correction, for DC bias, was fitted outside the held-out band and tested inside it against a refitted baseline. A separate
+checker recomputed the headline numbers from the raw table by another route.
+
+## Preliminary findings
+
+- At 90 degC, the highest temperature the data cover, the design is unchanged: E 70/33/32 with {B['measured']['selected']['turns']['primary']} : {B['measured']['selected']['turns']['secondary']} turns either way; total loss
+  {pct(B['difference']['total_loss_change'], digits=1)} at the design temperature and {pct(Be['total_loss_change'], digits=1)} at the estimated operating temperatures; hot-spot rise {B['difference']['hotspot_rise_change_K']:+.1f} K.
+- At the design point the median error of the shipped iGSE is {' / '.join(pct(h1T[t]['median_e']) for t in ('25', '50', '70', '90'))} at 25 / 50 / 70 / 90 degC.
+  The first hypothesis is inconclusive by its own rule ({h1T['25']['n']} to {h1T['90']['n']} rows per temperature, 20 required).
+- A DC bias of 15 A/m raises the measured loss at the design point to {min(e15):.2f} to {max(e15):.2f} times the zero-bias value. The model has no such term.
+- With flat dwell (leakage integrated in the transformer) iGSE falls behind: median {by_T(n87h, wclass='trapezoidal dwell 0.8')} at a dwell fraction of 0.8.
+- The two-parameter bias correction passes the held-out test for N87 ({pct(cell(cn, region='biased (|H_dc| > 2 A/m)').median_abs_e_corrected, False, 1)} against {pct(cell(cn, region='biased (|H_dc| > 2 A/m)').median_abs_e_baseline, False, 1)} for the baseline) but does not
+  help at the design point ({pct(cell(cn, region='biased, design box, triangular 50 %').median_abs_e_corrected, False, 1)} against {pct(cell(cn, region='biased, design box, triangular 50 %').median_abs_e_baseline, False, 1)}).
+
+## Limitations and unknowns
+
+The measurements are from one small toroid per material; the reference transformer is a large E core. The data end at 90 degC and the
+published design is at 100 degC. Flux with three slopes (uneven leakage split, voltage ratio away from 1) is not in the data. How much
+DC bias a real converter has is not addressed. Copper loss and temperature rise are the design tool's unvalidated estimates. The
+checker's other interpolations of the table lie about 1 % below the one used here.
+
+## Human review and validation
+
+None so far. No person has reviewed the code, the numbers or the text, and nothing has been built or measured by AIPE. The comparison
+is with third-party open measurements, which the database marks as unreviewed.
+
+## Open contributions
+
+The hardware stage lists five predictions with value, band, method, instrument requirement and criterion; the first needs one core set,
+one bobbin and a no-load test at room temperature. Measured results come back as a CSV file and are compared by one command. Loss data
+for N87 between 90 and 100 degC, and for three-slope flux, would close two of the gaps.
+"""
+    (T / "website").mkdir(exist_ok=True)
+    (T / "website" / "core-loss-under-dab-waveforms.md").write_text("---\n" + y(front) + "---\n" + body)
+    figs = f"""# Figures for the website page of topic 001
+
+To be drawn by the website in its own style from the result files of this repository
+({repo}/results). The repository's own versions are in `figures/`.
+
+| No. | Finding the title should state | Result file | Rows to select | x | y | Series | Kind of result (caption) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | At the design point iGSE overestimates the measured loss when the core is cold and is close when it is hot | `results/design_fixed_published.csv` | `v2_V == 400`, `T_degC <= 90`, `measured_covered` true, `dwell_fraction` in 0, 0.125, 0.2, 0.4 | `T_degC` | `e_tool` (times 100, %) | one line per `dwell_fraction` (0 = 50 % triangle, the reference design) | comparison of the design tool's model with open measurements (Princeton MagNet, N87 toroid), 100 kHz, 0.146 T, zero DC bias |
+| 2 | DC bias is not in the model: the error grows with the bias field | `results/map_heldout_by_bias.csv` | `material == N87`, `model == M2`, `wclass == "triangular 50 %"`, `Bband == "0.03-0.1 T"`, `n >= 20` | `Hband` (A/m) | `median_e` (times 100, %) | one line per `T` (degC) | comparison with open measurements, held-out band 85 to 120 kHz |
+| 3 | iGSE falls behind the measured loss as the flux dwells | `results/map_heldout_by_waveform_T.csv` | `material == N87`, `model == M2`, `n >= 20`, `wclass` in "triangular 50 %" (dwell 0) and "trapezoidal dwell 0.2 / 0.4 / 0.6 / 0.8" | dwell fraction from `wclass` | `median_e` (times 100, %) | one line per `T` (degC) | comparison with open measurements, held-out band, zero bias, all flux amplitudes |
+
+If only two figures are carried, take 1 and 2: the reference design has no dwell. The bar chart of the correction
+(`results/correction_heldout.csv`, columns `median_abs_e_uncorrected`, `median_abs_e_baseline`, `median_abs_e_corrected` by `region`
+for `material == N87`) can replace figure 3 where the page discusses the correction.
+"""
+    (T / "website" / "figures.md").write_text(figs)
