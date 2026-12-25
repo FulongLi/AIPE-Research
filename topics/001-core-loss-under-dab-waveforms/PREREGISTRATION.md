@@ -291,3 +291,50 @@ results and the fitted correction, and before any held-out result exists):
    as well (same rule, same thresholds), as a test of whether the form
    transfers. The verdict for N87 is the topic's; the others are reported beside
    it.
+
+2026-12-25, after the held-out band was opened:
+
+7. The first run of the held-out stage wrote the per-row evaluation and the
+   table `results/correction_heldout.csv` and then stopped with an error while
+   assembling the verdicts (material 3E6 has no held-out rows with DC bias).
+   The stage was rerun with that case handled. No model, parameter, region or
+   threshold was changed between the two runs.
+8. H1 cannot be decided under its own rule: the design-box cell holds 17 or 18
+   rows per temperature, fewer than the 20 the pre-registration requires. The
+   verdict is reported as inconclusive and the values are reported beside it.
+9. Comparison B (design temperature 90 degC) is covered by the table for the
+   selected design and the other ranked E-core candidates, whose core
+   temperatures in the tool's thermal network are 71 to 84 degC (the ranked
+   PM 87/70 candidates use the tool's lumped surface estimate, which reports no
+   core temperature). During its thermal iteration the design tool also asks
+   for loss at core temperatures above 90 degC for candidates that end up too
+   hot; for those evaluations the 90 degC value of the table is used, as
+   pre-registered for temperatures above the measured range. The core
+   temperature of every ranked candidate is recorded in
+   `results/design_consequence.json`.
+10. The bands of the hardware predictions (`HARDWARE-STAGE.md`) are assumptions
+    about the transfer from the toroid specimen to the wound E core. They were
+    set after the results were known and are not derived from data.
+11. The published values used by the third sanity anchor are read at run time
+    from the tagged record of AIPE-Workflows (commit
+    `e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8`), not from this file.
+
+2026-12-25, after the checker's report (`review/report.md`):
+
+12. "Total transformer loss of the selected design" was not defined precisely
+    enough. The design tool reports the total at the design temperature and,
+    separately, the losses at the temperatures its thermal model estimates.
+    Both changes are now computed and the larger in magnitude is held against
+    the thresholds. The verdict of comparison B is unchanged by this.
+13. M2 is the model as the tool evaluates it: the tool selects the parameter
+    set. On development rows of N87 just below and at the lower frequency
+    limit of the fitted sets it selects a set other than that of the row's
+    temperature. The description of M2 in the table above ("for the material
+    and temperature") is to be read that way.
+14. The checker's two other interpolations of the table at the design point
+    lie about 1 % below the pre-registered local regression. The
+    pre-registered reference is kept and the difference is published.
+15. H1 is additionally reported for the rows inside the fitted flux range of
+    each shipped set. This is a description added after the result; it does
+    not replace the pre-registered cell.
+

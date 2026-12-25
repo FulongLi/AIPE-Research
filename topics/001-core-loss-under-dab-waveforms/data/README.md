@@ -32,7 +32,7 @@ Other inputs, read at run time and not copied:
 
 | Input | Source | Version |
 | --- | --- | --- |
-| Steinmetz parameter sets (`set.magnet-fit-*`, `set.tdk-datasheet-fit-n87-100c`, `set.muhlethaler-2012-n87-25c`) and the core catalogue | AIPE Magnetics Database 0.5.0 through AIPE Magnetics Design 0.8.0 | tags `v0.5.0`, `v0.8.0` (commit `ee9d704fedd62c19c558dadad657d865688e4b20`) |
+| Steinmetz parameter sets (`set.magnet-fit-*`, `set.tdk-datasheet-fit-n87-100c` and one publication-based N87 set for 25 degC) and the core catalogue | AIPE Magnetics Database 0.5.0 through AIPE Magnetics Design 0.8.0 | tags `v0.5.0`, `v0.8.0` (commit `ee9d704fedd62c19c558dadad657d865688e4b20`) |
 | DAB operating point and Component Stress document | AIPE Electrical Design 0.6.0, `aipe-electrical dab-sps stress` | tag `v0.6.0` (commit `31d76ee037376651ac481f7f40103d3864a9b8f2`) |
 | Published reference design (values compared in `results/anchors.json`) | AIPE-Workflows `examples/dab-10kw/results-linux/tasks/magnetics-transformer-design/magnetics-design-result.json` | tag `v0.5.1` (commit `e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8`) |
 

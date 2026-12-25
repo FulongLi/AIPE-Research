@@ -63,7 +63,16 @@ N49 3195
   "p05_e": 0.2940070527784703,
   "p95_e": 0.4749951342606909,
   "median_abs_e": 0.3752295750507053,
-  "share_negative": 0.0
+  "share_negative": 0.0,
+  "inside_fitted_flux_range": {
+   "B_max_of_set_T": 0.1509,
+   "n": 8,
+   "median_e": 0.32860220012318175,
+   "p05_e": 0.277910375084122,
+   "p95_e": 0.36710881377007365,
+   "median_abs_e": 0.32860220012318175,
+   "share_negative": 0.0
+  }
  },
  "50": {
   "n": 18,
@@ -71,7 +80,16 @@ N49 3195
   "p05_e": 0.15832261401737424,
   "p95_e": 0.2413286397740121,
   "median_abs_e": 0.21021598957601273,
-  "share_negative": 0.0
+  "share_negative": 0.0,
+  "inside_fitted_flux_range": {
+   "B_max_of_set_T": 0.1659,
+   "n": 12,
+   "median_e": 0.2054324617806481,
+   "p05_e": 0.15156309595424985,
+   "p95_e": 0.23595613693009998,
+   "median_abs_e": 0.2054324617806481,
+   "share_negative": 0.0
+  }
  },
  "70": {
   "n": 18,
@@ -79,7 +97,16 @@ N49 3195
   "p05_e": 0.015990970303193342,
   "p95_e": 0.17713169299676795,
   "median_abs_e": 0.09501888295576388,
-  "share_negative": 0.0
+  "share_negative": 0.0,
+  "inside_fitted_flux_range": {
+   "B_max_of_set_T": 0.1695,
+   "n": 12,
+   "median_e": 0.12205081777478588,
+   "p05_e": 0.05065640851268412,
+   "p95_e": 0.17766808523192829,
+   "median_abs_e": 0.12205081777478588,
+   "share_negative": 0.0
+  }
  },
  "90": {
   "n": 18,
@@ -87,11 +114,20 @@ N49 3195
   "p05_e": -0.13932989609012686,
   "p95_e": 0.08426530431280237,
   "median_abs_e": 0.054441404894346845,
-  "share_negative": 0.6111111111111112
+  "share_negative": 0.6111111111111112,
+  "inside_fitted_flux_range": {
+   "B_max_of_set_T": 0.1693,
+   "n": 12,
+   "median_e": 0.009277907183537826,
+   "p05_e": -0.08438628671162052,
+   "p95_e": 0.09395752862973097,
+   "median_abs_e": 0.0458666098075472,
+   "share_negative": 0.4166666666666667
+  }
  }
 }
 == design
-A_100degC_as_published not decided here: the design temperature is outside the measured range {'core_changed': False, 'turns_changed': True, 'total_loss_change': -0.08398822694984986, 'core_loss_change': -0.1750587690698835, 'hotspot_rise_change_K': -1.8987571477839538, 'selected_infeasible': False, 'reference_rms_ln_scatter_at_selected_point': 0.01240322678964326, 'reference_covered_at_selected_point': True, 'difference_of_core_loss_resolved_by_reference': True}
-B_90degC_covered does not move the design {'core_changed': False, 'turns_changed': False, 'total_loss_change': 0.01067963949725348, 'core_loss_change': 0.02190505720694036, 'hotspot_rise_change_K': -0.7504243262559953, 'selected_infeasible': False, 'reference_rms_ln_scatter_at_selected_point': 0.01240322678964326, 'reference_covered_at_selected_point': True, 'difference_of_core_loss_resolved_by_reference': True}
+A_100degC_as_published not decided here: the design temperature is outside the measured range {'core_changed': False, 'turns_changed': True, 'total_loss_change': -0.08398822694984986, 'core_loss_change': -0.1750587690698835, 'hotspot_rise_change_K': -1.8987571477839538, 'selected_infeasible': False, 'reference_rms_ln_scatter_at_selected_point': 0.01240322678964326, 'reference_covered_at_selected_point': True, 'at_estimated_temperatures': {'core_K_tool': 347.70349625053257, 'core_K_measured': 344.1783331610916, 'core_loss_tool_W': 21.15077124653723, 'core_loss_measured_W': 17.71146172264296, 'total_loss_tool_W': 36.91564702225298, 'total_loss_measured_W': 33.90024802224658, 'core_loss_change': -0.16260917787843543, 'total_loss_change': -0.0816834931320235}, 'total_loss_change_used_for_verdict': 0.08398822694984986, 'difference_of_core_loss_resolved_by_reference': True}
+B_90degC_covered does not move the design {'core_changed': False, 'turns_changed': False, 'total_loss_change': 0.01067963949725348, 'core_loss_change': 0.02190505720694036, 'hotspot_rise_change_K': -0.7504243262559953, 'selected_infeasible': False, 'reference_rms_ln_scatter_at_selected_point': 0.01240322678964326, 'reference_covered_at_selected_point': True, 'at_estimated_temperatures': {'core_K_tool': 345.7453969490612, 'core_K_measured': 344.195237070015, 'core_loss_tool_W': 19.038291234167634, 'core_loss_measured_W': 17.725404270525956, 'total_loss_tool_W': 35.22523564699806, 'total_loss_measured_W': 33.91491419373296, 'core_loss_change': -0.06896033617163422, 'total_loss_change': -0.037198372961821824}, 'total_loss_change_used_for_verdict': 0.037198372961821824, 'difference_of_core_loss_resolved_by_reference': True}
 == figures
 == report

@@ -2,6 +2,16 @@
  "comparisons": {
   "A_100degC_as_published": {
    "difference": {
+    "at_estimated_temperatures": {
+     "core_K_measured": 344.1783331610916,
+     "core_K_tool": 347.70349625053257,
+     "core_loss_change": -0.16260917787843543,
+     "core_loss_measured_W": 17.71146172264296,
+     "core_loss_tool_W": 21.15077124653723,
+     "total_loss_change": -0.0816834931320235,
+     "total_loss_measured_W": 33.90024802224658,
+     "total_loss_tool_W": 36.91564702225298
+    },
     "core_changed": false,
     "core_loss_change": -0.1750587690698835,
     "difference_of_core_loss_resolved_by_reference": true,
@@ -28,9 +38,18 @@
      }
     },
     "total_loss_change": -0.08398822694984986,
+    "total_loss_change_used_for_verdict": 0.08398822694984986,
     "turns_changed": true
    },
    "measured": {
+    "at_estimated_temperatures": {
+     "core_W": 17.71146172264296,
+     "total_W": 33.90024802224658,
+     "windings_W": {
+      "primary": 9.6836480255838,
+      "secondary": 6.5051382740198225
+     }
+    },
     "candidate_counts": {
      "evaluated": 33,
      "feasible": 9,
@@ -234,6 +253,14 @@
     "v2_V": 400.0
    },
    "tool": {
+    "at_estimated_temperatures": {
+     "core_W": 21.15077124653723,
+     "total_W": 36.91564702225298,
+     "windings_W": {
+      "primary": 9.275568015082479,
+      "secondary": 6.489307760633274
+     }
+    },
     "candidate_counts": {
      "evaluated": 35,
      "feasible": 12,
@@ -490,6 +517,16 @@
   },
   "B_90degC_covered": {
    "difference": {
+    "at_estimated_temperatures": {
+     "core_K_measured": 344.195237070015,
+     "core_K_tool": 345.7453969490612,
+     "core_loss_change": -0.06896033617163422,
+     "core_loss_measured_W": 17.725404270525956,
+     "core_loss_tool_W": 19.038291234167634,
+     "total_loss_change": -0.037198372961821824,
+     "total_loss_measured_W": 33.91491419373296,
+     "total_loss_tool_W": 35.22523564699806
+    },
     "core_changed": false,
     "core_loss_change": 0.02190505720694036,
     "difference_of_core_loss_resolved_by_reference": true,
@@ -516,9 +553,18 @@
      }
     },
     "total_loss_change": 0.01067963949725348,
+    "total_loss_change_used_for_verdict": 0.037198372961821824,
     "turns_changed": false
    },
    "measured": {
+    "at_estimated_temperatures": {
+     "core_W": 17.725404270525956,
+     "total_W": 33.91491419373296,
+     "windings_W": {
+      "primary": 9.684785557834505,
+      "secondary": 6.504724365372501
+     }
+    },
     "candidate_counts": {
      "evaluated": 33,
      "feasible": 9,
@@ -720,6 +766,14 @@
     "v2_V": 400.0
    },
    "tool": {
+    "at_estimated_temperatures": {
+     "core_W": 19.038291234167634,
+     "total_W": 35.22523564699806,
+     "windings_W": {
+      "primary": 9.680731284527804,
+      "secondary": 6.5062131283026226
+     }
+    },
     "candidate_counts": {
      "evaluated": 33,
      "feasible": 10,

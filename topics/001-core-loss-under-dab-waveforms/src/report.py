@@ -22,7 +22,16 @@ MEAS_ACCURACY = 0.05      # accuracy asked of an absolute loss measurement
 MEAS_RATIO_ACCURACY = 0.03
 
 # what the independent checker found for each claim (words only; the numbers are in review/report.md)
-CHECKER = {}
+CHECKER = {
+    "C1": "agrees (own fit; exponents to rounding)",
+    "C2": "agrees for the tool run of the two design temperatures (its own waveform source); the published record itself not re-derived",
+    "C3": "agrees, rows and medians identical; notes that the 25 degC value depends on rows above the fitted flux range of the set",
+    "C4": "agrees, all medians equal at 0.1 percentage point",
+    "C5": "agrees for the medians and the 15 A/m ratio; its two other interpolations of the table at the design point lie about 1 % below the builder's (D1)",
+    "C6": "agrees on fit and held-out errors; notes that on 528 development rows near 50 kHz the tool selects another set than the row's temperature (D2)",
+    "C7": "verdict agrees (21 turns lowest, inside the thresholds); core loss about 1 % lower with its interpolation (D1); asked which total the threshold applies to (D3, now both are given); hot-spot rise not recomputed",
+    "C8": "tool values agree; measured values about 1 % lower with its interpolation (D1)",
+}
 
 
 def pct(x: float, signed: bool = True, digits: int = 0) -> str:
@@ -77,17 +86,17 @@ def predictions(r: dict) -> pd.DataFrame:
                      "igse_inside_band": bool(value * (1 - rel_band) <= model <= value * (1 + rel_band)), "band_dominated_by": dominated})
 
     transfer = "transfer from the toroid specimen of the table to the E core (shape, lot); assumed, not derived"
-    add("P1", "core loss", "100 kHz, 0.146 T, 50 % triangle, zero bias, core at 25 degC", fx(25).core_loss_measured_W, BAND_ABSOLUTE,
+    add("H1", "core loss", "100 kHz, 0.146 T, 50 % triangle, zero bias, core at 25 degC", fx(25).core_loss_measured_W, BAND_ABSOLUTE,
         fx(25).core_loss_tool_W, transfer, "W")
-    add("P2", "ratio of core loss at 25 degC to core loss at 90 degC", "100 kHz, 0.146 T, 50 % triangle, zero bias",
+    add("H2", "ratio of core loss at 25 degC to core loss at 90 degC", "100 kHz, 0.146 T, 50 % triangle, zero bias",
         fx(25).core_loss_measured_W / fx(90).core_loss_measured_W, BAND_RATIO_T, fx(25).core_loss_tool_W / fx(90).core_loss_tool_W,
         "temperature non-uniformity of a large core and lot variation of the temperature of minimum loss; assumed", "1")
-    add("P3", "core loss", "100 kHz, 0.146 T, 50 % triangle, zero bias, core at 90 degC", fx(90).core_loss_measured_W, BAND_ABSOLUTE,
+    add("H3", "core loss", "100 kHz, 0.146 T, 50 % triangle, zero bias, core at 90 degC", fx(90).core_loss_measured_W, BAND_ABSOLUTE,
         fx(90).core_loss_tool_W, transfer, "W")
     g25 = cell(b, H_dc_A_per_m=15, T_degC=25).measured_ratio_to_zero_bias
-    add("P4", "ratio of core loss with 15 A/m DC field in the ferrite to core loss without", "100 kHz, 0.146 T, 50 % triangle, core at 25 degC",
+    add("H4", "ratio of core loss with 15 A/m DC field in the ferrite to core loss without", "100 kHz, 0.146 T, 50 % triangle, core at 25 degC",
         g25, BAND_RATIO_BIAS, 1.0, "knowledge of the DC field inside the ferrite of a mated E core (residual gap); assumed", "1")
-    add("P5", "ratio of core loss with flat dwell fraction 0.2 to core loss of the triangle of equal amplitude",
+    add("H5", "ratio of core loss with flat dwell fraction 0.2 to core loss of the triangle of equal amplitude",
         "100 kHz, 0.146 T, zero bias, core at 90 degC", fx(90, 0.2).core_loss_measured_W / fx(90).core_loss_measured_W, BAND_RATIO_DWELL,
         fx(90, 0.2).core_loss_tool_W / fx(90).core_loss_tool_W, "lot variation of the relaxation behaviour; assumed", "1")
     return pd.DataFrame(rows)
@@ -107,6 +116,7 @@ def render() -> None:
     bias = r["design_bias_sensitivity"]
     dc = r["design_consequence"]
     A, B = dc["comparisons"]["A_100degC_as_published"], dc["comparisons"]["B_90degC_covered"]
+    Be = B["difference"]["at_estimated_temperatures"]
     corr = r["correction_heldout"]
     cn = corr[corr.material == "N87"]
     cfit = r["correction_fit_dev"]["N87"]["correction"]
@@ -135,9 +145,32 @@ def render() -> None:
     survive = [g for g, v in verd.items() if v.get("survives") is True]
     fail = [g for g, v in verd.items() if v.get("survives") is False]
     untest = [g for g, v in verd.items() if v.get("survives") is None]
-    muh = sum(v for k, v in r["map_dev_sets_used"]["N87"].items() if "muhlethaler" in k)
+    muh = sum(v for k, v in r["map_dev_sets_used"]["N87"].items() if "set.publication-" in k)
     win = r["reference_window_sensitivity"].relative_change.abs().max()
     scatter = fixed[(fixed.dwell_fraction == 0) & (fixed.T_degC <= 90)].measured_rms_ln_scatter.max()
+
+    dgrid = [0.0, 0.125, 0.2, 0.4, 0.6]
+    dwell_table = chr(10).join(
+        f"| {180 * dw:.1f} deg | {dw:g} | " + " | ".join(pct(fx(t, dw).e_tool) for t in (25, 50, 70, 90)) + " |" for dw in dgrid)
+
+    def outside(t):
+        import numpy as np
+        nodes = [0.0, 0.2, 0.4, 0.6]            # tabulated duty sets; 0.125 is itself interpolated between the first two
+        e = [fx(t, dw).e_tool for dw in nodes]
+        x = np.linspace(0, 0.6, 1081)
+        bad = np.abs(np.interp(x, nodes, e)) > 0.10
+        spans, start = [], None
+        for xi, flag in zip(x, bad):
+            if flag and start is None:
+                start = xi
+            if not flag and start is not None:
+                spans.append((start, xi))
+                start = None
+        if start is not None:
+            spans.append((start, x[-1]))
+        return "none up to 108 deg" if not spans else ", ".join(f"{180 * a:.0f} to {180 * b:.0f} deg" for a, b in spans)
+
+    dwell_ranges = "; ".join(f"{t} degC: {outside(t)}" for t in (25, 50, 70, 90))
 
     others = held[(held.model == "M2") & (held.wclass == "triangular 50 %")]
     other_rows = []
@@ -169,25 +202,38 @@ that error move the transformer design of the 10 kW reference converter?
    taken from the measured N87 table instead of iGSE, at the highest
    temperature the table covers (90 degC), the design tool selects the same
    core and turns (E 70/33/32, {B['measured']['selected']['turns']['primary']} : {B['measured']['selected']['turns']['secondary']});
-   total transformer loss changes by {pct(B['difference']['total_loss_change'], digits=1)}
-   and the hot-spot rise by {B['difference']['hotspot_rise_change_K']:+.1f} K
-   (pre-registered thresholds for "does not move": at most 5 % and 3 K).
+   total transformer loss changes by {pct(B['difference']['total_loss_change'], digits=1)} with both
+   losses taken at the design temperature and by {pct(Be['total_loss_change'], digits=1)} with both taken at
+   the temperatures the tool's thermal model estimates (core at {Be['core_K_tool'] - 273.15:.0f} degC:
+   core loss {Be['core_loss_tool_W']:.1f} W by iGSE, {Be['core_loss_measured_W']:.1f} W from the table); the hot-spot
+   rise changes by {B['difference']['hotspot_rise_change_K']:+.1f} K (pre-registered thresholds for "does not
+   move": at most 5 % and 3 K; the larger of the two loss changes is used). At
+   the design temperature the two core losses differ by less than the
+   uncertainty of reading the table (item D1 of the checker's report), which
+   is no difference.
 2. **At the design point the shipped iGSE is close when the core is hot and far
    off when it is cold.** For the 50 % triangle at 100 kHz and 0.10 to 0.20 T,
    zero bias, the median error of iGSE with the tool's shipped parameters
    against the measured rows is {pct(h1T['25']['median_e'])} at 25 degC,
    {pct(h1T['50']['median_e'])} at 50 degC, {pct(h1T['70']['median_e'])} at 70 degC and
    {pct(h1T['90']['median_e'])} at 90 degC ({h1T['25']['n']} to {h1T['90']['n']} rows per
-   temperature, held out). The pre-registered hypothesis (within 20 % at every
+   temperature, held out). At 90 degC the rows spread from {pct(h1T['90']['p05_e'])} to
+   {pct(h1T['90']['p95_e'])} (5th to 95th percentile), so that is no difference. The pre-registered hypothesis (within 20 % at every
    temperature) is formally **inconclusive**, because the cell holds fewer than
    the 20 rows required; taken at face value the numbers refute it at 25 and
-   50 degC and meet it at 70 and 90 degC.
+   50 degC and meet it at 70 and 90 degC. Part of the cold-core error is the
+   tool being used above the flux range its 25 degC set was fitted on
+   (up to {h1T['25']['inside_fitted_flux_range']['B_max_of_set_T']:.3f} T): on the rows inside each set's range the medians are
+   {' / '.join(pct(h1T[t]['inside_fitted_flux_range']['median_e']) for t in ('25', '50', '70', '90'))} ({h1T['25']['inside_fitted_flux_range']['n']} to {h1T['90']['inside_fitted_flux_range']['n']} rows).
 3. **Dwell.** iGSE falls behind the measured loss as the flux dwells: in the
    held-out band the median error goes from {by_T(n87h, wclass='triangular 50 %')}
    (triangle; 25 / 50 / 70 / 90 degC) to {by_T(n87h, wclass='trapezoidal dwell 0.8')}
-   at a dwell fraction of 0.8. This matters only for a transformer with
-   integrated leakage; the reference design keeps the series inductance outside
-   the transformer and its flux is a triangle at every load.
+   at a dwell fraction of 0.8 (all flux amplitudes). This matters only for a
+   transformer with integrated leakage; the reference design keeps the series
+   inductance outside the transformer and its flux is a triangle at every
+   load. At the design flux amplitude and within the phase-shift range of the
+   modulation the effect is smaller; the table further down gives it by phase
+   shift.
 4. **DC bias is the large unmodelled term.** At 15 A/m the measured loss at the
    design point is {' / '.join(f"{cell(bias, H_dc_A_per_m=15, T_degC=t).measured_ratio_to_zero_bias:.2f}" for t in (25, 50, 70, 90))}
    times the zero-bias value (25 / 50 / 70 / 90 degC). For 20 turns on an
@@ -253,9 +299,27 @@ shipped iGSE against DC bias. Right: the bias factor against its baseline.*
   {cell(bias, H_dc_A_per_m=15, T_degC=90).measured_ratio_to_zero_bias:.2f} to {cell(bias, H_dc_A_per_m=15, T_degC=50).measured_ratio_to_zero_bias:.2f}
   if 15 A/m of DC bias is present. The tool's own value with the cold-core set
   is {fx(25).core_loss_tool_W:.1f} W at 25 degC.
-- With integrated leakage (flat dwell, nominal phase shift, dwell fraction
-  0.125) the error of iGSE at the design point would be
-  {' / '.join(pct(fx(t, 0.125).e_tool) for t in (25, 50, 70, 90))} (25 / 50 / 70 / 90 degC).
+- Temperature step between the shipped sets, for judging run A: at the
+  published point the tool gives {fx(90).core_loss_tool_W:.1f} W with its 90 degC set and
+  {fx(100).core_loss_tool_W:.1f} W with its 100 degC set ({pct(fx(100).core_loss_tool_W / fx(90).core_loss_tool_W - 1)} for 10 K), while
+  the measured loss falls from 70 to 90 degC ({fx(70).core_loss_measured_W:.1f} W to {fx(90).core_loss_measured_W:.1f} W).
+  The two sets have different origins (a fit to this table; a fit to a
+  manufacturer's datasheet).
+
+## If the leakage were integrated (flat dwell, voltage ratio 1)
+
+The dwell fraction equals the phase shift divided by 180 deg. Error of the
+shipped iGSE at the design point (100 kHz, 0.146 T, zero bias) against the
+table:
+
+| Phase shift | Dwell fraction | 25 degC | 50 degC | 70 degC | 90 degC |
+| --- | --- | --- | --- | --- | --- |
+{dwell_table}
+
+Phase-shift range in which the error is outside the +-10 % that the
+pre-registration calls systematic: {dwell_ranges}. Single-phase-shift
+modulation uses 0 to 90 deg; the nominal point is 22.5 deg. At 0.146 T the
+table does not cover a dwell fraction of 0.8.
 
 ## Other materials (held-out band, 50 % triangle, zero bias, shipped iGSE)
 
@@ -310,6 +374,31 @@ Inputs, licences and checksums: [data/README.md](data/README.md) and
 Independent recomputation: [review/report.md](review/report.md). Run log:
 `results/run-log.txt`.
 
+## What the checker found
+
+A separate agent recomputed the headline numbers from the raw tables with its
+own code and other interpolations ([review/report.md](review/report.md)). Row
+counts, medians, the fit of the shipped sets, the bias factor and the tool's
+design runs agree. Three points are published as it raised them:
+
+- D1. Its two other readings of the table at the design point lie about 1 %
+  below the local plane fit used here, because that fit pools neighbouring
+  frequencies. The pre-registered reference was kept; no conclusion depends on
+  the difference, and the core-loss difference of comparison B at the design
+  temperature is inside it.
+- D2. "Shipped iGSE" means the set the tool selects. On {muh} development rows of
+  N87 near 50 kHz and some more at 50.01 kHz that is not the set of the row's
+  temperature. No held-out row is affected.
+- D3. The total-loss change of comparison B has the opposite sign and a larger
+  size when both losses are taken at the estimated operating temperatures
+  instead of the design temperature. Both are now reported and the larger one
+  is held against the threshold.
+
+Not checked by the checker: the hot-spot rise with measured loss, the tool's
+copper, leakage and thermal models, comparison A beyond the tool run, the
+bootstrap spreads, the bias factor for the other nine materials, the figures
+and the wording of these pages.
+
 ## Reviewed by a human
 
 Nothing yet. The builder and the checker are AI agents; the owner has not
@@ -336,7 +425,7 @@ concerns hardware of AIPE.
 | C4 | The shipped iGSE underestimates increasingly with dwell: held-out band, zero bias, median error {by_T(n87h, wclass='triangular 50 %')} for the triangle and {by_T(n87h, wclass='trapezoidal dwell 0.8')} at dwell fraction 0.8 (development rows: {by_T(n87d, wclass='trapezoidal dwell 0.8')}). Systematic by the pre-registered definition at dwell 0.8 for 25 to 70 degC. | comparison with open measurements (Princeton MagNet) | percentile ranges per cell in the file | `results/map_heldout_by_waveform_T.csv`, `results/map_dev_by_waveform_T.csv` | {_commit('map_heldout_by_waveform_T.csv')} | {chk('C4')} |
 | C5 | DC bias is not modelled and is large: held-out band, 50 % triangle, 0.03 to 0.1 T, median error of the shipped iGSE {by_T(hb, Hband=15)} at 15 A/m, {by_T(hb, Hband=30)} at 30 A/m, {by_T(hb, Hband=45)} at 45 A/m. At the design point the measured loss at 15 A/m is {' / '.join(f"{cell(bias, H_dc_A_per_m=15, T_degC=t).measured_ratio_to_zero_bias:.2f}" for t in (25, 50, 70, 90))} times the zero-bias value; 30 A/m is not covered there. | comparison with open measurements (Princeton MagNet) | {tol_ref} | `results/map_heldout_by_bias.csv`, `results/design_bias_sensitivity.csv` | {_commit('design_bias_sensitivity.csv')} | {chk('C5')} |
 | C6 | The bias factor `F = 1 + c (1 - s ((T - 25)/65)^2) (H_dc/30)^2`, c = {cfit['c']:.3f}, s = {cfit['s']:.3f} (N87, fitted on development rows) survives the held-out test: median absolute error on biased held-out rows {pct(cell(cn, region='biased (|H_dc| > 2 A/m)').median_abs_e_corrected, False, 1)} against {pct(cell(cn, region='biased (|H_dc| > 2 A/m)').median_abs_e_baseline, False, 1)} for the refitted baseline and {pct(cell(cn, region='biased (|H_dc| > 2 A/m)').median_abs_e_uncorrected, False, 1)} uncorrected. It does not improve the design box ({pct(cell(cn, region='biased, design box, triangular 50 %').median_abs_e_corrected, False, 1)} against {pct(cell(cn, region='biased, design box, triangular 50 %').median_abs_e_baseline, False, 1)} baseline). Same form on other materials: survives for {', '.join(g for g in survive if g != 'N87')}; does not survive for {', '.join(fail)}; not testable for {', '.join(untest)}. | comparison with open measurements (Princeton MagNet) | bootstrap over frequency x temperature blocks, 10 seeds: ratio corrected / baseline {cell(cn, region='biased (|H_dc| > 2 A/m)').corrected_over_baseline_median:.2f} (range {cell(cn, region='biased (|H_dc| > 2 A/m)').corrected_over_baseline_min:.2f} to {cell(cn, region='biased (|H_dc| > 2 A/m)').corrected_over_baseline_max:.2f}) | `results/correction_heldout.csv`, `results/correction_fit_dev.json`, `results/heldout_verdicts.json` | {_commit('correction_heldout.csv')} | {chk('C6')} |
-| C7 | The error does not move the reference design: at 90 degC the design tool selects the same core and turns with measured loss as with iGSE; total loss {pct(B['difference']['total_loss_change'], digits=1)}, hot-spot rise {B['difference']['hotspot_rise_change_K']:+.1f} K. H2 confirmed in the covered comparison. At 100 degC (not covered by the table) the turns change from {A['tool']['selected']['turns']['primary']} to {A['measured']['selected']['turns']['primary']}; not decided. | analysis (design calculation) with loss from open measurements (Princeton MagNet) | thresholds 5 % and 3 K; {tol_ref} | `results/design_consequence.json` | {_commit('design_consequence.json')} | {chk('C7')} |
+| C7 | The error does not move the reference design: at 90 degC the design tool selects the same core and turns with measured loss as with iGSE; total loss {pct(B['difference']['total_loss_change'], digits=1)} at the design temperature and {pct(Be['total_loss_change'], digits=1)} at the estimated operating temperatures, hot-spot rise {B['difference']['hotspot_rise_change_K']:+.1f} K. H2 confirmed in the covered comparison. At 100 degC (not covered by the table) the turns change from {A['tool']['selected']['turns']['primary']} to {A['measured']['selected']['turns']['primary']}; not decided. | analysis (design calculation) with loss from open measurements (Princeton MagNet) | thresholds 5 % and 3 K; {tol_ref} | `results/design_consequence.json` | {_commit('design_consequence.json')} | {chk('C7')} |
 | C8 | The published design held fixed: the table gives {fx(90).core_loss_measured_W:.1f} W core loss at 90 degC, {fx(70).core_loss_measured_W:.1f} W at 70 degC and {fx(25).core_loss_measured_W:.1f} W at 25 degC, against {fx(90).core_loss_tool_W:.1f} W, {fx(70).core_loss_tool_W:.1f} W and {fx(25).core_loss_tool_W:.1f} W from the shipped iGSE at those temperatures and the published {pubsel['core_loss_W']:.1f} W (100 degC set). | analysis with loss from open measurements (Princeton MagNet) | {tol_ref}; transfer to the E core not quantified | `results/design_fixed_published.csv` | {_commit('design_fixed_published.csv')} | {chk('C8')} |
 
 Evidence types: analysis; circuit simulation; field simulation; comparison with
@@ -375,154 +464,117 @@ unreviewed by AIPE.
     (T / "claims.md").write_text(claims)
 
     # ------------------------------------------------------------------ hardware stage
-    def prow(p):
-        if p.unit == "W":
-            val, band, model = f"{p.predicted:.1f} W", f"{p.band_low:.1f} to {p.band_high:.1f} W", f"{p.igse_shipped:.1f} W"
-        else:
-            val, band, model = f"{p.predicted:.2f}", f"{p.band_low:.2f} to {p.band_high:.2f}", f"{p.igse_shipped:.2f}"
-        return (f"| {p.id} | {p.quantity} | {p.operating_point} | {val} | {band} | {p.band_dominated_by} | {model} "
-                f"({'inside' if p.igse_inside_band else 'outside'} the band) |")
-
     P = {p.id: p for p in pred.itertuples()}
+    design_ref = ("the published transformer, AIPE-Workflows tag `v0.5.1` (commit `e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8`, "
+                  "`examples/dab-10kw/results-linux/tasks/magnetics-transformer-design/magnetics-design-result.json`): core set "
+                  "E 70/33/32 in N87, ungapped, 20 primary and 10 secondary turns; thin wire is enough, the secondary stays open")
+    err2ns = s_va * 2 * math.pi * 100e3 * 2e-9
+
+    def val(p, x):
+        return f"{x:.1f}" if p.unit == "W" else f"{x:.2f}"
+
+    def row(p, prediction, build, measurement, iclass, requirement):
+        unit = "W" if p.unit == "W" else "1 (ratio)"
+        return f"""### {p.id}
+
+- **id:** `{p.id}`
+- **prediction:** {prediction}
+- **quantity:** {p.quantity}
+- **operating_point:** {p.operating_point}
+- **predicted:** value {val(p, p.predicted)}, low {val(p, p.band_low)}, high {val(p, p.band_high)}, unit {unit}; dominated_by: {p.band_dominated_by}.
+  For comparison the shipped iGSE gives {val(p, p.igse_shipped)} ({'inside' if p.igse_inside_band else 'outside'} the band).
+- **build:** {build}
+- **measurement:** {measurement}
+- **instrument:** class: {iclass}; requirement: {requirement}
+- **criterion:** confirmed if the measured value lies in {val(p, p.band_low)} to {val(p, p.band_high)}; refuted if outside;
+  inconclusive if the measurement uncertainty is wider than the band (half-width {val(p, (p.band_high - p.band_low) / 2)}).
+"""
+
+    scope = "oscilloscope of at least 200 MHz with a high-voltage differential probe and a coaxial shunt or current probe of at least 50 MHz each, deskewed"
+    two_w = ("two-winding B-H loop: voltage of the open winding times current of the driven winding, averaged over the cycle, "
+             "with the transformer at no load")
+    rows_md = [
+        row(P["H1"], f"At no load and with the core at 25 degC the core loss of the wound E 70/33/32 is {P['H1'].predicted:.1f} W, as the toroid table says, "
+                     f"and not the {P['H1'].igse_shipped:.1f} W of the shipped iGSE.",
+            f"{design_ref}. One full bridge on the primary at 800 V DC, 100 kHz, 50 % duty (or 400 V on the 10-turn winding), series blocking capacitor.",
+            two_w, scope,
+            f"{pct(MEAS_ACCURACY, False)} of the loss. The magnetising branch draws about {s_va:.0f} VA (peak magnetising current {mag['current_peak_A']:.2f} A, "
+            f"tool estimate of {mag['inductance_H'] * 1e3:.1f} mH), power factor about {pf25:.2f}; a channel skew of 2 ns shifts the result by about "
+            f"{err2ns:.1f} W ({pct(err2ns / P['H1'].predicted, False, 1)}). The effect to resolve, table against model, is {pct(P['H1'].igse_shipped / P['H1'].predicted - 1)}: "
+            "an electrical measurement is enough, calorimetry is not needed."),
+        row(P["H2"], f"The core loss at 25 degC is {P['H2'].predicted:.2f} times the core loss at 90 degC (shipped iGSE: {P['H2'].igse_shipped:.2f}).",
+            "As H1, in a thermal chamber or oil bath.", two_w + ", ratio of the two temperatures", scope,
+            f"{pct(MEAS_RATIO_ACCURACY, False)} of the ratio; probe gain errors cancel. At 90 degC the power factor is about {pf90:.2f}, so 2 % needs a skew below "
+            f"{skew * 1e9:.1f} ns; verify the deskew on a non-inductive load. The two candidate values differ by {pct(P['H2'].igse_shipped / P['H2'].predicted - 1)}."),
+        row(P["H3"], f"At no load and with the core at 90 degC the core loss is {P['H3'].predicted:.1f} W.",
+            "As H2.", "calorimetry of the transformer at no load (or the two-winding B-H loop if the skew requirement of H2 is shown to be met)",
+            "closed calorimeter or steady-state substitution with DC heating, resolving 1 W",
+            f"{pct(MEAS_ACCURACY, False)} of {P['H3'].predicted:.0f} W. This row tests the transfer from the toroid to the E core only: the table "
+            f"({P['H3'].predicted:.1f} W) and the shipped iGSE ({P['H3'].igse_shipped:.1f} W) both lie inside the band and cannot be told apart by it."),
+        row(P["H4"], f"A DC field of 15 A/m in the ferrite raises the core loss at 25 degC by {pct(P['H4'].predicted - 1, False)}; the model has no such term.",
+            f"As H1, with a DC current source feeding a third winding through a choke. 15 A/m is {cell(bias, H_dc_A_per_m=15, T_degC=25).I_dc_ungapped_A * n1:.1f} "
+            f"ampere-turns for an ideal ungapped core ({cell(bias, H_dc_A_per_m=15, T_degC=25).I_dc_ungapped_A:.2f} A in 20 turns); with a residual mating gap more, "
+            f"by the ratio of material to effective permeability (tool estimate {dc['material_initial_permeability']:.0f} / {mag['effective_permeability']:.0f}). "
+            "Measure the small-signal inductance of the mated set first and scale the DC ampere-turns by it.",
+            two_w + ", ratio with and without bias", scope + "; DC current source with 1 % accuracy",
+            f"{pct(MEAS_RATIO_ACCURACY, False)} of the ratio against a predicted rise of {pct(P['H4'].predicted - 1, False)}. Interpolated from the table under a "
+            f"quadratic rise, the loss is 10 % up at about {i10 * n1:.1f} ampere-turns at 25 degC and {i10_90 * n1:.1f} at 90 degC (ungapped)."),
+        row(P["H5"], f"With a flat dwell of 0.2 of the period the core loss at 90 degC is {P['H5'].predicted:.2f} times that of the triangle of equal amplitude "
+                     f"(shipped iGSE: {P['H5'].igse_shipped:.2f}). Relevant only if the leakage is integrated into the transformer.",
+            "As H2, driven by a full bridge with phase-shifted legs (voltage +V, 0, -V, 0) and the DC link raised by 1 / 0.8 to keep the amplitude.",
+            "calorimetry at no load, ratio of the two waveforms at equal amplitude and temperature",
+            "closed calorimeter or steady-state substitution with DC heating, resolving 0.5 W",
+            f"{pct(MEAS_RATIO_ACCURACY, False)} of the ratio; the two candidate values differ by {pct(P['H5'].igse_shipped / P['H5'].predicted - 1)}, the smallest "
+            "effect of the five, and the stepped voltage makes the electrical method more exposed to skew."),
+    ]
     hw = f"""# Hardware stage (to be validated): 001 Core loss under dual-active-bridge flux waveforms
 
 Nothing in this topic has been built or measured by AIPE. This file hands the
-open part over. Rows are ordered so that the cheapest decisive experiment comes
-first.
+open part over. One row per prediction; rows are ordered so that the cheapest
+decisive experiment comes first. The fields are the ones the AIPE website's
+research page takes.
 
-The predictions are the measured N87 toroid table (Princeton MagNet) read at
-the operating point of the published transformer and scaled by the effective
-volume of E 70/33/32 ({dc['core']['effective_volume_m3'] * 1e6:.0f} cm^3). The bands are
-**assumptions** for the transfer from that toroid to the wound E core; the
-table itself scatters by at most {pct(scatter, False, 1)} rms about the reading. The
-experiments exist to test exactly that transfer. Values:
-`results/hardware_predictions.csv` (commit {_commit('design_fixed_published.csv')} for its inputs).
+The predicted values are the measured N87 toroid table (Princeton MagNet) read
+at the operating point of the published transformer and scaled by the
+effective volume of E 70/33/32 ({dc['core']['effective_volume_m3'] * 1e6:.0f} cm^3). The bands are
+**assumptions** about the transfer from that toroid to the wound E core
+({pct(BAND_ABSOLUTE, False)} for an absolute loss, {pct(BAND_RATIO_T, False)}, {pct(BAND_RATIO_BIAS, False)} and {pct(BAND_RATIO_DWELL, False)} for
+the three ratios); the table itself scatters by at most {pct(scatter, False, 1)} rms about
+the reading. The experiments test exactly that transfer. Values:
+`results/hardware_predictions.csv`.
 
-## Predictions to test
+Why a no-load test is enough: in this design the series inductance is outside
+the transformer, so the core flux is the integral of one bridge voltage, a
+50 % triangle whose amplitude does not depend on load or phase shift
+(analysis). The loaded converter adds nothing to the core excitation except a
+possible DC bias.
 
-| Id | Quantity | Operating point | Predicted value | Band | What dominates the band | Shipped iGSE for comparison |
-| --- | --- | --- | --- | --- | --- | --- |
-{chr(10).join(prow(p) for p in pred.itertuples())}
+## Rows
 
-Device for all rows: the published transformer, AIPE-Workflows tag `v0.5.1`
-(commit `e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8`),
-`examples/dab-10kw/results-linux/tasks/magnetics-transformer-design/magnetics-design-result.json`:
-core set E 70/33/32 in N87, ungapped, 20 primary turns, 10 secondary turns.
-For P1 to P4 the windings may be thin wire: the secondary is left open and
-carries no current.
+{chr(10).join(rows_md)}
+## Test matrix and practicalities
 
-Why the no-load test is enough for P1 to P4: in this design the series
-inductance is outside the transformer, so the core flux is the integral of one
-bridge voltage, a 50 % triangle whose amplitude does not depend on load or
-phase shift (analysis; pre-registration, "Which rows correspond"). The
-loaded converter adds nothing to the core excitation except DC bias.
+- Points: core at 25, 50, 70 and 90 degC (soak until the centre leg is within
+  2 K of the set point; thermocouple on the centre leg); amplitudes 0.128,
+  0.146 and 0.165 T (the output-voltage range) at 25 and 90 degC; DC field 0,
+  7.5 and 15 A/m in the ferrite at 25 and 90 degC; dwell fractions 0 and 0.2 at
+  25 and 90 degC. Five repeats per point.
+- Electrical measurements in bursts of at most 2 s so that the core stays
+  within 3 K of the set point; calorimetric ones at thermal steady state.
+- Nuisance variables: probe deskew (check on a non-inductive load before and
+  after), DC bias (blocking capacitor; check the mean current), mating of the
+  core halves (measure the inductance after every assembly), core temperature
+  gradient.
+- Rough cost and time: one core set and bobbin, an existing 800 V full bridge,
+  a thermal chamber, a DC source and choke; H1 one day, H2 and H3 two days,
+  H4 one day, H5 two days with phase-shift modulation and a calorimeter.
+- Safety: 800 V DC link (enclosure, discharge, isolated probes); hot surfaces.
 
-## Experiments
-
-### E1: no-load core loss at room temperature (tests P1; cheapest, decisive between table and model)
-
-- **Tests:** P1.
-- **Device under test:** the wound core as above. Excitation: one full bridge
-  on the primary at 800 V DC, 100 kHz, 50 % duty, secondary open (or 400 V on
-  the 10-turn winding, primary open: same flux). Series blocking capacitor to
-  force zero DC bias.
-- **Measurement:** two-winding (B-H loop) method: voltage of the open winding,
-  current of the driven winding, loss as the cycle average of their product.
-  A two-winding electrical measurement is sufficient here and calorimetry is
-  not needed, because the effect to resolve is large: the table predicts
-  {P['P1'].predicted:.1f} W, the shipped iGSE {P['P1'].igse_shipped:.1f} W
-  ({pct(P['P1'].igse_shipped / P['P1'].predicted - 1)}). Instrument class: oscilloscope of at
-  least 200 MHz with a high-voltage differential probe of at least 50 MHz and a
-  coaxial shunt or current probe of at least 50 MHz, deskewed. Needed accuracy:
-  {pct(MEAS_ACCURACY, False)} of the loss. The magnetising branch draws about {s_va:.0f} VA
-  (peak magnetising current {mag['current_peak_A']:.2f} A from the tool's estimate of
-  {mag['inductance_H'] * 1e3:.1f} mH), so the power factor is about {pf25:.2f} at 25 degC:
-  a timing skew of 2 ns between the channels changes the result by about
-  {s_va * 2 * math.pi * 100e3 * 2e-9:.1f} W ({pct(s_va * 2 * math.pi * 100e3 * 2e-9 / P['P1'].predicted, False, 1)}), within the
-  needed accuracy.
-- **Test matrix:** core at 25 degC +- 3 K (thermocouple on the centre leg);
-  bursts of at most 2 s so that the core does not warm by more than 3 K;
-  5 repeats; also 700 V and 900 V equivalent amplitudes (0.128 and 0.165 T) to
-  check the slope. Nuisance variables: probe deskew (verify on a non-inductive
-  load), DC bias (check the mean current), mating of the core halves.
-- **Acceptance criterion:** P1 confirmed if the measured loss lies in
-  {P['P1'].band_low:.1f} to {P['P1'].band_high:.1f} W; refuted if outside; inconclusive if the
-  measurement uncertainty exceeds {pct(BAND_ABSOLUTE, False)} of the value. A result near
-  {P['P1'].igse_shipped:.1f} W refutes the transfer of the table and supports the model.
-- **Rough cost and time, safety:** one core set, one bobbin, an existing 800 V
-  bridge; one day. 800 V DC link: enclosure, discharge, isolated probes.
-
-### E2: the same at controlled core temperature (tests P2, P3)
-
-- **Tests:** P2 (ratio), P3 (absolute value at 90 degC).
-- **Device under test:** as E1, in a thermal chamber or oil bath.
-- **Measurement:** as E1. The ratio P2 needs {pct(MEAS_RATIO_ACCURACY, False)}; it is the
-  sharper test, since the table predicts {P['P2'].predicted:.2f} and the shipped iGSE
-  {P['P2'].igse_shipped:.2f}, and gain errors of the probes cancel. At 90 degC the
-  power factor falls to about {pf90:.2f}; holding 2 % then needs a skew below
-  {skew * 1e9:.1f} ns. If that cannot be shown, measure P3 calorimetrically
-  (the loss is {P['P3'].predicted:.0f} W; a calorimeter resolving 1 W is enough). Note that P3
-  cannot separate table from model: both lie inside the band
-  ({P['P3'].predicted:.1f} W and {P['P3'].igse_shipped:.1f} W); it tests the transfer to the E core
-  only.
-- **Test matrix:** core at 25, 50, 70, 90 degC (soak until the centre leg is
-  within 2 K), short bursts, 5 repeats each.
-- **Acceptance criterion:** P2 confirmed inside {P['P2'].band_low:.2f} to {P['P2'].band_high:.2f};
-  P3 confirmed inside {P['P3'].band_low:.1f} to {P['P3'].band_high:.1f} W; refuted outside;
-  inconclusive if the measurement uncertainty exceeds the band.
-- **Rough cost and time, safety:** thermal chamber; two days. As E1, plus hot
-  surfaces.
-
-### E3: DC bias (tests P4)
-
-- **Tests:** P4.
-- **Device under test:** as E1, with a DC current source feeding a third
-  winding through a choke (or the blocking capacitor removed and a controlled
-  duty offset).
-- **Measurement:** as E1, ratio of loss with and without bias; needed accuracy
-  {pct(MEAS_RATIO_ACCURACY, False)} of the ratio, against a predicted rise of
-  {pct(P['P4'].predicted - 1, False)}. The prediction is stated for 15 A/m **inside the ferrite**.
-  For an ideal ungapped core that is {cell(bias, H_dc_A_per_m=15, T_degC=25).I_dc_ungapped_A * n1:.1f} ampere-turns
-  ({cell(bias, H_dc_A_per_m=15, T_degC=25).I_dc_ungapped_A:.2f} A in 20 turns); with a residual mating gap it is
-  more by the ratio of material to effective permeability
-  (tool estimate {dc['material_initial_permeability']:.0f} / {mag['effective_permeability']:.0f}). Measure the small-signal
-  inductance of the mated set first and scale the DC ampere-turns by it.
-- **Test matrix:** 25 and 90 degC; DC ampere-turns for 0, 7.5 and 15 A/m in
-  the ferrite; 5 repeats. Interpolated from the table under a quadratic rise,
-  the loss is 10 % up at about {i10 * n1:.1f} ampere-turns at 25 degC and {i10_90 * n1:.1f} at
-  90 degC (ungapped).
-- **Acceptance criterion:** confirmed if the ratio at 25 degC lies in
-  {P['P4'].band_low:.2f} to {P['P4'].band_high:.2f}; refuted outside; inconclusive if the
-  uncertainty of the DC field in the ferrite, converted to the ratio, exceeds
-  the band.
-- **Rough cost and time, safety:** DC source and choke; one day after E2.
-
-### E4: flat dwell (tests P5; only if a transformer with integrated leakage is considered)
-
-- **Tests:** P5.
-- **Device under test:** as E1, excited by a full bridge with phase-shifted
-  legs (three-level voltage: +V, 0, -V, 0) so that the flux is a flat-topped
-  trapezoid with a total dwell fraction of 0.2 at the same amplitude (the DC
-  link is raised by 1 / 0.8).
-- **Measurement:** as E2, ratio to the triangle at equal amplitude and
-  temperature; needed accuracy {pct(MEAS_RATIO_ACCURACY, False)}; the table predicts
-  {P['P5'].predicted:.2f}, the shipped iGSE {P['P5'].igse_shipped:.2f}. This is the smallest
-  effect of the four and the one most exposed to skew, because the voltage
-  has more edges; calorimetry is the safer method here.
-- **Test matrix:** 90 and 25 degC, dwell fractions 0 and 0.2, 5 repeats.
-- **Acceptance criterion:** confirmed inside {P['P5'].band_low:.2f} to {P['P5'].band_high:.2f};
-  refuted outside; inconclusive if the uncertainty of the ratio exceeds
-  {pct(BAND_RATIO_DWELL, False)}.
-- **Rough cost and time, safety:** phase-shift modulation on the test bridge;
-  two days.
-
-## Not handed over
-
-Total transformer loss and hot-spot rise in the loaded converter. They depend
-on the design tool's copper-loss and thermal models, which this topic did not
-examine; a row for them would have no band that this topic can justify.
-Three-slope flux (uneven leakage split, voltage ratio away from 1): no
-prediction, because the table does not cover it.
+Not handed over: total transformer loss and hot-spot rise in the loaded
+converter (they rest on the design tool's copper-loss and thermal models, which
+this topic did not examine, so no band can be justified here), and three-slope
+flux (uneven leakage split or a voltage ratio away from 1; the table does not
+cover it).
 
 ## Returning results
 
@@ -530,7 +582,7 @@ A CSV file with one line per measurement and the columns
 
 `prediction_id, value, uncertainty, unit, core_temperature_degC, method, note`
 
-where `value` is the loss in W for P1 and P3 and the ratio for P2, P4 and P5,
+where `value` is the loss in W for H1 and H3 and the ratio for H2, H4 and H5,
 and `uncertainty` is the expanded measurement uncertainty in the same unit.
 The comparison is rerun with
 

@@ -17,25 +17,38 @@ that error move the transformer design of the 10 kW reference converter?
    taken from the measured N87 table instead of iGSE, at the highest
    temperature the table covers (90 degC), the design tool selects the same
    core and turns (E 70/33/32, 21 : 10);
-   total transformer loss changes by +1.1 %
-   and the hot-spot rise by -0.8 K
-   (pre-registered thresholds for "does not move": at most 5 % and 3 K).
+   total transformer loss changes by +1.1 % with both
+   losses taken at the design temperature and by -3.7 % with both taken at
+   the temperatures the tool's thermal model estimates (core at 73 degC:
+   core loss 19.0 W by iGSE, 17.7 W from the table); the hot-spot
+   rise changes by -0.8 K (pre-registered thresholds for "does not
+   move": at most 5 % and 3 K; the larger of the two loss changes is used). At
+   the design temperature the two core losses differ by less than the
+   uncertainty of reading the table (item D1 of the checker's report), which
+   is no difference.
 2. **At the design point the shipped iGSE is close when the core is hot and far
    off when it is cold.** For the 50 % triangle at 100 kHz and 0.10 to 0.20 T,
    zero bias, the median error of iGSE with the tool's shipped parameters
    against the measured rows is +38 % at 25 degC,
    +21 % at 50 degC, +10 % at 70 degC and
    -3 % at 90 degC (17 to 18 rows per
-   temperature, held out). The pre-registered hypothesis (within 20 % at every
+   temperature, held out). At 90 degC the rows spread from -14 % to
+   +8 % (5th to 95th percentile), so that is no difference. The pre-registered hypothesis (within 20 % at every
    temperature) is formally **inconclusive**, because the cell holds fewer than
    the 20 rows required; taken at face value the numbers refute it at 25 and
-   50 degC and meet it at 70 and 90 degC.
+   50 degC and meet it at 70 and 90 degC. Part of the cold-core error is the
+   tool being used above the flux range its 25 degC set was fitted on
+   (up to 0.151 T): on the rows inside each set's range the medians are
+   +33 % / +21 % / +12 % / +1 % (8 to 12 rows).
 3. **Dwell.** iGSE falls behind the measured loss as the flux dwells: in the
    held-out band the median error goes from +23 % / +18 % / +12 % / +8 %
    (triangle; 25 / 50 / 70 / 90 degC) to -30 % / -29 % / -20 % / -8 %
-   at a dwell fraction of 0.8. This matters only for a transformer with
-   integrated leakage; the reference design keeps the series inductance outside
-   the transformer and its flux is a triangle at every load.
+   at a dwell fraction of 0.8 (all flux amplitudes). This matters only for a
+   transformer with integrated leakage; the reference design keeps the series
+   inductance outside the transformer and its flux is a triangle at every
+   load. At the design flux amplitude and within the phase-shift range of the
+   modulation the effect is smaller; the table further down gives it by phase
+   shift.
 4. **DC bias is the large unmodelled term.** At 15 A/m the measured loss at the
    design point is 1.20 / 1.23 / 1.19 / 1.13
    times the zero-bias value (25 / 50 / 70 / 90 degC). For 20 turns on an
@@ -101,9 +114,31 @@ shipped iGSE against DC bias. Right: the bias factor against its baseline.*
   1.13 to 1.23
   if 15 A/m of DC bias is present. The tool's own value with the cold-core set
   is 46.6 W at 25 degC.
-- With integrated leakage (flat dwell, nominal phase shift, dwell fraction
-  0.125) the error of iGSE at the design point would be
-  +25 % / +10 % / +1 % / -10 % (25 / 50 / 70 / 90 degC).
+- Temperature step between the shipped sets, for judging run A: at the
+  published point the tool gives 17.6 W with its 90 degC set and
+  19.1 W with its 100 degC set (+9 % for 10 K), while
+  the measured loss falls from 70 to 90 degC (20.4 W to 18.2 W).
+  The two sets have different origins (a fit to this table; a fit to a
+  manufacturer's datasheet).
+
+## If the leakage were integrated (flat dwell, voltage ratio 1)
+
+The dwell fraction equals the phase shift divided by 180 deg. Error of the
+shipped iGSE at the design point (100 kHz, 0.146 T, zero bias) against the
+table:
+
+| Phase shift | Dwell fraction | 25 degC | 50 degC | 70 degC | 90 degC |
+| --- | --- | --- | --- | --- | --- |
+| 0.0 deg | 0 | +37 % | +20 % | +9 % | -3 % |
+| 22.5 deg | 0.125 | +25 % | +10 % | +1 % | -10 % |
+| 36.0 deg | 0.2 | +20 % | +6 % | -2 % | -11 % |
+| 72.0 deg | 0.4 | +13 % | +1 % | -4 % | -9 % |
+| 108.0 deg | 0.6 | +5 % | -4 % | -3 % | -2 % |
+
+Phase-shift range in which the error is outside the +-10 % that the
+pre-registration calls systematic: 25 degC: 0 to 86 deg; 50 degC: 0 to 26 deg; 70 degC: none up to 108 deg; 90 degC: 31 to 55 deg. Single-phase-shift
+modulation uses 0 to 90 deg; the nominal point is 22.5 deg. At 0.146 T the
+table does not cover a dwell fraction of 0.8.
 
 ## Other materials (held-out band, 50 % triangle, zero bias, shipped iGSE)
 
@@ -166,6 +201,31 @@ Inputs, licences and checksums: [data/README.md](data/README.md) and
 [PREREGISTRATION.md](PREREGISTRATION.md). Claims: [claims.md](claims.md).
 Independent recomputation: [review/report.md](review/report.md). Run log:
 `results/run-log.txt`.
+
+## What the checker found
+
+A separate agent recomputed the headline numbers from the raw tables with its
+own code and other interpolations ([review/report.md](review/report.md)). Row
+counts, medians, the fit of the shipped sets, the bias factor and the tool's
+design runs agree. Three points are published as it raised them:
+
+- D1. Its two other readings of the table at the design point lie about 1 %
+  below the local plane fit used here, because that fit pools neighbouring
+  frequencies. The pre-registered reference was kept; no conclusion depends on
+  the difference, and the core-loss difference of comparison B at the design
+  temperature is inside it.
+- D2. "Shipped iGSE" means the set the tool selects. On 469 development rows of
+  N87 near 50 kHz and some more at 50.01 kHz that is not the set of the row's
+  temperature. No held-out row is affected.
+- D3. The total-loss change of comparison B has the opposite sign and a larger
+  size when both losses are taken at the estimated operating temperatures
+  instead of the design temperature. Both are now reported and the larger one
+  is held against the threshold.
+
+Not checked by the checker: the hot-spot rise with measured loss, the tool's
+copper, leakage and thermal models, comparison A beyond the tool run, the
+bootstrap spreads, the bias factor for the other nine materials, the figures
+and the wording of these pages.
 
 ## Reviewed by a human
 

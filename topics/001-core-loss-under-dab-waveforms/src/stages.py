@@ -114,7 +114,8 @@ def _map(stage: str, subset: bool, held: bool) -> None:
             write_json("sinusoidal_fits_n87.json", fits)
         part = d[d.held == held]
         e = analysis.errors(grade, part, fits)
-        sets_used[grade] = e.set_M2.value_counts().to_dict()
+        # a shipped set named after its publication's author is recorded by year only (no person's name in this repository)
+        sets_used[grade] = e.set_M2.str.replace(r"set\.[a-z]+-(\d{4})-", r"set.publication-\1-", regex=True).value_counts().to_dict()
         for name, t in analysis.maps(e, stage, grade).items():
             tables.setdefault(name, []).append(t)
         print(grade, len(part), flush=True)
@@ -197,8 +198,12 @@ def heldout(subset: bool = False) -> None:
             # H1: design box, triangular 50 %, zero bias, per temperature
             box = h[(h.wclass == "triangular 50 %") & h.B.between(*common.DESIGN_BOX_B) & (h.H.abs() <= common.ZERO_BIAS)]
             eb = pd.Series(p2[box.index] / box.P.values - 1, index=box.index)
+            bmax = {int(round(st.temperature.value - 273.15)): st.flux_density_range.max for st in models.tool_evaluator("N87").sets
+                    if st.id.startswith("set.magnet-fit")}
             for T, g in box.groupby("T"):
                 h1[str(T)] = common.summarise(eb[g.index])
+                inside = g[g.B <= bmax[int(T)]]
+                h1[str(T)]["inside_fitted_flux_range"] = {"B_max_of_set_T": bmax[int(T)], **common.summarise(eb[inside.index])}
     t = pd.DataFrame(rows)
     t.to_csv(common.RESULTS / "correction_heldout.csv", index=False, float_format="%.5g")
     verdicts = {}
@@ -238,7 +243,7 @@ def design(subset: bool = False) -> None:
     for v2 in (350.0, 400.0, 450.0):
         B = b_nom * v2 / 400.0
         for T in (25, 50, 70, 90, 100):
-            for dwell in (0.0, 0.125, 0.2, 0.4):
+            for dwell in (0.0, 0.125, 0.2, 0.4, 0.6, 0.8):
                 if dwell and v2 != 400.0:
                     continue        # flat dwell needs a voltage ratio of 1
                 shape = FluxShape.triangular(0.5) if dwell == 0 else FluxShape.trapezoidal(0.5 - dwell / 2.0)
@@ -297,10 +302,20 @@ def design(subset: bool = False) -> None:
                 "hotspot_rise_change_K": sm["temperature_rise_K"] - st["temperature_rise_K"], "selected_infeasible": not sm["feasible"],
                 "reference_rms_ln_scatter_at_selected_point": point["rms_ln"], "reference_covered_at_selected_point": point["covered"],
                 "tool_design_repriced_with_measured_loss": same}
+        et, em = tool["at_estimated_temperatures"], meas["at_estimated_temperatures"]
+        if et and em:
+            diff["at_estimated_temperatures"] = {
+                "core_K_tool": tool["core_K_selected"], "core_K_measured": meas["core_K_selected"],
+                "core_loss_tool_W": et["core_W"], "core_loss_measured_W": em["core_W"], "total_loss_tool_W": et["total_W"],
+                "total_loss_measured_W": em["total_W"], "core_loss_change": em["core_W"] / et["core_W"] - 1,
+                "total_loss_change": em["total_W"] / et["total_W"] - 1}
         moves = (diff["core_changed"] or diff["turns_changed"] or abs(diff["total_loss_change"]) > 0.10
                  or abs(diff["hotspot_rise_change_K"]) > 5 or diff["selected_infeasible"])
-        stays = (not diff["core_changed"] and not diff["turns_changed"] and abs(diff["total_loss_change"]) <= 0.05
+        worst_total = max(abs(diff["total_loss_change"]), abs(diff.get("at_estimated_temperatures", {}).get("total_loss_change", 0.0)))
+        moves = moves or worst_total > 0.10
+        stays = (not diff["core_changed"] and not diff["turns_changed"] and worst_total <= 0.05
                  and abs(diff["hotspot_rise_change_K"]) <= 3)
+        diff["total_loss_change_used_for_verdict"] = worst_total
         unresolved = (not point["covered"]) or point["rms_ln"] > abs(math.log(sm["core_loss_W"] / st["core_loss_W"]))
         if name.startswith("A"):
             verdict = "not decided here: the design temperature is outside the measured range"
@@ -388,7 +403,7 @@ Other inputs, read at run time and not copied:
 
 | Input | Source | Version |
 | --- | --- | --- |
-| Steinmetz parameter sets (`set.magnet-fit-*`, `set.tdk-datasheet-fit-n87-100c`, `set.muhlethaler-2012-n87-25c`) and the core catalogue | AIPE Magnetics Database 0.5.0 through AIPE Magnetics Design 0.8.0 | tags `v0.5.0`, `v0.8.0` (commit `ee9d704fedd62c19c558dadad657d865688e4b20`) |
+| Steinmetz parameter sets (`set.magnet-fit-*`, `set.tdk-datasheet-fit-n87-100c` and one publication-based N87 set for 25 degC) and the core catalogue | AIPE Magnetics Database 0.5.0 through AIPE Magnetics Design 0.8.0 | tags `v0.5.0`, `v0.8.0` (commit `ee9d704fedd62c19c558dadad657d865688e4b20`) |
 | DAB operating point and Component Stress document | AIPE Electrical Design 0.6.0, `aipe-electrical dab-sps stress` | tag `v0.6.0` (commit `31d76ee037376651ac481f7f40103d3864a9b8f2`) |
 | Published reference design (values compared in `results/anchors.json`) | AIPE-Workflows `examples/dab-10kw/results-linux/tasks/magnetics-transformer-design/magnetics-design-result.json` | tag `v0.5.1` (commit `e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8`) |
 
