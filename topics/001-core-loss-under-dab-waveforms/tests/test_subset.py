@@ -24,3 +24,13 @@ def test_pipeline_on_subset(tmp_path):
     assert independent and all(c["pass"] for c in independent)
     design = json.loads((out / "design_consequence.json").read_text())
     assert design["comparisons"]["B_90degC_covered"]["tool"]["selected"]["core_name"] == "E 70/33/32"
+
+
+def test_compare_measured_verdicts():
+    import pandas as pd
+    sys.path.insert(0, str(TOPIC / "src"))
+    from compare_measured import compare
+    pred = pd.DataFrame([{"id": "P1", "predicted": 10.0, "band_low": 8.0, "band_high": 12.0, "igse_shipped": 14.0}])
+    meas = pd.DataFrame([{"prediction_id": "P1", "value": 9.0, "uncertainty": 0.5}, {"prediction_id": "P1", "value": 14.0, "uncertainty": 0.5},
+                         {"prediction_id": "P1", "value": 9.0, "uncertainty": 3.0}])
+    assert list(compare(meas, pred).verdict) == ["confirmed", "refuted", "inconclusive"]

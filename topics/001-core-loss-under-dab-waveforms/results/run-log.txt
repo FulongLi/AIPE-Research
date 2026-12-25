@@ -94,3 +94,4 @@ N49 3195
 A_100degC_as_published not decided here: the design temperature is outside the measured range {'core_changed': False, 'turns_changed': True, 'total_loss_change': -0.08398822694984986, 'core_loss_change': -0.1750587690698835, 'hotspot_rise_change_K': -1.8987571477839538, 'selected_infeasible': False, 'reference_rms_ln_scatter_at_selected_point': 0.01240322678964326, 'reference_covered_at_selected_point': True, 'difference_of_core_loss_resolved_by_reference': True}
 B_90degC_covered does not move the design {'core_changed': False, 'turns_changed': False, 'total_loss_change': 0.01067963949725348, 'core_loss_change': 0.02190505720694036, 'hotspot_rise_change_K': -0.7504243262559953, 'selected_infeasible': False, 'reference_rms_ln_scatter_at_selected_point': 0.01240322678964326, 'reference_covered_at_selected_point': True, 'difference_of_core_loss_resolved_by_reference': True}
 == figures
+== report

@@ -192,7 +192,8 @@
   }
  ],
  "published_record": {
-  "source": "AIPE-Workflows v0.5.1 examples/dab-10kw/results-linux/tasks/magnetics-transformer-design/magnetics-design-result.json",
+  "sha256": "a7daeff2fe78a86b14d5991c027b2c6958ca97e722fc77f21e2444fd2bc8336d",
+  "source": "https://raw.githubusercontent.com/AIPE-Labs/AIPE-Workflows/e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8/examples/dab-10kw/results-linux/tasks/magnetics-transformer-design/magnetics-design-result.json",
   "values": {
    "core_loss_W": 19.137732467396347,
    "core_name": "E 70/33/32",

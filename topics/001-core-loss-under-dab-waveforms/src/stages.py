@@ -77,10 +77,14 @@ def anchors(subset: bool = False) -> None:
     # 3. the published reference design
     r = design_mod.run_design(373.15)
     sel = r["selected"]
-    published = {"core_name": "E 70/33/32", "turns": {"primary": 20, "secondary": 10}, "flux_density_peak_T": 0.14642751016888786,
-                 "core_loss_W": 19.137732467396347, "total_loss_W": 35.04564941449877}
-    out["published_record"] = {"source": "AIPE-Workflows v0.5.1 examples/dab-10kw/results-linux/tasks/magnetics-transformer-design/"
-                                         "magnetics-design-result.json", "values": published}
+    rec, rec_sha = common.published_design()
+    v = rec["values"]
+    best = next(c for c in rec["data"]["candidates"] if c["id"] == rec["data"]["selected_candidate"])
+    published = {"core_name": best["core_name"], "turns": {"primary": int(v["turns_primary"]["quantity"]["value"]),
+                                                              "secondary": int(v["turns_secondary"]["quantity"]["value"])},
+                 "flux_density_peak_T": v["flux_density_peak"]["quantity"]["value"], "core_loss_W": v["core_loss"]["quantity"]["value"],
+                 "total_loss_W": v["total_loss"]["quantity"]["value"]}
+    out["published_record"] = {"source": common.PUBLISHED_DESIGN_URL, "sha256": rec_sha, "values": published}
     out["checks"] += [
         {"anchor": "selected core and turns of the published design", "value": [sel["core_name"], sel["turns"]],
          "expected": [published["core_name"], published["turns"]], "pass": sel["core_name"] == published["core_name"] and sel["turns"] == published["turns"]},
@@ -278,7 +282,10 @@ def design(subset: bool = False) -> None:
     bias.to_csv(common.RESULTS / "design_bias_sensitivity.csv", index=False, float_format="%.6g")
 
     # 3. the design rerun: A as published (100 degC, not covered by the table), B covered (90 degC)
-    out = {"core": {"id": core.id, "effective_volume_m3": ve, "effective_length_m": le}, "comparisons": {}}
+    from aipe_magnetics_design.data_access import material_data
+    mu_i = material_data("N87").initial_permeability
+    out = {"core": {"id": core.id, "effective_volume_m3": ve, "effective_length_m": le, "effective_area_m2": core.effective_area},
+           "material_initial_permeability": getattr(mu_i, "value", mu_i), "comparisons": {}}
     for name, T in (("A_100degC_as_published", 373.15), ("B_90degC_covered", 363.15)):
         tool, meas = design_mod.run_design(T), design_mod.run_design(T, reference=R)
         st, sm = tool["selected"], meas["selected"]
@@ -314,6 +321,13 @@ def figures(subset: bool = False) -> None:
     fig.make()
 
 
+def report(subset: bool = False) -> None:
+    if subset:
+        return                      # the pages are rendered from the full results only
+    import report as rep
+    rep.render()
+
+
 def manifest() -> None:
     """Checksums of inputs and results, tool versions, and the commit of this repository."""
     def version(name):
@@ -335,8 +349,54 @@ def manifest() -> None:
         commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=common.TOPIC).stdout.strip()
     except OSError:
         commit = None
+    if common.RESULTS == common.TOPIC / "results":
+        _data_readme(data)
     write_json("MANIFEST.json", {
         "command": "python src/run_all.py", "repository_commit_at_run": commit,
         "python": platform.python_version(), "platform": platform.platform(),
         "packages": {n: version(n) for n in ("aipe-magnetics-database", "aipe-magnetics-design", "aipe-electrical", "aipe-core", "numpy", "scipy", "pandas", "matplotlib")},
         "data": data, "results_sha256": results, "figures_sha256": figs})
+
+
+def _data_readme(data: dict) -> None:
+    """data/README.md: source, version, licence and checksums of every table, from the database records."""
+    rows = [f"| {g} | `{d['record']}` | {d['rows']} | {d['licence']} | `{d['upstream']['locator']}` | `{d['upstream']['sha256']}` | "
+            f"`{d['database_table_sha256']}` | `{d['exported_csv_sha256']}` |" for g, d in data.items()]
+    up = data["N87"]["upstream"]
+    text = f"""# Data of topic 001
+
+No measured data are stored in this repository. `src/run_all.py` fetches every
+table at run time from the pinned package `aipe-magnetics-database==0.5.0`
+(CLI `aipe-magnetics-db measurements table <record> --csv <file>`) into
+`data/cache/` (ignored by git). This file and `results/MANIFEST.json` are
+written by that command from the database records and the files it read.
+
+Source of all ten tables: Princeton MagNet, packaged scalar core-loss
+databases, repository `{up['reference']}`, commit `{up['version']}`, licence
+{up['license']} as recorded by the AIPE Magnetics Database (record field `license`,
+evidence `evidence.princeton-magnet-source`). The database marks the records
+as third-party and unreviewed by AIPE and flags small negative DC-bias values.
+One toroid specimen per material; the specimen, method and instruments of each
+table are in its record (`aipe-magnetics-db record <record>`, fields
+`properties.specimen`, `properties.method`, `properties.instrument`).
+
+| Material | Record | Rows | Licence | Upstream file | Upstream SHA-256 | Database table SHA-256 | Exported CSV SHA-256 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+{chr(10).join(rows)}
+
+Other inputs, read at run time and not copied:
+
+| Input | Source | Version |
+| --- | --- | --- |
+| Steinmetz parameter sets (`set.magnet-fit-*`, `set.tdk-datasheet-fit-n87-100c`, `set.muhlethaler-2012-n87-25c`) and the core catalogue | AIPE Magnetics Database 0.5.0 through AIPE Magnetics Design 0.8.0 | tags `v0.5.0`, `v0.8.0` (commit `ee9d704fedd62c19c558dadad657d865688e4b20`) |
+| DAB operating point and Component Stress document | AIPE Electrical Design 0.6.0, `aipe-electrical dab-sps stress` | tag `v0.6.0` (commit `31d76ee037376651ac481f7f40103d3864a9b8f2`) |
+| Published reference design (values compared in `results/anchors.json`) | AIPE-Workflows `examples/dab-10kw/results-linux/tasks/magnetics-transformer-design/magnetics-design-result.json` | tag `v0.5.1` (commit `e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8`) |
+
+The N87 100 degC parameter set is a fit to a manufacturer datasheet made by the
+AIPE Magnetics Database. Its parameters are not stored here; only loss values
+computed with it appear in `results/`.
+
+Tool commands were taken from the AIPE Registry (tag `v0.4.1`, commit
+`6117678404e4c46db910cd413f0ba8e4c803175b`).
+"""
+    (common.TOPIC / "data" / "README.md").write_text(text)

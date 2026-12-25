@@ -102,3 +102,18 @@ def write_json(name: str, payload) -> Path:
     path = RESULTS / name
     path.write_text(json.dumps(payload, indent=1, sort_keys=True, default=float) + "\n")
     return path
+
+
+PUBLISHED_DESIGN_URL = ("https://raw.githubusercontent.com/AIPE-Labs/AIPE-Workflows/e0d11fb5dc48f56d6843c7e042d74b1f6ca423d8/"
+                        "examples/dab-10kw/results-linux/tasks/magnetics-transformer-design/magnetics-design-result.json")
+
+
+def published_design() -> tuple[dict, str]:
+    """The published reference design record (AIPE-Workflows v0.5.1), fetched once and cached; returns it and its SHA-256."""
+    import urllib.request
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path = CACHE / "published-magnetics-design-result.json"
+    if not path.exists():
+        with urllib.request.urlopen(PUBLISHED_DESIGN_URL, timeout=60) as r:
+            path.write_bytes(r.read())
+    return json.loads(path.read_text()), sha256(path)

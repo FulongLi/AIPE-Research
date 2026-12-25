@@ -38,6 +38,11 @@
     },
     "core_K_selected": 344.1783331610916,
     "loss_source": "measured-table reference R",
+    "magnetising": {
+     "current_peak_A": 0.46354880565318324,
+     "effective_permeability": 1698.4455958549222,
+     "inductance_H": 0.004314540293511952
+    },
     "ranking": [
      {
       "arrangement": "P-S-P",
@@ -236,6 +241,11 @@
     },
     "core_K_selected": 347.70349625053257,
     "loss_source": "tool iGSE (shipped sets)",
+    "magnetising": {
+     "current_peak_A": 0.5110625582326345,
+     "effective_permeability": 1698.4455958549222,
+     "inductance_H": 0.003913415232210388
+    },
     "ranking": [
      {
       "arrangement": "P-S-P",
@@ -516,6 +526,11 @@
     },
     "core_K_selected": 344.195237070015,
     "loss_source": "measured-table reference R",
+    "magnetising": {
+     "current_peak_A": 0.46354880565318324,
+     "effective_permeability": 1698.4455958549222,
+     "inductance_H": 0.004314540293511952
+    },
     "ranking": [
      {
       "arrangement": "P-S-P",
@@ -712,6 +727,11 @@
     },
     "core_K_selected": 345.7453969490612,
     "loss_source": "tool iGSE (shipped sets)",
+    "magnetising": {
+     "current_peak_A": 0.46354880565318324,
+     "effective_permeability": 1698.4455958549222,
+     "inductance_H": 0.004314540293511952
+    },
     "ranking": [
      {
       "arrangement": "P-S-P",
@@ -920,8 +940,10 @@
   }
  },
  "core": {
+  "effective_area_m2": 0.000683,
   "effective_length_m": 0.149,
   "effective_volume_m3": 0.00010200000000000001,
   "id": "core.tdk-e70-33-32"
- }
+ },
+ "material_initial_permeability": 2200.0
 }
