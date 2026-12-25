@@ -54,6 +54,26 @@ a sensitivity), reverse recovery, temperature, DC-link ripple, the leakage
 split. The capacitance shape is a law fitted to four scalars per device, not a
 measured curve; the port-2 charge away from 400 V is therefore model, not data.
 
+## The device data and how much rests on the capacitance law
+
+The four scalars per device were checked against each other before fitting
+(`results/coss_fit.json`, `scalar_consistency`): the two stored energies imply
+a mean capacitance of 58.0 pF between 800 V and 1000 V for the 1200 V part,
+against the printed 57 pF at 1000 V, and 181 pF between 400 V and 600 V for the
+650 V part, against 178 pF at 600 V; the time-related capacitance exceeds the
+energy-related one by factors of 1.64 and 1.44, as a capacitance falling with
+voltage requires. No disagreement beyond rounding was found. One inconsistency
+lies outside the database: the device shortlist of the reference design labels
+the 37 µJ of the 1200 V part as "0 to 800 V", while the database record gives
+it at 1000 V; only the latter is consistent with the other three scalars.
+
+The three fitted forms differ by less than 1 % in charge at 350 V and 450 V on
+the 400 V bridge. In the band of the 400 V boundary of the leading bridge
+(3.3 kW to 6.5 kW) the capacitance form accounts for at most 0.13 kW and the
+assumed ±20 % of charge for about 0.23 kW; the dead time (±0.7 kW for ±20 ns)
+dominates (`results/sensitivities.csv`). The checker's different law moved its
+turn-on voltages by at most 11 V when its free shape parameter was varied.
+
 ## What would change the conclusion
 
 - An effective dead time different from 200 ns. Gate-driver propagation and

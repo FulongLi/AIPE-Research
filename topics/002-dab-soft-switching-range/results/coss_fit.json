@@ -57,6 +57,30 @@
      "stored_energy_at_nominal_bus_J": 2.7535894265548965e-05,
      "nominal_bus_V": 800.0
     }
+   },
+   "scalar_consistency": {
+    "energy_from_co_er_J": 2.656e-05,
+    "at_V": 800.0,
+    "eoss_J": 3.7e-05,
+    "eoss_at_V": 1000.0,
+    "charge_from_co_tr_C": 1.088e-07,
+    "mean_capacitance_between_the_two_energy_voltages_F": 5.7999999999999994e-11,
+    "coss_F": 5.7e-11,
+    "coss_at_V": 1000.0,
+    "ratio_co_tr_over_co_er": 1.6385542168674698,
+    "note": "consistent if the implied mean capacitance lies a little above C_oss at the upper voltage and Co(tr) exceeds Co(er), as for any capacitance that falls with voltage"
+   },
+   "charge_by_form_C": {
+    "700 V": {
+     "junction_plus_constant": 1.0275814920723856e-07,
+     "sqrt_plus_constant": 1.0123161829635251e-07,
+     "junction_only": 1.0235176431618638e-07
+    },
+    "800 V": {
+     "junction_plus_constant": 1.088e-07,
+     "sqrt_plus_constant": 1.0840805399510383e-07,
+     "junction_only": 1.0877369093683762e-07
+    }
    }
   },
   "bridge2": {
@@ -113,6 +137,35 @@
      "charge_at_nominal_bus_C": 1.3593358472198902e-07,
      "stored_energy_at_nominal_bus_J": 2.018413681216756e-05,
      "nominal_bus_V": 400.0
+    }
+   },
+   "scalar_consistency": {
+    "energy_from_co_er_J": 1.8880000000000002e-05,
+    "at_V": 400.0,
+    "eoss_J": 3.7e-05,
+    "eoss_at_V": 600.0,
+    "charge_from_co_tr_C": 1.36e-07,
+    "mean_capacitance_between_the_two_energy_voltages_F": 1.8119999999999995e-10,
+    "coss_F": 1.78e-10,
+    "coss_at_V": 600.0,
+    "ratio_co_tr_over_co_er": 1.4406779661016949,
+    "note": "consistent if the implied mean capacitance lies a little above C_oss at the upper voltage and Co(tr) exceeds Co(er), as for any capacitance that falls with voltage"
+   },
+   "charge_by_form_C": {
+    "350 V": {
+     "junction_plus_constant": 1.2653309311691707e-07,
+     "sqrt_plus_constant": 1.2576155314405667e-07,
+     "junction_only": 1.257267812815648e-07
+    },
+    "400 V": {
+     "junction_plus_constant": 1.36e-07,
+     "sqrt_plus_constant": 1.3593451535060162e-07,
+     "junction_only": 1.3593358472198902e-07
+    },
+    "450 V": {
+     "junction_plus_constant": 1.4525388992246767e-07,
+     "sqrt_plus_constant": 1.4563137854447514e-07,
+     "junction_only": 1.4560774222331535e-07
     }
    }
   }

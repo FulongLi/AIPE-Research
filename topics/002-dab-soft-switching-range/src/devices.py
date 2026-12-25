@@ -204,6 +204,22 @@ def fit_all(scalars: dict | None = None) -> dict:
                 "stored_energy_at_nominal_bus_J": float(cap.e(vn)),
                 "nominal_bus_V": vn,
             }
+        # the scalars against each other, as read (no law involved): energy implied by Co(er), charge by
+        # Co(tr), and the mean capacitance between the Co(er) voltage and the E_oss voltage that the two
+        # energies imply, to be compared with C_oss printed at the upper voltage
+        vr, ve = tg["er"][0], tg["e"][0]
+        e_er = 0.5 * tg["er"][1] * vr**2
+        entry["scalar_consistency"] = {
+            "energy_from_co_er_J": e_er, "at_V": vr, "eoss_J": tg["e"][1], "eoss_at_V": ve,
+            "charge_from_co_tr_C": tg["tr"][1] * tg["tr"][0],
+            "mean_capacitance_between_the_two_energy_voltages_F": 2 * (tg["e"][1] - e_er) / (ve**2 - vr**2),
+            "coss_F": tg["c"][1], "coss_at_V": tg["c"][0],
+            "ratio_co_tr_over_co_er": tg["tr"][1] / tg["er"][1],
+            "note": "consistent if the implied mean capacitance lies a little above C_oss at the upper voltage "
+                    "and Co(tr) exceeds Co(er), as for any capacitance that falls with voltage"}
+        # charge at the port-2 voltage extremes under each form (model, not data, away from the pinned voltage)
+        entry["charge_by_form_C"] = {f"{v:g} V": {form: float(caps[key][form].q(v)) for form in FORMS}
+                                     for v in ((700.0, 800.0) if key == "bridge1" else (350.0, 400.0, 450.0))}
         report["devices"][key] = entry
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / "coss_fit.json").write_text(json.dumps(report, indent=1) + "\n")
