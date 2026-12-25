@@ -10,6 +10,7 @@
 2. Loss balance at 400 V: P1 - P2 of the circuit, minus resistive conduction loss estimated from the RMS
    series current, against 2 f sum(E_leg) with E_leg from the charge and energy balance of the recorded
    turn-on voltages. Also the voltage and loss interpolated to 1, 2 and 3 kW.
+4. Turn-on voltage of bridge 1 at 450 V interpolated to 10 kW.
 3. External anchor: one scan with turns ratio 1.6, 720 uH magnetising inductance and 450 V on port 2. The
    devices are those of the AIPE design, not the parts of the published design.
 """
@@ -98,6 +99,13 @@ def anchor(args):
                                                  if t["bridge"] == 2)}
 
 
+def at450(args):
+    phi, work = args
+    ss = dabsim.run_steady_state(circuit(v2=450.0, phi_deg=phi), f"h_{phi:g}".replace(".", "p"), work)
+    return {"phi_deg": phi, "p2_W": ss.last["p2_W"], "vds_on_max_b1_V": ss.last["vds_on_max_b1_V"],
+            "converged": ss.converged}
+
+
 def main():
     if dabsim.ngspice_path() is None:
         print("skipped: ngspice not found")
@@ -107,7 +115,8 @@ def main():
         f1 = ex.map(mech, [(phi, d, work) for d in (200e-9, 100e-9) for phi in (6.0, 8.0, 10.0, 11.0, 12.0, 13.0, 15.0)])
         f2 = ex.map(loss, [(phi, work) for phi in (3.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0)])
         f3 = ex.map(anchor, [(phi, work) for phi in (0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 14.0)])
-        m, l, a = list(f1), list(f2), list(f3)
+        f4 = ex.map(at450, [(phi, work) for phi in (19.5, 19.75, 20.0, 20.25, 20.5, 20.75, 21.0)])
+        m, l, a, h = list(f1), list(f2), list(f3), list(f4)
     at = {}
     p = [r["p2_W"] for r in l]
     for target in (1000.0, 2000.0, 3000.0):
@@ -119,7 +128,10 @@ def main():
            "loss_balance_400V": l, "loss_balance_interpolated_to_power": at,
            "loss_note": "interpolation in power is only meaningful where power rises with phase shift; "
                         "p2 must be monotonic over the listed points",
-           "external_anchor_n1p6_Lm720uH_450V_AIPE_devices": a}
+           "external_anchor_n1p6_Lm720uH_450V_AIPE_devices": a,
+           "bridge1_at_450V_near_10kW": h,
+           "bridge1_vds_on_at_450V_10kW_V": float(np.interp(10e3, [r["p2_W"] for r in h],
+                                                            [r["vds_on_max_b1_V"] for r in h]))}
     (RESULTS / "check_mechanism.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))
     return 0

@@ -239,3 +239,26 @@ removed. P1 - P2 is the reliable energy observable.
   recorded separately; the 5 % threshold is not applied here, the voltages
   are stored as simulated (about -0.9 V when the incoming diode conducts).
 - What a human has reviewed: nothing yet.
+
+## Phase 2 (recomputation of the claims)
+
+The report is `report.md`. Scripts are in `check/`, one command each (listed
+at the end of the report); their outputs are `results/check_*.json` and
+`results/check_scans.csv`. Order of work: closed forms and all circuit runs
+were finished and written to files before any builder result file was opened;
+`check/compare_builder.py` is the only script that reads builder files, and
+it reads CSV results only.
+
+Things learned in phase 2 that are not in the tables of the report:
+
+- Boundary scans: 17 coarse points per configuration at 2 ns, 9 fine points
+  per bracket at 1 ns. Above every reported boundary all scanned points up to
+  24 degrees are soft.
+- The circuit's boundary is lower than the model's in all eleven finite
+  comparisons (5 to 192 W). The 198 ns free interval of the checker's gate
+  ramps would explain about 70 W of it; not tested.
+- Power against commanded phase shift has flat and steep ranges (425 V: 2.70 kW
+  at 12 degrees, 6.17 kW at 13.5 degrees). In the forward direction at 375 V
+  the power at 0 degrees is already 3.04 kW.
+- `results/sim_sanity_subset.json` was left by a `--subset` run that the
+  checker did not start in phase 2; it is a by-product and can be removed.

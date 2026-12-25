@@ -96,6 +96,11 @@
   "power_points": 397,
   "voltage_points": 201
  },
+ "plane_fraction_on_100W_5V_node_grid_pct": {
+  "A": 74.28571428571429,
+  "B1": 58.142857142857146,
+  "B2": 60.80952380952381
+ },
  "turn_on_loss": {
   "fully_hard_bridge1_W": 34.815999999999995,
   "fully_hard_bridge1_as_4fQV_W": 34.81599999999999,

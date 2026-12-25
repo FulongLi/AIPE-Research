@@ -1,0 +1,444 @@
+{
+ "what": "Checker's circuit; evidence type: circuit simulation",
+ "mechanism_400V_bridge1_falling": [
+  {
+   "phi_deg": 6.0,
+   "dead_time_s": 2e-07,
+   "p2_W": 1372.2979369176855,
+   "series_current_at_gate_off_A": 1.7428333375828515,
+   "swing_completed_after_s": null,
+   "series_current_when_swing_completed_A": null,
+   "series_current_zero_after_s": 1.1150000000023771e-07,
+   "minimum_v_a_in_dead_time_V": 274.39540866117864,
+   "v_a_at_gate_on_V": 739.3187471182393,
+   "series_current_at_gate_on_A": -1.4686161758513663,
+   "vds_on_max_b1_V": 739.3187471182393,
+   "slope_A_per_s": 45714285.71428572
+  },
+  {
+   "phi_deg": 8.0,
+   "dead_time_s": 2e-07,
+   "p2_W": 3485.01940605779,
+   "series_current_at_gate_off_A": 4.459481513553328,
+   "swing_completed_after_s": 5.550000000011492e-08,
+   "series_current_when_swing_completed_A": 3.1323234095246013,
+   "series_current_zero_after_s": 1.2450000000026622e-07,
+   "minimum_v_a_in_dead_time_V": -0.874148482390865,
+   "v_a_at_gate_on_V": 487.42951982913337,
+   "series_current_at_gate_on_A": -2.960212894514939,
+   "vds_on_max_b1_V": 487.4308553949021,
+   "slope_A_per_s": 45714285.71428572,
+   "current_needed_by_rule_A": 6.605714285709032,
+   "current_slope_after_swing_A_per_s": -45775891.20438054
+  },
+  {
+   "phi_deg": 10.0,
+   "dead_time_s": 2e-07,
+   "p2_W": 4623.267092876989,
+   "series_current_at_gate_off_A": 5.983786029300973,
+   "swing_completed_after_s": 4.050000000008203e-08,
+   "series_current_when_swing_completed_A": 5.038067686743545,
+   "series_current_zero_after_s": 1.5150000000032542e-07,
+   "minimum_v_a_in_dead_time_V": -0.9143672505831546,
+   "v_a_at_gate_on_V": 122.7474861903911,
+   "series_current_at_gate_on_A": -2.1782028568217555,
+   "vds_on_max_b1_V": 122.74812385127726,
+   "slope_A_per_s": 45714285.71428572,
+   "current_needed_by_rule_A": 7.291428571424821,
+   "current_slope_after_swing_A_per_s": -45792273.75679991
+  },
+  {
+   "phi_deg": 11.0,
+   "dead_time_s": 2e-07,
+   "p2_W": 5108.582996497061,
+   "series_current_at_gate_off_A": 6.65302652437822,
+   "swing_completed_after_s": 3.5500000000071065e-08,
+   "series_current_when_swing_completed_A": 5.848682424594546,
+   "series_current_zero_after_s": 1.6350000000035173e-07,
+   "minimum_v_a_in_dead_time_V": -0.9618129289347053,
+   "v_a_at_gate_on_V": 44.31088911157758,
+   "series_current_at_gate_on_A": -1.6547902083553083,
+   "vds_on_max_b1_V": 44.311081010220256,
+   "slope_A_per_s": 45714285.71428572,
+   "current_needed_by_rule_A": 7.5199999999967515,
+   "current_slope_after_swing_A_per_s": -45796104.1750376
+  },
+  {
+   "phi_deg": 12.0,
+   "dead_time_s": 2e-07,
+   "p2_W": 5569.798135650593,
+   "series_current_at_gate_off_A": 7.2993624136724975,
+   "swing_completed_after_s": 3.250000000006449e-08,
+   "series_current_when_swing_completed_A": 6.563701002188051,
+   "series_current_zero_after_s": 1.7650000000038024e-07,
+   "minimum_v_a_in_dead_time_V": -0.9738188940907548,
+   "v_a_at_gate_on_V": 13.692165692045364,
+   "series_current_at_gate_on_A": -1.0976542077433713,
+   "vds_on_max_b1_V": 13.692165692045364,
+   "slope_A_per_s": 45714285.71428572,
+   "current_needed_by_rule_A": 7.657142857139909,
+   "current_slope_after_swing_A_per_s": -45802214.46841997
+  },
+  {
+   "phi_deg": 13.0,
+   "dead_time_s": 2e-07,
+   "p2_W": 6017.551434192464,
+   "series_current_at_gate_off_A": 7.936112148912798,
+   "swing_completed_after_s": 3.05000000000601e-08,
+   "series_current_when_swing_completed_A": 7.235626154939645,
+   "series_current_zero_after_s": 1.8950000000040874e-07,
+   "minimum_v_a_in_dead_time_V": -0.9802882644405599,
+   "v_a_at_gate_on_V": 2.2187688142385014,
+   "series_current_at_gate_on_A": -0.5238233170602324,
+   "vds_on_max_b1_V": 2.218768814243731,
+   "slope_A_per_s": 45714285.71428572,
+   "current_needed_by_rule_A": 7.748571428568681,
+   "current_slope_after_swing_A_per_s": -45809512.9187627
+  },
+  {
+   "phi_deg": 15.0,
+   "dead_time_s": 2e-07,
+   "p2_W": 6887.295790031674,
+   "series_current_at_gate_off_A": 9.199379322530149,
+   "swing_completed_after_s": 2.650000000005133e-08,
+   "series_current_when_swing_completed_A": 8.59376709000427,
+   "series_current_zero_after_s": null,
+   "minimum_v_a_in_dead_time_V": -1.026647497663589,
+   "v_a_at_gate_on_V": -0.739553082384873,
+   "series_current_at_gate_on_A": 0.648570879797008,
+   "vds_on_max_b1_V": -0.739553082384873,
+   "slope_A_per_s": 45714285.71428572,
+   "current_needed_by_rule_A": 7.931428571426225,
+   "current_slope_after_swing_A_per_s": -45820126.019850776
+  },
+  {
+   "phi_deg": 6.0,
+   "dead_time_s": 1e-07,
+   "p2_W": 2690.1476124178994,
+   "series_current_at_gate_off_A": 3.395601396001439,
+   "swing_completed_after_s": 8.350000000017632e-08,
+   "series_current_when_swing_completed_A": 1.1916626269915458,
+   "series_current_zero_after_s": null,
+   "minimum_v_a_in_dead_time_V": -0.7827818059386118,
+   "v_a_at_gate_on_V": -0.7179612367187929,
+   "series_current_at_gate_on_A": 0.4366238531300306,
+   "vds_on_max_b1_V": -0.717960994865507,
+   "slope_A_per_s": 45714285.71428572,
+   "current_needed_by_rule_A": 0.754285714277654,
+   "current_slope_after_swing_A_per_s": -45759925.689058915
+  },
+  {
+   "phi_deg": 8.0,
+   "dead_time_s": 1e-07,
+   "p2_W": 3706.25387524908,
+   "series_current_at_gate_off_A": 4.736844158764143,
+   "swing_completed_after_s": 5.150000000010615e-08,
+   "series_current_when_swing_completed_A": 3.521291886584411,
+   "series_current_zero_after_s": null,
+   "minimum_v_a_in_dead_time_V": -0.8882842441660159,
+   "v_a_at_gate_on_V": -0.781051872113494,
+   "series_current_at_gate_on_A": 1.3012295387827315,
+   "vds_on_max_b1_V": -0.781051773152285,
+   "slope_A_per_s": 45714285.71428572,
+   "current_needed_by_rule_A": 2.2171428571380045,
+   "current_slope_after_swing_A_per_s": -45778641.848628595
+  },
+  {
+   "phi_deg": 10.0,
+   "dead_time_s": 1e-07,
+   "p2_W": 4659.5640308076045,
+   "series_current_at_gate_off_A": 6.030168060588039,
+   "swing_completed_after_s": 3.9500000000079836e-08,
+   "series_current_when_swing_completed_A": 5.1234856173514665,
+   "series_current_zero_after_s": null,
+   "minimum_v_a_in_dead_time_V": -0.9368195810714042,
+   "v_a_at_gate_on_V": -0.8224024445007672,
+   "series_current_at_gate_on_A": 2.3534459932516825,
+   "vds_on_max_b1_V": -0.8224024293325676,
+   "slope_A_per_s": 45714285.71428572,
+   "current_needed_by_rule_A": 2.765714285710636,
+   "current_slope_after_swing_A_per_s": -45791196.287699126
+  },
+  {
+   "phi_deg": 11.0,
+   "dead_time_s": 1e-07,
+   "p2_W": 5121.114153703637,
+   "series_current_at_gate_off_A": 6.669176615931065,
+   "swing_completed_after_s": 3.5500000000071065e-08,
+   "series_current_when_swing_completed_A": 5.8629610304838184,
+   "series_current_zero_after_s": null,
+   "minimum_v_a_in_dead_time_V": -0.960141910583161,
+   "v_a_at_gate_on_V": -0.8395121484031733,
+   "series_current_at_gate_on_A": 2.909439577831847,
+   "vds_on_max_b1_V": -0.8395121484031733,
+   "slope_A_per_s": 45714285.71428572,
+   "current_needed_by_rule_A": 2.94857142856818,
+   "current_slope_after_swing_A_per_s": -45796548.7012656
+  },
+  {
+   "phi_deg": 12.0,
+   "dead_time_s": 1e-07,
+   "p2_W": 5574.241011359262,
+   "series_current_at_gate_off_A": 7.30508956938138,
+   "swing_completed_after_s": 3.250000000006449e-08,
+   "series_current_when_swing_completed_A": 6.5688787454536275,
+   "series_current_zero_after_s": null,
+   "minimum_v_a_in_dead_time_V": -0.9726205177837528,
+   "v_a_at_gate_on_V": -0.8552841338421331,
+   "series_current_at_gate_on_A": 3.4776242836788747,
+   "vds_on_max_b1_V": -0.8552841338421331,
+   "slope_A_per_s": 45714285.71428572,
+   "current_needed_by_rule_A": 3.0857142857113375,
+   "current_slope_after_swing_A_per_s": -45802347.151403144
+  },
+  {
+   "phi_deg": 13.0,
+   "dead_time_s": 1e-07,
+   "p2_W": 6019.653364803907,
+   "series_current_at_gate_off_A": 7.938773690402741,
+   "swing_completed_after_s": 3.05000000000601e-08,
+   "series_current_when_swing_completed_A": 7.238070526613875,
+   "series_current_zero_after_s": null,
+   "minimum_v_a_in_dead_time_V": -0.9825137821251246,
+   "v_a_at_gate_on_V": -0.8701265898500878,
+   "series_current_at_gate_on_A": 4.054829799608342,
+   "vds_on_max_b1_V": -0.8701265897631174,
+   "slope_A_per_s": 45714285.71428572,
+   "current_needed_by_rule_A": 3.1771428571401095,
+   "current_slope_after_swing_A_per_s": -45809567.355170436
+  },
+  {
+   "phi_deg": 15.0,
+   "dead_time_s": 1e-07,
+   "p2_W": 6889.033287733662,
+   "series_current_at_gate_off_A": 9.201525804917765,
+   "swing_completed_after_s": 2.650000000005133e-08,
+   "series_current_when_swing_completed_A": 8.595783909935456,
+   "series_current_zero_after_s": null,
+   "minimum_v_a_in_dead_time_V": -1.028186133606141,
+   "v_a_at_gate_on_V": -0.8980071523715196,
+   "series_current_at_gate_on_A": 5.2285819244725715,
+   "vds_on_max_b1_V": -0.8980071523715196,
+   "slope_A_per_s": 45714285.71428572,
+   "current_needed_by_rule_A": 3.3599999999976533,
+   "current_slope_after_swing_A_per_s": -45820167.16713511
+  }
+ ],
+ "loss_balance_400V": [
+  {
+   "phi_deg": 3.0,
+   "p1_W": 839.3149686758157,
+   "p2_W": 821.809026823232,
+   "vds_on_max_b1_V": 656.3539597164573,
+   "vds_on_max_b2_V": -0.8398615662236997,
+   "loss_circuit_W": 17.50594185258376,
+   "conduction_estimate_W": 0.3664669732671871,
+   "turn_on_loss_from_balance_W": 17.043784490592344,
+   "turn_on_loss_bridge1_from_balance_W": 17.044009149987122
+  },
+  {
+   "phi_deg": 5.0,
+   "p1_W": 932.3075316679954,
+   "p2_W": 913.0942170039951,
+   "vds_on_max_b1_V": 679.7347403099307,
+   "vds_on_max_b2_V": -0.8462563369352711,
+   "loss_circuit_W": 19.213314664000222,
+   "conduction_estimate_W": 0.4544041700832807,
+   "turn_on_loss_from_balance_W": 18.571162583377507,
+   "turn_on_loss_bridge1_from_balance_W": 18.57130874122619
+  },
+  {
+   "phi_deg": 5.5,
+   "p1_W": 1073.8173296313184,
+   "p2_W": 1052.7401438543254,
+   "vds_on_max_b1_V": 702.1952152673064,
+   "vds_on_max_b2_V": -0.8562629211157591,
+   "loss_circuit_W": 21.07718577699302,
+   "conduction_estimate_W": 0.6068644119982541,
+   "turn_on_loss_from_balance_W": 20.2111608532492,
+   "turn_on_loss_bridge1_from_balance_W": 20.211646720737438
+  },
+  {
+   "phi_deg": 6.0,
+   "p1_W": 1397.2600902564748,
+   "p2_W": 1372.2979369176855,
+   "vds_on_max_b1_V": 739.3187471182393,
+   "vds_on_max_b2_V": -0.8777186033773743,
+   "loss_circuit_W": 24.96215333878922,
+   "conduction_estimate_W": 1.038393745118498,
+   "turn_on_loss_from_balance_W": 23.52365143489685,
+   "turn_on_loss_bridge1_from_balance_W": 23.523826883664604
+  },
+  {
+   "phi_deg": 6.5,
+   "p1_W": 2218.5414895616755,
+   "p2_W": 2189.5010429089252,
+   "vds_on_max_b1_V": 757.6097668018036,
+   "vds_on_max_b2_V": -0.9270189036246183,
+   "loss_circuit_W": 29.040446652750234,
+   "conduction_estimate_W": 2.6560185880600415,
+   "turn_on_loss_from_balance_W": 25.67966867105801,
+   "turn_on_loss_bridge1_from_balance_W": 25.67970848525895
+  },
+  {
+   "phi_deg": 7.0,
+   "p1_W": 2817.199609357205,
+   "p2_W": 2793.845157229693,
+   "vds_on_max_b1_V": 674.7130820876876,
+   "vds_on_max_b2_V": -0.9611551777475913,
+   "loss_circuit_W": 23.354452127512104,
+   "conduction_estimate_W": 4.321103455573186,
+   "turn_on_loss_from_balance_W": 18.229454995836033,
+   "turn_on_loss_bridge1_from_balance_W": 18.229496221057783
+  },
+  {
+   "phi_deg": 7.5,
+   "p1_W": 3167.507624812451,
+   "p2_W": 3147.6474812326383,
+   "vds_on_max_b1_V": 592.6803368570565,
+   "vds_on_max_b2_V": -0.9809433421731283,
+   "loss_circuit_W": 19.860143579812757,
+   "conduction_estimate_W": 5.493256661062119,
+   "turn_on_loss_from_balance_W": 13.547588850878391,
+   "turn_on_loss_bridge1_from_balance_W": 13.547621666210583
+  },
+  {
+   "phi_deg": 8.0,
+   "p1_W": 3501.802752638036,
+   "p2_W": 3485.01940605779,
+   "vds_on_max_b1_V": 487.4308553949021,
+   "vds_on_max_b2_V": -0.9997585200943606,
+   "loss_circuit_W": 16.78334658024596,
+   "conduction_estimate_W": 6.749919634626447,
+   "turn_on_loss_from_balance_W": 9.212758872666978,
+   "turn_on_loss_bridge1_from_balance_W": 9.212782165706265
+  }
+ ],
+ "loss_balance_interpolated_to_power": {
+  "1000W": {
+   "phi_deg": 5.311164761322214,
+   "vds_on_max_b1_V": 693.7125569685214,
+   "turn_on_loss_bridge1_from_balance_W": 19.592139492990952,
+   "loss_circuit_W": 20.37325668401977,
+   "conduction_estimate_W": 0.5492846796564802
+  },
+  "2000W": {
+   "phi_deg": 6.384055113398604,
+   "vds_on_max_b1_V": 753.3682663957342,
+   "turn_on_loss_bridge1_from_balance_W": 25.179781589613167,
+   "loss_circuit_W": 28.094732141121355,
+   "conduction_estimate_W": 2.280907930103126
+  },
+  "3000W": {
+   "phi_deg": 7.291341843713541,
+   "vds_on_max_b1_V": 626.9139396069372,
+   "turn_on_loss_bridge1_from_balance_W": 15.501444291368394,
+   "loss_circuit_W": 21.31837553793068,
+   "conduction_estimate_W": 5.004098007576951
+  }
+ },
+ "loss_note": "interpolation in power is only meaningful where power rises with phase shift; p2 must be monotonic over the listed points",
+ "external_anchor_n1p6_Lm720uH_450V_AIPE_devices": [
+  {
+   "phi_deg": 0.0,
+   "p2_W": 2969.325683978831,
+   "vds_on_max_b1_V": -0.7842017812633912,
+   "vds_on_max_b2_V": 437.2094779056897,
+   "converged": true,
+   "b2_outgoing_diodes_conducting": false
+  },
+  {
+   "phi_deg": 2.0,
+   "p2_W": 3759.928734139852,
+   "vds_on_max_b1_V": -0.8224792849749671,
+   "vds_on_max_b2_V": 293.31939234883913,
+   "converged": true,
+   "b2_outgoing_diodes_conducting": false
+  },
+  {
+   "phi_deg": 4.0,
+   "p2_W": 4080.3357816466687,
+   "vds_on_max_b1_V": -0.8353860961896089,
+   "vds_on_max_b2_V": -0.8842923210127824,
+   "converged": true,
+   "b2_outgoing_diodes_conducting": false
+  },
+  {
+   "phi_deg": 6.0,
+   "p2_W": 4077.553660310421,
+   "vds_on_max_b1_V": -0.8353947076967653,
+   "vds_on_max_b2_V": -0.8868280802846219,
+   "converged": true,
+   "b2_outgoing_diodes_conducting": false
+  },
+  {
+   "phi_deg": 8.0,
+   "p2_W": 4114.275664785211,
+   "vds_on_max_b1_V": -0.8368967639249831,
+   "vds_on_max_b2_V": -0.8915152801753214,
+   "converged": true,
+   "b2_outgoing_diodes_conducting": false
+  },
+  {
+   "phi_deg": 10.0,
+   "p2_W": 4623.273324656886,
+   "vds_on_max_b1_V": -0.8558537240774993,
+   "vds_on_max_b2_V": -0.9215049615360702,
+   "converged": true,
+   "b2_outgoing_diodes_conducting": false
+  },
+  {
+   "phi_deg": 14.0,
+   "p2_W": 6020.70492147683,
+   "vds_on_max_b1_V": -0.9027786949455693,
+   "vds_on_max_b2_V": -0.9987347940123964,
+   "converged": true,
+   "b2_outgoing_diodes_conducting": false
+  }
+ ],
+ "bridge1_at_450V_near_10kW": [
+  {
+   "phi_deg": 19.5,
+   "p2_W": 9556.987523258626,
+   "vds_on_max_b1_V": 210.42617631237772,
+   "converged": true
+  },
+  {
+   "phi_deg": 19.75,
+   "p2_W": 9694.457300712833,
+   "vds_on_max_b1_V": 167.0633163966319,
+   "converged": true
+  },
+  {
+   "phi_deg": 20.0,
+   "p2_W": 9826.973030121915,
+   "vds_on_max_b1_V": 130.37188746304577,
+   "converged": true
+  },
+  {
+   "phi_deg": 20.25,
+   "p2_W": 9955.317674921567,
+   "vds_on_max_b1_V": 99.77884639065815,
+   "converged": true
+  },
+  {
+   "phi_deg": 20.5,
+   "p2_W": 10080.30009130961,
+   "vds_on_max_b1_V": 74.83943029913462,
+   "converged": true
+  },
+  {
+   "phi_deg": 20.75,
+   "p2_W": 10202.472139715432,
+   "vds_on_max_b1_V": 55.31168699100181,
+   "converged": true
+  },
+  {
+   "phi_deg": 21.0,
+   "p2_W": 10322.35660911909,
+   "vds_on_max_b1_V": 40.506121965136344,
+   "converged": true
+  }
+ ],
+ "bridge1_vds_on_at_450V_10kW_V": 90.86278340138178
+}

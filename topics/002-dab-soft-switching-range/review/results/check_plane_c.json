@@ -1,0 +1,37 @@
+{
+ "what": "At each of five port-2 voltages the soft share of the power axis (100 W to 10 kW, uniform) is (10 kW - max(boundary of bridge 1, boundary of bridge 2, 100 W)) / 9.9 kW, zero if a boundary lies above 10 kW. The share of the plane is the trapezoidal mean over 350, 375, 400, 425, 450 V. This counts only the region above the upper boundary as soft (the definition of the boundary), and five voltages are a coarse quadrature. ",
+ "rows": [
+  {
+   "v2_V": 350,
+   "boundary_bridge1_W": null,
+   "boundary_bridge2_W": 5794.501316241088,
+   "soft_share_of_power_axis": 0.4247978468443346
+  },
+  {
+   "v2_V": 375,
+   "boundary_bridge1_W": null,
+   "boundary_bridge2_W": 3942.790469205527,
+   "soft_share_of_power_axis": 0.6118393465448962
+  },
+  {
+   "v2_V": 400,
+   "boundary_bridge1_W": 5153.3391206989,
+   "boundary_bridge2_W": 818.1631777859966,
+   "soft_share_of_power_axis": 0.4895617049799091
+  },
+  {
+   "v2_V": 425,
+   "boundary_bridge1_W": 7817.288971640524,
+   "boundary_bridge2_W": null,
+   "soft_share_of_power_axis": 0.2204758614504521
+  },
+  {
+   "v2_V": 450,
+   "boundary_bridge1_W": 10327.575312561356,
+   "boundary_bridge2_W": null,
+   "soft_share_of_power_axis": 0.0
+  }
+ ],
+ "plane_share_all_eight_soft_pct_trapezoid": 38.356895909935616,
+ "plane_share_all_eight_soft_pct_simpson": 39.44318407321288
+}

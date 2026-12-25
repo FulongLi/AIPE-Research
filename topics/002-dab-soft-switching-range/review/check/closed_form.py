@@ -110,6 +110,16 @@ def main():
                 count[c] += mg[c][0] > 0 and mg[c][1] > 0
     out["plane_fraction_all_eight_soft_pct"] = {c: 100.0 * k / (len(ps) * len(vs)) for c, k in count.items()}
     out["plane_grid"] = {"power_points": len(ps), "voltage_points": len(vs)}
+    # the same on the node grid the pre-registered plane was evaluated on by the builder (100 W and 5 V steps,
+    # every node weighted equally), to separate a difference of quadrature from a difference of criterion
+    ps, vs = np.arange(100.0, 10001.0, 100.0), np.arange(350.0, 451.0, 5.0)
+    count = {c: 0 for c in ("A", "B1", "B2")}
+    for v2 in vs:
+        for p in ps:
+            mg = margins(phi_of_power(p, v2), v2, m1, m2)
+            for c in count:
+                count[c] += mg[c][0] > 0 and mg[c][1] > 0
+    out["plane_fraction_on_100W_5V_node_grid_pct"] = {c: 100.0 * k / (len(ps) * len(vs)) for c, k in count.items()}
     # turn-on loss from the charge and energy balance
     loss = {"fully_hard_bridge1_W": 4 * F * e_leg(m1, V1, V1),
             "fully_hard_bridge1_as_4fQV_W": 4 * F * float(m1.q(V1)) * V1,

@@ -90,6 +90,9 @@ parasitics; this is not a validation.*
   ±20 ns moves the 400 V boundary by about ∓0.7 kW.
 - Loss numbers count the capacitive energy only; the efficiency figures are
   estimates.
+- The map is drawn against transferred power. Against the commanded phase
+  shift the power has dead bands and jumps wherever a bridge is hard-switched
+  (the effective phase shifts by up to the dead time); a controller sees those.
 - An external anchor exists only as a publisher's statement (a 10 kW design of
   the same kind hard-switches its port-2 bridge at 800 V, 450 V, 6.5 A); the
   model agrees with it, which is weak support.
@@ -101,7 +104,7 @@ parasitics; this is not a validation.*
 | [PREREGISTRATION.md](PREREGISTRATION.md) | Question, criteria, thresholds, committed first (`76392a0`); deviations dated |
 | [claims.md](claims.md) | Every claim with evidence type, tolerance, result file and commit |
 | [HARDWARE-STAGE.md](HARDWARE-STAGE.md) | Predictions with bands, the measurements that test them, acceptance criteria |
-| [review/report.md](review/report.md) | The checker's independent recomputation; disagreements published there |
+| [review/report.md](review/report.md) | The checker's independent recomputation: no disagreement beyond tolerance; its qualifications are in `claims.md` |
 | `results/` | Result files with `SHA256SUMS`; `environment.json` |
 | `data/README.md` | Sources, versions, rights; `data/fetch_data.sh` |
 
