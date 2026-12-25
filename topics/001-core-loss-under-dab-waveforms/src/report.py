@@ -608,10 +608,15 @@ inconclusive by the criteria above.
     (T / "HARDWARE-STAGE.md").write_text(hw)
 
     # ------------------------------------------------------------------ draft of the website page
+    class Raw(str):
+        pass
+
     def y(v, ind=0):
         """Minimal YAML writer (strings as JSON strings, which YAML accepts)."""
         pad = "  " * ind
         def scalar(x):
+            if isinstance(x, Raw):
+                return str(x)           # a number written with its decimals, unquoted
             return x.isoformat() if hasattr(x, "isoformat") else json.dumps(x, ensure_ascii=False)
 
         if isinstance(v, dict):
@@ -645,7 +650,7 @@ inconclusive by the criteria above.
     def srow(p, prediction, point, dominated, build, measurement, iclass, requirement):
         unit = "W" if p.unit == "W" else ""
         r_ = {"id": p.id, "prediction": prediction, "quantity": p.quantity[0].upper() + p.quantity[1:], "operating_point": point,
-              "predicted": {"value": float(val(p, p.predicted)), "low": float(val(p, p.band_low)), "high": float(val(p, p.band_high)),
+              "predicted": {"value": Raw(val(p, p.predicted)), "low": Raw(val(p, p.band_low)), "high": Raw(val(p, p.band_high)),
                             "unit": unit, "dominated_by": dominated},
               "build": build, "measurement": measurement, "instrument": {"class": iclass, "requirement": requirement},
               "criterion": crit(p, unit)}
@@ -660,20 +665,20 @@ inconclusive by the criteria above.
         srow(P["H1"], f"At no load with the core at 25 °C, the wound E 70/33/32 loses {P['H1'].predicted:.1f} W as the toroid data say, not the "
                       f"{P['H1'].igse_shipped:.1f} W of the tool's model.",
              point + ", core at 25 °C", "Transfer from the toroid of the data to the E core (shape, lot); assumed, not derived",
-             dut + ", blocking capacitor.", bh + ".", scope_s + ".",
+             dut + ", blocking capacitor.", bh + ".", scope_s,
              f"{pct(MEAS_ACCURACY, False)} of the loss; data and model differ by {pct(P['H1'].igse_shipped / P['H1'].predicted - 1, False)}, "
              f"and 2 ns of skew costs about {pct(err2ns / P['H1'].predicted, False, 0)}."),
         srow(P["H2"], f"The core loss at 25 °C is {P['H2'].predicted:.2f} times the loss at 90 °C, as the toroid data say; the tool's model "
                       f"gives {P['H2'].igse_shipped:.2f}.",
              point + ", core at 25 °C and at 90 °C", "Temperature gradient in a large core and lot spread of the loss minimum; assumed",
-             dut + ", in a thermal chamber.", bh + ", at both temperatures.", scope_s + "; thermal chamber.",
+             dut + ", in a thermal chamber.", bh + ", at both temperatures.", scope_s + "; thermal chamber",
              f"{pct(MEAS_RATIO_ACCURACY, False)} of the ratio; probe gain cancels; data and model differ by "
              f"{pct(P['H2'].igse_shipped / P['H2'].predicted - 1, False)}; skew below {skew * 1e9:.0f} ns at 90 °C."),
         srow(P["H4"], f"A DC field of 15 A/m in the ferrite raises the core loss at 25 °C to {P['H4'].predicted:.2f} times its value without "
                       "bias; the tool's model has no such term.",
              point.replace(", no DC bias", "") + ", core at 25 °C, with and without 15 A/m DC field",
              "Knowledge of the DC field inside the ferrite of a mated E core (residual gap); assumed",
-             dut + ", plus a DC winding via a choke.", bh + ", with and without bias.", scope_s + "; DC source of 1 % accuracy.",
+             dut + ", plus a DC winding via a choke.", bh + ", with and without bias.", scope_s + "; DC source of 1 % accuracy",
              f"{pct(MEAS_RATIO_ACCURACY, False)} of the ratio against a predicted rise of {pct(P['H4'].predicted - 1, False)}; the DC field "
              "must be known from the measured inductance."),
     ]
@@ -682,7 +687,7 @@ inconclusive by the criteria above.
     description = "Steinmetz and iGSE core loss against open measurements under dual-active-bridge flux, and what the error does to a 10 kW transformer design."
     done = (f"Compared the design tool's Steinmetz and iGSE loss with {rows_k} measured rows for N87 and nine more ferrites; "
             "held out the 85 to 120 kHz band; reran the 10 kW transformer design with measured loss; fitted and tested one DC-bias "
-            "correction; an independent checker recomputed the headline numbers; wrote five hardware predictions.")
+            "correction; an independent checker recomputed the headline numbers; wrote five hardware predictions, three of them shown here.")
     limits = ("One small toroid per material: nothing here is agreement with a built E-core transformer. No data above 90 °C; the "
               "published design is at 100 °C. Three-slope flux is not covered. DC bias is covered at the design flux only up to "
               "15 A/m. Copper loss and temperature rise are the tool's unvalidated estimates. Not reviewed by a person.")

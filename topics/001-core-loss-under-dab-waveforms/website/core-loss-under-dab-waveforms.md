@@ -19,7 +19,7 @@ updated: 2026-12-25
 featured: false
 schema: 2
 finding: "For the 10 kW reference transformer the tool's core-loss model is adequate when the core is hot; on a cold core it reads 38 % high, and it has no term for DC bias."
-done: "Compared the design tool's Steinmetz and iGSE loss with about 143 thousand measured rows for N87 and nine more ferrites; held out the 85 to 120 kHz band; reran the 10 kW transformer design with measured loss; fitted and tested one DC-bias correction; an independent checker recomputed the headline numbers; wrote five hardware predictions."
+done: "Compared the design tool's Steinmetz and iGSE loss with about 143 thousand measured rows for N87 and nine more ferrites; held out the 85 to 120 kHz band; reran the 10 kW transformer design with measured loss; fitted and tested one DC-bias correction; an independent checker recomputed the headline numbers; wrote five hardware predictions, three of them shown here."
 limits: "One small toroid per material: nothing here is agreement with a built E-core transformer. No data above 90 °C; the published design is at 100 °C. Three-slope flux is not covered. DC bias is covered at the design flux only up to 15 A/m. Copper loss and temperature rise are the tool's unvalidated estimates. Not reviewed by a person."
 ai_disclosure: "Planned, computed, checked and written by AI agents: a builder and a separate checker that recomputed the headline numbers with its own code, supervised by a planning agent that rebuilt the results. No person has reviewed the code, the numbers or this text. Nothing was built or measured by AIPE."
 evidence:
@@ -49,7 +49,7 @@ hardware_stage:
     build: "E 70/33/32 core set in N87, ungapped, 20 + 10 turns of thin wire, on a full bridge at 800 V and 100 kHz, blocking capacitor."
     measurement: "Two-winding B-H loop at no load: open-winding voltage times driven-winding current, cycle average."
     instrument:
-      class: "Oscilloscope of 200 MHz or more with differential voltage probe and coaxial shunt, deskewed."
+      class: "Oscilloscope of 200 MHz or more with differential voltage probe and coaxial shunt, deskewed"
       requirement: "5 % of the loss; data and model differ by 37 %, and 2 ns of skew costs about 1 %."
     criterion:
       confirmed: "Measured value between 27.1 and 40.7 W."
@@ -68,7 +68,7 @@ hardware_stage:
     build: "E 70/33/32 core set in N87, ungapped, 20 + 10 turns of thin wire, on a full bridge at 800 V and 100 kHz, in a thermal chamber."
     measurement: "Two-winding B-H loop at no load: open-winding voltage times driven-winding current, cycle average, at both temperatures."
     instrument:
-      class: "Oscilloscope of 200 MHz or more with differential voltage probe and coaxial shunt, deskewed; thermal chamber."
+      class: "Oscilloscope of 200 MHz or more with differential voltage probe and coaxial shunt, deskewed; thermal chamber"
       requirement: "3 % of the ratio; probe gain cancels; data and model differ by 42 %; skew below 2 ns at 90 °C."
     criterion:
       confirmed: "Measured value between 1.68 and 2.05."
@@ -79,7 +79,7 @@ hardware_stage:
     quantity: "Ratio of core loss with 15 A/m DC field in the ferrite to core loss without"
     operating_point: "100 kHz, 0.146 T, 50 % triangular flux, core at 25 °C, with and without 15 A/m DC field"
     predicted:
-      value: 1.2
+      value: 1.20
       low: 1.13
       high: 1.27
       unit: ""
@@ -87,7 +87,7 @@ hardware_stage:
     build: "E 70/33/32 core set in N87, ungapped, 20 + 10 turns of thin wire, on a full bridge at 800 V and 100 kHz, plus a DC winding via a choke."
     measurement: "Two-winding B-H loop at no load: open-winding voltage times driven-winding current, cycle average, with and without bias."
     instrument:
-      class: "Oscilloscope of 200 MHz or more with differential voltage probe and coaxial shunt, deskewed; DC source of 1 % accuracy."
+      class: "Oscilloscope of 200 MHz or more with differential voltage probe and coaxial shunt, deskewed; DC source of 1 % accuracy"
       requirement: "3 % of the ratio against a predicted rise of 20 %; the DC field must be known from the measured inductance."
     criterion:
       confirmed: "Measured value between 1.13 and 1.27."
