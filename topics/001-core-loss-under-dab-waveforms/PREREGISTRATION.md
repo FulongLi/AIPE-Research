@@ -254,4 +254,40 @@ topic is closed as inconclusive and says why.
 
 ## Deviations
 
-None.
+2026-12-25, after the sanity anchors and the map on development rows, before the
+held-out band was opened (this entry is committed together with the development
+results and the fitted correction, and before any held-out result exists):
+
+1. Frequency bands. "Octave thirds" is implemented as the band edges 45, 56.5,
+   75, 85, 120, 150, 190, 240, 300, 375, 460 kHz, chosen so that the held-out
+   band is exactly one band. Each band holds one to three of the table's nominal
+   frequencies.
+2. DC-bias bands. The table's bias levels are 0, 15, 30, 45 and 60 A/m, not a
+   continuum; the bands are those levels (edges 2, 22.5, 37.5, 52.5, 67.5 A/m),
+   not bands of 10 A/m.
+3. M3 and M4 are fitted to sinusoidal rows with `H_dc` exactly 0, which is the
+   selection the design tool documents for its shipped sets, not |H_dc| <= 2 A/m.
+   Anchor 2 showed that M3 then reproduces the shipped N87 sets to rounding, so
+   M3 is the same model as M2 wherever the tool selects a `magnet-fit` set.
+4. The development map showed two systematic errors of M2 for N87 under the
+   pre-registered definition: underestimation growing with dwell fraction
+   (median -41 % to -21 % at dwell 0.8) and underestimation growing with DC
+   bias (measured loss about 1.2 times the zero-bias value at 15 A/m and about
+   1.8 times at 30 A/m at 25 degC). One correction is allowed. The DC-bias
+   correction is chosen, because the reference design's flux is a triangle
+   without dwell, so a dwell correction could not bear on it. Its form, fixed on
+   development rows only:
+   `F = 1 + c (1 - s ((T - 25 degC) / 65 K)^2) (H_dc / 30 A/m)^2`,
+   multiplying the shipped iGSE (M2), with `c` and `s` free per material. The
+   exponents 2 were chosen by inspection of development rows and are not free
+   parameters of the fit; a reader may count them as tuning. Fit: least squares
+   on `ln(measured / M2) - ln F` after removing the zero-bias median of
+   `ln(measured / M2)` per temperature, on all development rows of the material.
+   Baseline as pre-registered: iGSE with `k, alpha, beta` refitted per
+   temperature on the same development rows.
+5. The region the correction addresses is: held-out rows with |H_dc| > 2 A/m,
+   all waveform classes. "Outside" is held-out rows with |H_dc| <= 2 A/m.
+6. The same correction form is fitted and tested for the nine other materials
+   as well (same rule, same thresholds), as a test of whether the form
+   transfers. The verdict for N87 is the topic's; the others are reported beside
+   it.

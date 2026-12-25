@@ -1,0 +1,225 @@
+{
+ "all_pass": true,
+ "checks": [
+  {
+   "anchor": "iGSE on a sampled sinusoid equals Steinmetz (own)",
+   "deviation": 8.025886844009733e-09,
+   "expected": 77304.63845053726,
+   "kind": "rel",
+   "pass": true,
+   "tolerance": 0.001,
+   "value": 77304.63783009897
+  },
+  {
+   "anchor": "Steinmetz, own against tool, 100 kHz 0.1 T 90 degC",
+   "deviation": 0.0,
+   "expected": 77304.63845053726,
+   "kind": "rel",
+   "pass": true,
+   "tolerance": 0.001,
+   "value": 77304.63845053726
+  },
+  {
+   "anchor": "iGSE 50 % triangle, own against tool",
+   "deviation": 2.723599124010434e-12,
+   "expected": 63432.06661845784,
+   "kind": "rel",
+   "pass": true,
+   "tolerance": 0.001,
+   "value": 63432.0666186306
+  },
+  {
+   "anchor": "iGSE triangle / sinusoid ratio against closed form (tool)",
+   "deviation": 2.723599124010434e-12,
+   "expected": 0.820546708322258,
+   "kind": "rel",
+   "pass": true,
+   "tolerance": 0.005,
+   "value": 0.8205467083200231
+  },
+  {
+   "anchor": "alpha of set.magnet-fit-n87-25c refitted from the table",
+   "deviation": 6.661338147750939e-16,
+   "expected": 1.3452409107313201,
+   "kind": "abs",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 1.3452409107313208
+  },
+  {
+   "anchor": "beta of set.magnet-fit-n87-25c refitted from the table",
+   "deviation": 8.881784197001252e-16,
+   "expected": 2.5748590090007264,
+   "kind": "abs",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 2.5748590090007273
+  },
+  {
+   "anchor": "loss at 100 kHz, 0.1 T, 25 degC: refit against shipped set",
+   "deviation": 1.3322676295501878e-15,
+   "expected": 181676.55439901105,
+   "kind": "rel",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 181676.55439901128
+  },
+  {
+   "anchor": "alpha of set.magnet-fit-n87-50c refitted from the table",
+   "deviation": 4.440892098500626e-16,
+   "expected": 1.5169512304658186,
+   "kind": "abs",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 1.5169512304658181
+  },
+  {
+   "anchor": "beta of set.magnet-fit-n87-50c refitted from the table",
+   "deviation": 8.881784197001252e-16,
+   "expected": 2.578746117605005,
+   "kind": "abs",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 2.578746117605004
+  },
+  {
+   "anchor": "loss at 100 kHz, 0.1 T, 50 degC: refit against shipped set",
+   "deviation": 4.440892098500626e-16,
+   "expected": 120710.4844118557,
+   "kind": "rel",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 120710.48441185575
+  },
+  {
+   "anchor": "alpha of set.magnet-fit-n87-70c refitted from the table",
+   "deviation": 4.440892098500626e-16,
+   "expected": 1.7308690909123214,
+   "kind": "abs",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 1.7308690909123219
+  },
+  {
+   "anchor": "beta of set.magnet-fit-n87-70c refitted from the table",
+   "deviation": 4.440892098500626e-16,
+   "expected": 2.603340820287618,
+   "kind": "abs",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 2.6033408202876185
+  },
+  {
+   "anchor": "loss at 100 kHz, 0.1 T, 70 degC: refit against shipped set",
+   "deviation": 1.9984014443252818e-15,
+   "expected": 93254.28858300734,
+   "kind": "rel",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 93254.28858300715
+  },
+  {
+   "anchor": "alpha of set.magnet-fit-n87-90c refitted from the table",
+   "deviation": 2.886579864025407e-15,
+   "expected": 1.952339908481615,
+   "kind": "abs",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 1.952339908481618
+  },
+  {
+   "anchor": "beta of set.magnet-fit-n87-90c refitted from the table",
+   "deviation": 1.7763568394002505e-15,
+   "expected": 2.6172609522778516,
+   "kind": "abs",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 2.6172609522778534
+  },
+  {
+   "anchor": "loss at 100 kHz, 0.1 T, 90 degC: refit against shipped set",
+   "deviation": 1.4099832412739488e-14,
+   "expected": 77304.63845053726,
+   "kind": "rel",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 77304.63845053616
+  },
+  {
+   "anchor": "selected core and turns of the published design",
+   "expected": [
+    "E 70/33/32",
+    {
+     "primary": 20,
+     "secondary": 10
+    }
+   ],
+   "pass": true,
+   "value": [
+    "E 70/33/32",
+    {
+     "primary": 20,
+     "secondary": 10
+    }
+   ]
+  },
+  {
+   "anchor": "peak flux density of the published design",
+   "deviation": 9.988447559894365e-05,
+   "expected": 0.14642751016888786,
+   "kind": "rel",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 0.14641288433382138
+  },
+  {
+   "anchor": "core loss of the published design",
+   "deviation": 0.00020170156729637512,
+   "expected": 19.137732467396347,
+   "kind": "rel",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 19.133872356763174
+  },
+  {
+   "anchor": "total loss of the published design",
+   "deviation": 0.004003819677536047,
+   "expected": 35.04564941449877,
+   "kind": "rel",
+   "pass": true,
+   "tolerance": 0.01,
+   "value": 34.90533295376097
+  }
+ ],
+ "published_record": {
+  "source": "AIPE-Workflows v0.5.1 examples/dab-10kw/results-linux/tasks/magnetics-transformer-design/magnetics-design-result.json",
+  "values": {
+   "core_loss_W": 19.137732467396347,
+   "core_name": "E 70/33/32",
+   "flux_density_peak_T": 0.14642751016888786,
+   "total_loss_W": 35.04564941449877,
+   "turns": {
+    "primary": 20,
+    "secondary": 10
+   }
+  }
+ },
+ "sinusoidal_fit_residual": {
+  "25": {
+   "n": 338,
+   "rms_ln_residual": 0.10106596728682007
+  },
+  "50": {
+   "n": 357,
+   "rms_ln_residual": 0.13475856382914406
+  },
+  "70": {
+   "n": 364,
+   "rms_ln_residual": 0.19305446144826102
+  },
+  "90": {
+   "n": 367,
+   "rms_ln_residual": 0.2377225834586514
+  }
+ }
+}
