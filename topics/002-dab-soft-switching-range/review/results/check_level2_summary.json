@@ -1,0 +1,36 @@
+{
+ "what": "aipe-electrical v0.6.0 Level 2 circuit (linear 187 pF, 1 mH, 400 V source on port 2, commanded 8 degrees): summary value against the waveform; evidence type: circuit simulation",
+ "summary_v_ds_before_turn_on_S1_V": [
+  1.2651967210983086,
+  1.2652086698235925,
+  1.2652181102454962,
+  1.2652078618370415
+ ],
+ "summary_zvs_overview": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S4": true,
+  "S5": true,
+  "S6": true,
+  "S7": true,
+  "S8": true
+ },
+ "waveform_vds_S1_V": {
+  "-40 ns": 57.82906021709494,
+  "-20 ns": 154.82609123598994,
+  "-10 ns": 218.37861332038779,
+  "-5 ns": 253.64994064124096,
+  "+0 ns": 1.015609846238381,
+  "+5 ns": 0.17700268354938536
+ },
+ "gate_voltage_V": {
+  "-10 ns": 1.334076891925523e-11,
+  "-5 ns": 3.7499999999910703,
+  "+0 ns": 7.500000000009457,
+  "+5 ns": 11.250000000027844
+ },
+ "waveform_peak_vds_S1_in_gate_ramp_V": 275.5781858405969,
+ "peak_time_relative_to_gate_crossing_s": -2.017505936347929e-09,
+ "gate_voltage_at_peak_V": 5.98687054774851
+}

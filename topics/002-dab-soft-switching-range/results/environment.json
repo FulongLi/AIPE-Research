@@ -1,0 +1,12 @@
+{
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "matplotlib": "3.11.2",
+ "aipe_electrical": "0.6.0",
+ "aipe_devices": "3.6.0",
+ "ngspice": "** ngspice-42 : Circuit level simulation program",
+ "runtime_s": 1365,
+ "command": "python src/run_all.py"
+}

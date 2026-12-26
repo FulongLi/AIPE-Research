@@ -1,0 +1,46 @@
+{
+  "what": "Device scalars used by the checker's circuit simulation; read through aipe_devices at run time (typical values, 25 degC). The database marks the manufacturer source of these records with rights status 'source_terms_restrict_reuse_no_consent' and the linked AIPE record with 'not_established' (use for own engineering work, cite the source, do not republish as a dataset). Only these scalars are stored, with their record ids; no curve or table.",
+  "source": "AIPE Semiconductor Database v3.6.0 (datasheet tier, release data asset)",
+  "devices": {
+    "primary": {
+      "device_id": "datasheet_wolfspeed_c4ms047120k",
+      "coss_F": 5.7e-11,
+      "coss_at_V": 1000.0,
+      "eoss_J": 3.7e-05,
+      "eoss_at_V": 1000.0,
+      "co_er_F": 8.3e-11,
+      "co_tr_F": 1.36e-10,
+      "co_range_V": 800.0,
+      "rds_on_ohm": 0.047,
+      "record_ids": {
+        "coss": "datasheet_wolfspeed_c4ms047120k:coss:29",
+        "Eoss": "datasheet_wolfspeed_c4ms047120k:Eoss:31",
+        "co_er": "datasheet_wolfspeed_c4ms047120k:co_er:32",
+        "co_tr": "datasheet_wolfspeed_c4ms047120k:co_tr:33",
+        "rds_on": "datasheet_wolfspeed_c4ms047120k:rds_on:24"
+      },
+      "notes": []
+    },
+    "secondary": {
+      "device_id": "datasheet_wolfspeed_c3m0025065k",
+      "coss_F": 1.78e-10,
+      "coss_at_V": 600.0,
+      "eoss_J": 3.7e-05,
+      "eoss_at_V": 600.0,
+      "co_er_F": 2.36e-10,
+      "co_tr_F": 3.4e-10,
+      "co_range_V": 400.0,
+      "rds_on_ohm": 0.025,
+      "record_ids": {
+        "coss": "datasheet_wolfspeed_c3m0025065k:coss:24",
+        "Eoss": "datasheet_wolfspeed_c3m0025065k:Eoss:28",
+        "co_er": "datasheet_wolfspeed_c3m0025065k:co_er:26",
+        "co_tr": "datasheet_wolfspeed_c3m0025065k:co_tr:27",
+        "rds_on": "datasheet_wolfspeed_c3m0025065k:rds_on:20"
+      },
+      "notes": [
+        "C_oss bias is printed in the record's conditions_printed flag as a range and is not structured; the checker takes the value as C_oss at the upper end of that range, 600 V."
+      ]
+    }
+  }
+}

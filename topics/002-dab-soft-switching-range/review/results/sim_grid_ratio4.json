@@ -1,0 +1,2315 @@
+{
+ "what": "Checker's independent switched circuit simulation of the dual active bridge with voltage-dependent output capacitance and dead time; evidence type: circuit simulation",
+ "command": "python review/sim/run_grid.py --shape-ratio 4",
+ "ngspice": "ngspice-42 : Circuit level simulation program",
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "device_scalars_origin": "aipe_devices (AIPE_DEVICES_DATA set)",
+ "device_scalars": {
+  "primary": {
+   "device_id": "datasheet_wolfspeed_c4ms047120k",
+   "coss_F": 5.7e-11,
+   "coss_at_V": 1000.0,
+   "eoss_J": 3.7e-05,
+   "eoss_at_V": 1000.0,
+   "co_er_F": 8.3e-11,
+   "co_tr_F": 1.36e-10,
+   "co_range_V": 800.0,
+   "rds_on_ohm": 0.047,
+   "record_ids": {
+    "coss": "datasheet_wolfspeed_c4ms047120k:coss:29",
+    "Eoss": "datasheet_wolfspeed_c4ms047120k:Eoss:31",
+    "co_er": "datasheet_wolfspeed_c4ms047120k:co_er:32",
+    "co_tr": "datasheet_wolfspeed_c4ms047120k:co_tr:33",
+    "rds_on": "datasheet_wolfspeed_c4ms047120k:rds_on:24"
+   },
+   "notes": []
+  },
+  "secondary": {
+   "device_id": "datasheet_wolfspeed_c3m0025065k",
+   "coss_F": 1.78e-10,
+   "coss_at_V": 600.0,
+   "eoss_J": 3.7e-05,
+   "eoss_at_V": 600.0,
+   "co_er_F": 2.36e-10,
+   "co_tr_F": 3.4e-10,
+   "co_range_V": 400.0,
+   "rds_on_ohm": 0.025,
+   "record_ids": {
+    "coss": "datasheet_wolfspeed_c3m0025065k:coss:24",
+    "Eoss": "datasheet_wolfspeed_c3m0025065k:Eoss:28",
+    "co_er": "datasheet_wolfspeed_c3m0025065k:co_er:26",
+    "co_tr": "datasheet_wolfspeed_c3m0025065k:co_tr:27",
+    "rds_on": "datasheet_wolfspeed_c3m0025065k:rds_on:20"
+   },
+   "notes": [
+    "C_oss bias is printed in the record's conditions_printed flag as a range and is not structured; the checker takes the value as C_oss at the upper end of that range, 600 V."
+   ]
+  }
+ },
+ "coss_fit": {
+  "primary": {
+   "family": "C(v) = C_inf + C_a exp(-v/V_a) + C_b exp(-v/V_b), V_b = ratio * V_a",
+   "ratio": 4.0,
+   "parameters": {
+    "c_inf": 5.339614187799012e-11,
+    "c_a": 4.845642363245037e-10,
+    "v_a": 110.43338341007293,
+    "c_b": 3.4123521571254735e-11,
+    "v_b": 441.73353364029174
+   },
+   "c_at_0V_F": 5.720838997737486e-10,
+   "relative_error_vs_scalars": {
+    "coss": -1.1102230246251565e-16,
+    "eoss": -2.220446049250313e-16,
+    "e_from_co_er": -1.1102230246251565e-16,
+    "q_from_co_tr": 0.0
+   },
+   "max_abs_relative_error": 2.220446049250313e-16,
+   "q_at_range_C": 1.088e-07,
+   "e_at_range_J": 2.6559999999999996e-05
+  },
+  "secondary": {
+   "family": "C(v) = C_inf + C_a exp(-v/V_a) + C_b exp(-v/V_b), V_b = ratio * V_a",
+   "ratio": 4.0,
+   "parameters": {
+    "c_inf": 1.7575368426592654e-10,
+    "c_a": 9.309406758588996e-10,
+    "v_a": 30.189385894546092,
+    "c_b": 3.230878118684799e-10,
+    "v_b": 120.75754357818437
+   },
+   "c_at_0V_F": 1.429782171993306e-09,
+   "relative_error_vs_scalars": {
+    "coss": 1.5543122344752192e-15,
+    "eoss": 1.1102230246251565e-15,
+    "e_from_co_er": 1.1102230246251565e-15,
+    "q_from_co_tr": 4.440892098500626e-16
+   },
+   "max_abs_relative_error": 1.5543122344752192e-15,
+   "q_at_range_C": 1.3600000000000005e-07,
+   "e_at_range_J": 1.8880000000000023e-05
+  }
+ },
+ "circuit": {
+  "v1": 800.0,
+  "f_sw": 100000.0,
+  "n": 2.0,
+  "l_series": 3.5e-05,
+  "l_m": 0.00518,
+  "r_series_p": 0.02,
+  "r_series_s": 0.005,
+  "dead_time": 2e-07,
+  "edge": 2e-09,
+  "r_on_p": 0.047,
+  "r_on_s": 0.025,
+  "r_off": 100000000.0,
+  "diode_kind": "behavioural",
+  "diode_vf": 0.8,
+  "diode_r": 0.02,
+  "diode_w": 0.05,
+  "diode": "D(IS=1e-9 N=1.5 RS=0.02)",
+  "t_max": 1e-09,
+  "t_print": 2e-08,
+  "reltol": 1e-05,
+  "abstol": 1e-07,
+  "vntol": 1e-05,
+  "chgtol": 1e-14,
+  "method": "gear",
+  "options_extra": "maxord=2 trtol=1e6"
+ },
+ "on_resistance_source": "database 25 degC typical R_DS(on) of each device (record ids in device_scalars)",
+ "solver": {
+  "options": ".options method=gear maxord=2 trtol=1e6 reltol=1e-05 abstol=1e-07 vntol=1e-05 chgtol=1e-14",
+  "t_max_s": 1e-09,
+  "t_max_half_s": 5e-10,
+  "note": "trtol = 1e6 disables the truncation-error step control, so the step is t_max except for the restart after source breakpoints; accuracy is shown by the time-step study"
+ },
+ "steady_state": "repeated transients from period boundaries; the period means of the series and magnetising currents (zero in the half-wave-symmetric steady state) are subtracted from the end state before the next stage; converged when both means are below 2 mA and every turn-on voltage changes by less than 0.2 % of its bus voltage between the last two periods",
+ "sampling": "drain-source voltage of each incoming device and bridge current at the start of the gate ramp of the incoming devices (nominal gate instant minus half the ramp time), where the channel conductance is still the off value; a source breakpoint puts a data point there",
+ "sign_conventions": "phi > 0: bridge-2 gate pattern delayed; p1 = power leaving port 1, p2 = power entering port 2, each as bus voltage times the charge through the source in the last period (integrated inside the circuit) divided by the period; bridge-1 current = series-inductor current out of node a; bridge-2 current = transformer secondary current into node c (secondary amperes)",
+ "grid_points": 14,
+ "time_step_study": null,
+ "all_converged": true,
+ "wall_time_s": 85.0,
+ "points": [
+  {
+   "v2_V": 350.0,
+   "phi_deg": 5.0,
+   "converged": true,
+   "stages": [
+    {
+     "stage": 0,
+     "cycles": 14,
+     "solver_variant": "as specified",
+     "il0_A": 2.7780714285714287,
+     "im0_A": -0.018766891891891888,
+     "mean_il_last_A": -0.06986627005067574,
+     "mean_im_last_A": -0.009090008421629256,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 0.0018172247691442018,
+     "p2_change_cycle_to_cycle_W": 0.3048716496450652,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 1,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": 6.9572434027778,
+     "im0_A": -0.03263879606789027,
+     "mean_il_last_A": 0.0012828765331040128,
+     "mean_im_last_A": -3.862579982645855e-06,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 3.1992436453427735e-05,
+     "p2_change_cycle_to_cycle_W": 0.1884154236795439,
+     "points_last_two_cycles": 20097
+    }
+   ],
+   "last": {
+    "p1_W": 4985.449467714874,
+    "p2_W": 4948.315178457285,
+    "mean_il_A": 0.0012828765331040128,
+    "mean_im_A": -3.862579982645855e-06,
+    "il_rms_A": 8.037848623598348,
+    "transitions": [
+     {
+      "bridge": 1,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": 5.407819820577956,
+      "bridge_current_primary_referred_A": 5.407819820577956,
+      "incoming": {
+       "s2": {
+        "vds_at_turn_on_V": -0.9020637750043079
+       },
+       "s3": {
+        "vds_at_turn_on_V": -0.9020637749640628
+       }
+      },
+      "outgoing_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "incoming_diode_A": {
+       "s2": 5.408429638796264,
+       "s3": 5.408429637020163
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.9020637749640628
+     },
+     {
+      "bridge": 1,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": -5.405248219547502,
+      "bridge_current_primary_referred_A": -5.405248219547502,
+      "incoming": {
+       "s1": {
+        "vds_at_turn_on_V": -0.9020056618421677
+       },
+       "s4": {
+        "vds_at_turn_on_V": -0.9020056618675916
+       }
+      },
+      "outgoing_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "incoming_diode_A": {
+       "s1": 5.405858119898767,
+       "s4": 5.405858121020067
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.9020056618421677
+     },
+     {
+      "bridge": 2,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.737888888888889e-06,
+      "bridge_current_A": -1.7758335234200935,
+      "bridge_current_primary_referred_A": -0.8879167617100467,
+      "incoming": {
+       "s6": {
+        "vds_at_turn_on_V": 337.74355373616174
+       },
+       "s7": {
+        "vds_at_turn_on_V": 337.7435537362293
+       }
+      },
+      "outgoing_diode_A": {
+       "s5": -5.164830037006035e-115,
+       "s8": -5.1648300393696775e-115
+      },
+      "incoming_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 337.7435537362293
+     },
+     {
+      "bridge": 2,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.73788888888889e-06,
+      "bridge_current_A": 1.780806511216969,
+      "bridge_current_primary_referred_A": 0.8904032556084845,
+      "incoming": {
+       "s5": {
+        "vds_at_turn_on_V": 337.66062142171046
+       },
+       "s8": {
+        "vds_at_turn_on_V": 337.66062142170955
+       }
+      },
+      "outgoing_diode_A": {
+       "s6": -9.911831437789756e-116,
+       "s7": -9.911831437198846e-116
+      },
+      "incoming_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 337.66062142171046
+     }
+    ],
+    "vds_on_max_b1_V": -0.9020056618421677,
+    "vds_on_max_b2_V": 337.7435537362293
+   },
+   "previous_cycle": {
+    "p1_W": 4985.2332432032645,
+    "p2_W": 4948.126763033605,
+    "vds_on_max_b1_V": -0.9019986499541014,
+    "vds_on_max_b2_V": 337.754751088988
+   },
+   "half": null
+  },
+  {
+   "v2_V": 350.0,
+   "phi_deg": 6.0,
+   "converged": true,
+   "stages": [
+    {
+     "stage": 0,
+     "cycles": 14,
+     "solver_variant": "as specified",
+     "il0_A": 3.3340714285714292,
+     "im0_A": -0.022523648648648645,
+     "mean_il_last_A": -0.011916835048902626,
+     "mean_im_last_A": -0.011807209954878873,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 0.00039494024844884736,
+     "p2_change_cycle_to_cycle_W": 0.10724653822944674,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 1,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": 7.485761053942548,
+     "im0_A": -0.0361787024204627,
+     "mean_il_last_A": 1.6431183909819793e-05,
+     "mean_im_last_A": 2.5806119205501733e-06,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 2.6395956717806257e-06,
+     "p2_change_cycle_to_cycle_W": 0.08759740518871695,
+     "points_last_two_cycles": 20097
+    }
+   ],
+   "last": {
+    "p1_W": 5354.529872011148,
+    "p2_W": 5319.810677235362,
+    "mean_il_A": 1.6431183909819793e-05,
+    "mean_im_A": 2.5806119205501733e-06,
+    "il_rms_A": 8.50883264467775,
+    "transitions": [
+     {
+      "bridge": 1,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": 5.917460752321354,
+      "bridge_current_primary_referred_A": 5.917460752321354,
+      "incoming": {
+       "s2": {
+        "vds_at_turn_on_V": -0.9134396322076554
+       },
+       "s3": {
+        "vds_at_turn_on_V": -0.913439632259383
+       }
+      },
+      "outgoing_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "incoming_diode_A": {
+       "s2": 5.9180562226894935,
+       "s3": 5.9180562250330695
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.9134396322076554
+     },
+     {
+      "bridge": 1,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": -5.917426454259839,
+      "bridge_current_primary_referred_A": -5.917426454259839,
+      "incoming": {
+       "s1": {
+        "vds_at_turn_on_V": -0.9134388753132043
+       },
+       "s4": {
+        "vds_at_turn_on_V": -0.9134388753758088
+       }
+      },
+      "outgoing_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "incoming_diode_A": {
+       "s1": 5.918021925579524,
+       "s4": 5.918021928420025
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.9134388753132043
+     },
+     {
+      "bridge": 2,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.7656666666666666e-06,
+      "bridge_current_A": -3.036372092227867,
+      "bridge_current_primary_referred_A": -1.5181860461139336,
+      "incoming": {
+       "s6": {
+        "vds_at_turn_on_V": 298.12732695371454
+       },
+       "s7": {
+        "vds_at_turn_on_V": 298.12732695392896
+       }
+      },
+      "outgoing_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "incoming_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 298.12732695392896
+     },
+     {
+      "bridge": 2,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.765666666666667e-06,
+      "bridge_current_A": 3.036422109758822,
+      "bridge_current_primary_referred_A": 1.518211054879411,
+      "incoming": {
+       "s5": {
+        "vds_at_turn_on_V": 298.1246137590893
+       },
+       "s8": {
+        "vds_at_turn_on_V": 298.1246137590774
+       }
+      },
+      "outgoing_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "incoming_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 298.1246137590893
+     }
+    ],
+    "vds_on_max_b1_V": -0.9134388753132043,
+    "vds_on_max_b2_V": 298.12732695392896
+   },
+   "previous_cycle": {
+    "p1_W": 5354.430135784154,
+    "p2_W": 5319.723079830173,
+    "vds_on_max_b1_V": -0.9134387025450352,
+    "vds_on_max_b2_V": 298.1282508124141
+   },
+   "half": null
+  },
+  {
+   "v2_V": 350.0,
+   "phi_deg": 8.0,
+   "converged": true,
+   "stages": [
+    {
+     "stage": 0,
+     "cycles": 14,
+     "solver_variant": "as specified",
+     "il0_A": 4.445071428571429,
+     "im0_A": -0.030030405405405396,
+     "mean_il_last_A": -0.013050243708615185,
+     "mean_im_last_A": -0.013244865633731107,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 8.451011735490153e-08,
+     "p2_change_cycle_to_cycle_W": 0.4150885833914799,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 1,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": 8.16941587558443,
+     "im0_A": -0.04074028759180229,
+     "mean_il_last_A": 3.2732807153516064e-06,
+     "mean_im_last_A": 3.322112219246211e-06,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 2.2864209573266895e-11,
+     "p2_change_cycle_to_cycle_W": 0.41508040951976,
+     "points_last_two_cycles": 20097
+    }
+   ],
+   "last": {
+    "p1_W": 5819.127115423143,
+    "p2_W": 5791.03451580419,
+    "mean_il_A": 3.2732807153516064e-06,
+    "mean_im_A": 3.322112219246211e-06,
+    "il_rms_A": 9.119768189039283,
+    "transitions": [
+     {
+      "bridge": 1,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": 6.571809955108073,
+      "bridge_current_primary_referred_A": 6.571809955108073,
+      "incoming": {
+       "s2": {
+        "vds_at_turn_on_V": -0.9277033457537982
+       },
+       "s3": {
+        "vds_at_turn_on_V": -0.9277033458399728
+       }
+      },
+      "outgoing_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "incoming_diode_A": {
+       "s2": 6.572390360554543,
+       "s3": 6.572390364555758
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.9277033457537982
+     },
+     {
+      "bridge": 1,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": -6.57180358927144,
+      "bridge_current_primary_referred_A": -6.57180358927144,
+      "incoming": {
+       "s1": {
+        "vds_at_turn_on_V": -0.9277032085382189
+       },
+       "s4": {
+        "vds_at_turn_on_V": -0.9277032086111365
+       }
+      },
+      "outgoing_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "incoming_diode_A": {
+       "s1": 6.572383994804113,
+       "s4": 6.572383998189892
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.9277032085382189
+     },
+     {
+      "bridge": 2,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.821222222222222e-06,
+      "bridge_current_A": -4.775082763785006,
+      "bridge_current_primary_referred_A": -2.387541381892503,
+      "incoming": {
+       "s6": {
+        "vds_at_turn_on_V": 23.208240729979416
+       },
+       "s7": {
+        "vds_at_turn_on_V": 23.208240730198156
+       }
+      },
+      "outgoing_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "incoming_diode_A": {
+       "s6": -2.1589755619738653e-208,
+       "s7": -2.1589755527154847e-208
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 23.208240730198156
+     },
+     {
+      "bridge": 2,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.821222222222223e-06,
+      "bridge_current_A": 4.775082691058726,
+      "bridge_current_primary_referred_A": 2.387541345529363,
+      "incoming": {
+       "s5": {
+        "vds_at_turn_on_V": 23.208269925379994
+       },
+       "s8": {
+        "vds_at_turn_on_V": 23.208269925305405
+       }
+      },
+      "outgoing_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "incoming_diode_A": {
+       "s5": -2.1577414526167656e-208,
+       "s8": -2.1577414559016058e-208
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 23.208269925379994
+     }
+    ],
+    "vds_on_max_b1_V": -0.9277032085382189,
+    "vds_on_max_b2_V": 23.208269925379994
+   },
+   "previous_cycle": {
+    "p1_W": 5818.655089352823,
+    "p2_W": 5790.61943539467,
+    "vds_on_max_b1_V": -0.9277032085764292,
+    "vds_on_max_b2_V": 23.208269933382468
+   },
+   "half": null
+  },
+  {
+   "v2_V": 400.0,
+   "phi_deg": 0.0,
+   "converged": true,
+   "stages": [
+    {
+     "stage": 0,
+     "cycles": 14,
+     "solver_variant": "as specified",
+     "il0_A": -0.0,
+     "im0_A": 3.861003861003861e-06,
+     "mean_il_last_A": -0.0026514551246209646,
+     "mean_im_last_A": 0.00843785461043642,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 0.0004954614751802921,
+     "p2_change_cycle_to_cycle_W": -0.036660007508487524,
+     "points_last_two_cycles": 20049
+    },
+    {
+     "stage": 1,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": -0.6471611948290529,
+     "im0_A": -0.008500517419288938,
+     "mean_il_last_A": 4.06740900675671e-05,
+     "mean_im_last_A": -0.00012916344685064485,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 7.65575760055981e-06,
+     "p2_change_cycle_to_cycle_W": -0.02553787654903772,
+     "points_last_two_cycles": 20049
+    }
+   ],
+   "last": {
+    "p1_W": -482.35954670083623,
+    "p2_W": -510.72849164227637,
+    "mean_il_A": 4.06740900675671e-05,
+    "mean_im_A": -0.00012916344685064485,
+    "il_rms_A": 0.6499802902719499,
+    "transitions": [
+     {
+      "bridge": 1,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": 0.6711404247062376,
+      "bridge_current_primary_referred_A": 0.6711404247062376,
+      "incoming": {
+       "s2": {
+        "vds_at_turn_on_V": 460.2042488092877
+       },
+       "s3": {
+        "vds_at_turn_on_V": 460.20424880937503
+       }
+      },
+      "outgoing_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "incoming_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 460.20424880937503
+     },
+     {
+      "bridge": 1,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": -0.6710468058636536,
+      "bridge_current_primary_referred_A": -0.6710468058636536,
+      "incoming": {
+       "s1": {
+        "vds_at_turn_on_V": 459.91157523573713
+       },
+       "s4": {
+        "vds_at_turn_on_V": 459.9115752360651
+       }
+      },
+      "outgoing_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "incoming_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 459.9115752360651
+     },
+     {
+      "bridge": 2,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": 0.5846696837659238,
+      "bridge_current_primary_referred_A": 0.2923348418829619,
+      "incoming": {
+       "s6": {
+        "vds_at_turn_on_V": 392.320983344489
+       },
+       "s7": {
+        "vds_at_turn_on_V": 392.32098334496214
+       }
+      },
+      "outgoing_diode_A": {
+       "s5": -4.9308197196308277e-76,
+       "s8": -4.930819749792298e-76
+      },
+      "incoming_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 392.32098334496214
+     },
+     {
+      "bridge": 2,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": -0.5839709184616844,
+      "bridge_current_primary_referred_A": -0.2919854592308422,
+      "incoming": {
+       "s5": {
+        "vds_at_turn_on_V": 392.317350929485
+       },
+       "s8": {
+        "vds_at_turn_on_V": 392.31735092932803
+       }
+      },
+      "outgoing_diode_A": {
+       "s6": -4.574969777443173e-76,
+       "s7": -4.574969761608401e-76
+      },
+      "incoming_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 392.317350929485
+     }
+    ],
+    "vds_on_max_b1_V": 460.20424880937503,
+    "vds_on_max_b2_V": 392.32098334496214
+   },
+   "previous_cycle": {
+    "p1_W": -482.3336680357231,
+    "p2_W": -510.70295376572733,
+    "vds_on_max_b1_V": 460.2103734154555,
+    "vds_on_max_b2_V": 392.321059069392
+   },
+   "half": null
+  },
+  {
+   "v2_V": 400.0,
+   "phi_deg": 1.0,
+   "converged": true,
+   "stages": [
+    {
+     "stage": 0,
+     "cycles": 14,
+     "solver_variant": "as specified",
+     "il0_A": 0.6354285714285713,
+     "im0_A": -0.004289575289575295,
+     "mean_il_last_A": 0.012569774859731304,
+     "mean_im_last_A": 0.004468244891998222,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 0.0010001005327604417,
+     "p2_change_cycle_to_cycle_W": 0.04033794001543356,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 1,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": 0.9745055889645291,
+     "im0_A": -0.016153697147934562,
+     "mean_il_last_A": -0.0003019430825811576,
+     "mean_im_last_A": -0.00010727073628651775,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 2.4562867948247914e-05,
+     "p2_change_cycle_to_cycle_W": 0.022040927388502496,
+     "points_last_two_cycles": 20097
+    }
+   ],
+   "last": {
+    "p1_W": 773.5255985080004,
+    "p2_W": 753.7834101776945,
+    "mean_il_A": -0.0003019430825811576,
+    "mean_im_A": -0.00010727073628651775,
+    "il_rms_A": 0.9623198548320614,
+    "transitions": [
+     {
+      "bridge": 1,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": -0.3639985636228289,
+      "bridge_current_primary_referred_A": -0.3639985636228289,
+      "incoming": {
+       "s2": {
+        "vds_at_turn_on_V": 655.1358128346698
+       },
+       "s3": {
+        "vds_at_turn_on_V": 655.1358128340279
+       }
+      },
+      "outgoing_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "incoming_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 655.1358128346698
+     },
+     {
+      "bridge": 1,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": 0.3640710088730117,
+      "bridge_current_primary_referred_A": 0.3640710088730117,
+      "incoming": {
+       "s1": {
+        "vds_at_turn_on_V": 655.0759077250995
+       },
+       "s4": {
+        "vds_at_turn_on_V": 655.0759077262028
+       }
+      },
+      "outgoing_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "incoming_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 655.0759077262028
+     },
+     {
+      "bridge": 2,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.626777777777778e-06,
+      "bridge_current_A": -2.7500056233448094,
+      "bridge_current_primary_referred_A": -1.3750028116724047,
+      "incoming": {
+       "s6": {
+        "vds_at_turn_on_V": 134.98031452249538
+       },
+       "s7": {
+        "vds_at_turn_on_V": 134.9803145236121
+       }
+      },
+      "outgoing_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "incoming_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 134.9803145236121
+     },
+     {
+      "bridge": 2,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.626777777777779e-06,
+      "bridge_current_A": 2.7491971464262903,
+      "bridge_current_primary_referred_A": 1.3745985732131452,
+      "incoming": {
+       "s5": {
+        "vds_at_turn_on_V": 134.78137694322965
+       },
+       "s8": {
+        "vds_at_turn_on_V": 134.781376943027
+       }
+      },
+      "outgoing_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "incoming_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 134.78137694322965
+     }
+    ],
+    "vds_on_max_b1_V": 655.1358128346698,
+    "vds_on_max_b2_V": 134.9803145236121
+   },
+   "previous_cycle": {
+    "p1_W": 773.5039289146674,
+    "p2_W": 753.761369250306,
+    "vds_on_max_b1_V": 655.1387715369244,
+    "vds_on_max_b2_V": 134.9901396707914
+   },
+   "half": null
+  },
+  {
+   "v2_V": 400.0,
+   "phi_deg": 3.0,
+   "converged": true,
+   "stages": [
+    {
+     "stage": 0,
+     "cycles": 14,
+     "solver_variant": "as specified",
+     "il0_A": 1.9051428571428568,
+     "im0_A": -0.012868725868725867,
+     "mean_il_last_A": 0.041953709136235855,
+     "mean_im_last_A": 0.007394323409645691,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 0.0013388291569498278,
+     "p2_change_cycle_to_cycle_W": -0.030739877297605744,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 1,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": 1.0988162487304876,
+     "im0_A": -0.01656181040428101,
+     "mean_il_last_A": -0.007310011808378468,
+     "mean_im_last_A": 4.844729152957936e-05,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 0.00010296259242892347,
+     "p2_change_cycle_to_cycle_W": 0.04991480453315944,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 2,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": 1.086203215471407,
+     "im0_A": -0.015709257061040913,
+     "mean_il_last_A": -3.838728530849688e-05,
+     "mean_im_last_A": -5.0628365414836374e-05,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 1.2103848433469011e-05,
+     "p2_change_cycle_to_cycle_W": 0.07466092483252851,
+     "points_last_two_cycles": 20097
+    }
+   ],
+   "last": {
+    "p1_W": 857.7310487492102,
+    "p2_W": 840.4639583332481,
+    "mean_il_A": -3.838728530849688e-05,
+    "mean_im_A": -5.0628365414836374e-05,
+    "il_rms_A": 1.0711212995615234,
+    "transitions": [
+     {
+      "bridge": 1,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": -0.4142981081790822,
+      "bridge_current_primary_referred_A": -0.4142981081790822,
+      "incoming": {
+       "s2": {
+        "vds_at_turn_on_V": 649.9060561544984
+       },
+       "s3": {
+        "vds_at_turn_on_V": 649.9060561545195
+       }
+      },
+      "outgoing_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "incoming_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 649.9060561545195
+     },
+     {
+      "bridge": 1,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": 0.4141691698167165,
+      "bridge_current_primary_referred_A": 0.4141691698167165,
+      "incoming": {
+       "s1": {
+        "vds_at_turn_on_V": 649.8944259488297
+       },
+       "s4": {
+        "vds_at_turn_on_V": 649.8944259485268
+       }
+      },
+      "outgoing_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "incoming_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 649.8944259488297
+     },
+     {
+      "bridge": 2,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.6823333333333335e-06,
+      "bridge_current_A": -2.9732472834243358,
+      "bridge_current_primary_referred_A": -1.4866236417121679,
+      "incoming": {
+       "s6": {
+        "vds_at_turn_on_V": -0.8413140126914714
+       },
+       "s7": {
+        "vds_at_turn_on_V": -0.8413140126914419
+       }
+      },
+      "outgoing_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "incoming_diode_A": {
+       "s6": 2.9732674640457755,
+       "s7": 2.973267464044216
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.8413140126914419
+     },
+     {
+      "bridge": 2,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.682333333333334e-06,
+      "bridge_current_A": 2.973058060637531,
+      "bridge_current_primary_referred_A": 1.4865290303187655,
+      "incoming": {
+       "s5": {
+        "vds_at_turn_on_V": -0.8413085718061645
+       },
+       "s8": {
+        "vds_at_turn_on_V": -0.8413085718060601
+       }
+      },
+      "outgoing_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "incoming_diode_A": {
+       "s5": 2.9730782419381123,
+       "s8": 2.9730782419342257
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.8413085718060601
+     }
+    ],
+    "vds_on_max_b1_V": 649.9060561545195,
+    "vds_on_max_b2_V": -0.8413085718060601
+   },
+   "previous_cycle": {
+    "p1_W": 857.6573012553874,
+    "p2_W": 840.3892974084156,
+    "vds_on_max_b1_V": 649.9030120532433,
+    "vds_on_max_b2_V": -0.841299255484778
+   },
+   "half": null
+  },
+  {
+   "v2_V": 400.0,
+   "phi_deg": 6.0,
+   "converged": true,
+   "stages": [
+    {
+     "stage": 0,
+     "cycles": 14,
+     "solver_variant": "as specified",
+     "il0_A": 3.810285714285715,
+     "im0_A": -0.02574131274131274,
+     "mean_il_last_A": -0.004997700707422939,
+     "mean_im_last_A": -0.009900823051827354,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 5.253314458570913e-06,
+     "p2_change_cycle_to_cycle_W": 0.022665726994546276,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 1,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": 1.7822769818339619,
+     "im0_A": -0.015644302701892335,
+     "mean_il_last_A": 3.4752609330877755e-05,
+     "mean_im_last_A": 6.88413067401431e-05,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 3.632055978641802e-08,
+     "p2_change_cycle_to_cycle_W": 0.023976823616749243,
+     "points_last_two_cycles": 20097
+    }
+   ],
+   "last": {
+    "p1_W": 1398.787655490929,
+    "p2_W": 1373.548713364215,
+    "mean_il_A": 3.4752609330877755e-05,
+    "mean_im_A": 6.88413067401431e-05,
+    "il_rms_A": 1.7649167766585274,
+    "transitions": [
+     {
+      "bridge": 1,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": -1.4627380604210884,
+      "bridge_current_primary_referred_A": -1.4627380604210884,
+      "incoming": {
+       "s2": {
+        "vds_at_turn_on_V": 728.3837217160088
+       },
+       "s3": {
+        "vds_at_turn_on_V": 728.383721715029
+       }
+      },
+      "outgoing_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "incoming_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 728.3837217160088
+     },
+     {
+      "bridge": 1,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": 1.4627001657609213,
+      "bridge_current_primary_referred_A": 1.4627001657609213,
+      "incoming": {
+       "s1": {
+        "vds_at_turn_on_V": 728.3799217178182
+       },
+       "s4": {
+        "vds_at_turn_on_V": 728.3799217184203
+       }
+      },
+      "outgoing_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "incoming_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 728.3799217184203
+     },
+     {
+      "bridge": 2,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.7656666666666666e-06,
+      "bridge_current_A": -4.369228085915271,
+      "bridge_current_primary_referred_A": -2.1846140429576355,
+      "incoming": {
+       "s6": {
+        "vds_at_turn_on_V": -0.8778163153491135
+       },
+       "s7": {
+        "vds_at_turn_on_V": -0.8778163153491929
+       }
+      },
+      "outgoing_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "incoming_diode_A": {
+       "s6": 4.369245023052695,
+       "s7": 4.369245023053669
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.8778163153491135
+     },
+     {
+      "bridge": 2,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.765666666666667e-06,
+      "bridge_current_A": 4.369098599823634,
+      "bridge_current_primary_referred_A": 2.184549299911817,
+      "incoming": {
+       "s5": {
+        "vds_at_turn_on_V": -0.8778131794188508
+       },
+       "s8": {
+        "vds_at_turn_on_V": -0.8778131794184665
+       }
+      },
+      "outgoing_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "incoming_diode_A": {
+       "s5": 4.36911553719067,
+       "s8": 4.36911553717427
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.8778131794184665
+     }
+    ],
+    "vds_on_max_b1_V": 728.3837217160088,
+    "vds_on_max_b2_V": -0.8778131794184665
+   },
+   "previous_cycle": {
+    "p1_W": 1398.7638887219803,
+    "p2_W": 1373.5247365405983,
+    "vds_on_max_b1_V": 728.3837507724567,
+    "vds_on_max_b2_V": -0.8778131556216174
+   },
+   "half": null
+  },
+  {
+   "v2_V": 400.0,
+   "phi_deg": 8.0,
+   "converged": true,
+   "stages": [
+    {
+     "stage": 0,
+     "cycles": 14,
+     "solver_variant": "as specified",
+     "il0_A": 5.080000000000001,
+     "im0_A": -0.03432046332046331,
+     "mean_il_last_A": -0.0023611478215221334,
+     "mean_im_last_A": -0.012567132199502758,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 1.7662247213223737e-06,
+     "p2_change_cycle_to_cycle_W": 0.2647584504397855,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 1,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": 4.551249198568859,
+     "im0_A": -0.021082559599702358,
+     "mean_il_last_A": 2.4060915482983377e-06,
+     "mean_im_last_A": 1.2796382488442305e-05,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 1.7951140307559399e-09,
+     "p2_change_cycle_to_cycle_W": 0.264180063168169,
+     "points_last_two_cycles": 20097
+    }
+   ],
+   "last": {
+    "p1_W": 3494.9719151369295,
+    "p2_W": 3478.1953863533945,
+    "mean_il_A": 2.4060915482983377e-06,
+    "mean_im_A": 1.2796382488442305e-05,
+    "il_rms_A": 4.486575611770666,
+    "transitions": [
+     {
+      "bridge": 1,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": -2.947080996182933,
+      "bridge_current_primary_referred_A": -2.947080996182933,
+      "incoming": {
+       "s2": {
+        "vds_at_turn_on_V": 490.40610967579914
+       },
+       "s3": {
+        "vds_at_turn_on_V": 490.40610967613065
+       }
+      },
+      "outgoing_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "incoming_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 490.40610967613065
+     },
+     {
+      "bridge": 1,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": 2.9470824482198736,
+      "bridge_current_primary_referred_A": 2.9470824482198736,
+      "incoming": {
+       "s1": {
+        "vds_at_turn_on_V": 490.40752690272905
+       },
+       "s4": {
+        "vds_at_turn_on_V": 490.40752690282915
+       }
+      },
+      "outgoing_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "incoming_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 490.40752690282915
+     },
+     {
+      "bridge": 2,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.821222222222222e-06,
+      "bridge_current_A": -10.015283105559508,
+      "bridge_current_primary_referred_A": -5.007641552779754,
+      "incoming": {
+       "s6": {
+        "vds_at_turn_on_V": -0.9993873868502126
+       },
+       "s7": {
+        "vds_at_turn_on_V": -0.9993873868503242
+       }
+      },
+      "outgoing_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "incoming_diode_A": {
+       "s6": 10.015298418887498,
+       "s7": 10.015298418889012
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.9993873868502126
+     },
+     {
+      "bridge": 2,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.821222222222223e-06,
+      "bridge_current_A": 10.015241204654192,
+      "bridge_current_primary_referred_A": 5.007620602327096,
+      "incoming": {
+       "s5": {
+        "vds_at_turn_on_V": -0.9993865332940374
+       },
+       "s8": {
+        "vds_at_turn_on_V": -0.999386533293928
+       }
+      },
+      "outgoing_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "incoming_diode_A": {
+       "s5": 10.015256517987892,
+       "s8": 10.01525651798247
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.999386533293928
+     }
+    ],
+    "vds_on_max_b1_V": 490.40752690282915,
+    "vds_on_max_b2_V": -0.999386533293928
+   },
+   "previous_cycle": {
+    "p1_W": 3494.7089513855094,
+    "p2_W": 3477.9312062902263,
+    "vds_on_max_b1_V": 490.4075283381358,
+    "vds_on_max_b2_V": -0.9993865324281984
+   },
+   "half": null
+  },
+  {
+   "v2_V": 400.0,
+   "phi_deg": 10.0,
+   "converged": true,
+   "stages": [
+    {
+     "stage": 0,
+     "cycles": 14,
+     "solver_variant": "as specified",
+     "il0_A": 6.3497142857142865,
+     "im0_A": -0.04289961389961391,
+     "mean_il_last_A": -0.0034207798976469903,
+     "mean_im_last_A": -0.01325021530334418,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 4.2367115057118097e-07,
+     "p2_change_cycle_to_cycle_W": 0.136524557683515,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 1,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": 6.108133385013867,
+     "im0_A": -0.029092704986133713,
+     "mean_il_last_A": 1.8742213732259193e-06,
+     "mean_im_last_A": 7.380512127813628e-06,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 1.1386673577362672e-08,
+     "p2_change_cycle_to_cycle_W": 0.13638849704420863,
+     "points_last_two_cycles": 20097
+    }
+   ],
+   "last": {
+    "p1_W": 4628.367591234955,
+    "p2_W": 4614.307111558418,
+    "mean_il_A": 1.8742213732259193e-06,
+    "mean_im_A": 7.380512127813628e-06,
+    "il_rms_A": 5.99585713405296,
+    "transitions": [
+     {
+      "bridge": 1,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": -2.1629009432735984,
+      "bridge_current_primary_referred_A": -2.1629009432735984,
+      "incoming": {
+       "s2": {
+        "vds_at_turn_on_V": 126.37593519953225
+       },
+       "s3": {
+        "vds_at_turn_on_V": 126.37593519946495
+       }
+      },
+      "outgoing_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "incoming_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 126.37593519953225
+     },
+     {
+      "bridge": 1,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": 2.1629037526259935,
+      "bridge_current_primary_referred_A": 2.1629037526259935,
+      "incoming": {
+       "s1": {
+        "vds_at_turn_on_V": 126.37646972663947
+       },
+       "s4": {
+        "vds_at_turn_on_V": 126.37646972664989
+       }
+      },
+      "outgoing_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "incoming_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 126.37646972664989
+     },
+     {
+      "bridge": 2,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.8767777777777777e-06,
+      "bridge_current_A": -13.186916420501484,
+      "bridge_current_primary_referred_A": -6.593458210250742,
+      "incoming": {
+       "s6": {
+        "vds_at_turn_on_V": -1.0634820347400453
+       },
+       "s7": {
+        "vds_at_turn_on_V": -1.0634820347401315
+       }
+      },
+      "outgoing_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "incoming_diode_A": {
+       "s6": 13.186932402889669,
+       "s7": 13.186932402893463
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -1.0634820347400453
+     },
+     {
+      "bridge": 2,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.87677777777778e-06,
+      "bridge_current_A": 13.186894251049562,
+      "bridge_current_primary_referred_A": 6.593447125524781,
+      "incoming": {
+       "s5": {
+        "vds_at_turn_on_V": -1.063481589069538
+       },
+       "s8": {
+        "vds_at_turn_on_V": -1.0634815890695322
+       }
+      },
+      "outgoing_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "incoming_diode_A": {
+       "s5": 13.186910233436247,
+       "s8": 13.186910233436524
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -1.0634815890695322
+     }
+    ],
+    "vds_on_max_b1_V": 126.37646972664989,
+    "vds_on_max_b2_V": -1.0634815890695322
+   },
+   "previous_cycle": {
+    "p1_W": 4628.231851766158,
+    "p2_W": 4614.170723061374,
+    "vds_on_max_b1_V": 126.37646408682512,
+    "vds_on_max_b2_V": -1.0634815876690296
+   },
+   "half": null
+  },
+  {
+   "v2_V": 400.0,
+   "phi_deg": 15.0,
+   "converged": true,
+   "stages": [
+    {
+     "stage": 0,
+     "cycles": 14,
+     "solver_variant": "as specified",
+     "il0_A": 9.524571428571429,
+     "im0_A": -0.06435135135135135,
+     "mean_il_last_A": -0.003597752121612156,
+     "mean_im_last_A": -0.013903960753522474,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 9.909014011100225e-08,
+     "p2_change_cycle_to_cycle_W": 0.11734216834156541,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 1,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": 9.409077544103246,
+     "im0_A": -0.05000283590403026,
+     "mean_il_last_A": -4.4705882546521466e-05,
+     "mean_im_last_A": 3.4686027706486564e-06,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 1.7225757176220214e-09,
+     "p2_change_cycle_to_cycle_W": 0.12628287160532636,
+     "points_last_two_cycles": 20097
+    }
+   ],
+   "last": {
+    "p1_W": 6915.854837051228,
+    "p2_W": 6886.680164233701,
+    "mean_il_A": -4.4705882546521466e-05,
+    "mean_im_A": 3.4686027706486564e-06,
+    "il_rms_A": 9.140171198041399,
+    "transitions": [
+     {
+      "bridge": 1,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": 0.6519407700775002,
+      "bridge_current_primary_referred_A": 0.6519407700775002,
+      "incoming": {
+       "s2": {
+        "vds_at_turn_on_V": -0.7396741063303125
+       },
+       "s3": {
+        "vds_at_turn_on_V": -0.7396741063255377
+       }
+      },
+      "outgoing_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "incoming_diode_A": {
+       "s2": 0.654443732319649,
+       "s3": 0.6544437322645535
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.7396741063255377
+     },
+     {
+      "bridge": 1,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": -0.652028570542825,
+      "bridge_current_primary_referred_A": -0.652028570542825,
+      "incoming": {
+       "s1": {
+        "vds_at_turn_on_V": -0.7396817049451556
+       },
+       "s4": {
+        "vds_at_turn_on_V": -0.7396817049528743
+       }
+      },
+      "outgoing_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "incoming_diode_A": {
+       "s1": 0.6545312422549614,
+       "s4": 0.6545312423444436
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.7396817049451556
+     },
+     {
+      "bridge": 2,
+      "direction": "falling",
+      "t_sample_in_period_s": 3.015666666666667e-06,
+      "bridge_current_A": -19.898574129875556,
+      "bridge_current_primary_referred_A": -9.949287064937778,
+      "incoming": {
+       "s6": {
+        "vds_at_turn_on_V": -1.1979543684579383
+       },
+       "s7": {
+        "vds_at_turn_on_V": -1.1979543684578728
+       }
+      },
+      "outgoing_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "incoming_diode_A": {
+       "s6": 19.898591950038657,
+       "s7": 19.89859195003593
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -1.1979543684578728
+     },
+     {
+      "bridge": 2,
+      "direction": "rising",
+      "t_sample_in_period_s": 8.015666666666668e-06,
+      "bridge_current_A": 19.89839125509608,
+      "bridge_current_primary_referred_A": 9.94919562754804,
+      "incoming": {
+       "s5": {
+        "vds_at_turn_on_V": -1.1979507096831852
+       },
+       "s8": {
+        "vds_at_turn_on_V": -1.1979507096831001
+       }
+      },
+      "outgoing_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "incoming_diode_A": {
+       "s5": 19.898409075215035,
+       "s8": 19.898409075208704
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -1.1979507096831001
+     }
+    ],
+    "vds_on_max_b1_V": -0.7396741063255377,
+    "vds_on_max_b2_V": -1.1979507096831001
+   },
+   "previous_cycle": {
+    "p1_W": 6915.729363315649,
+    "p2_W": 6886.553881362096,
+    "vds_on_max_b1_V": -0.7396727282649636,
+    "vds_on_max_b2_V": -1.197950174475396
+   },
+   "half": null
+  },
+  {
+   "v2_V": 450.0,
+   "phi_deg": 15.0,
+   "converged": true,
+   "stages": [
+    {
+     "stage": 0,
+     "cycles": 14,
+     "solver_variant": "as specified",
+     "il0_A": 10.715071428571427,
+     "im0_A": -0.07239527027027028,
+     "mean_il_last_A": -0.16420474600531357,
+     "mean_im_last_A": -0.020771152302245202,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 2.0546741857706427e-06,
+     "p2_change_cycle_to_cycle_W": 0.1922711068946228,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 1,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": 5.948728107979011,
+     "im0_A": -0.055743336400546226,
+     "mean_il_last_A": 0.0036131902044863376,
+     "mean_im_last_A": -1.7342253617773834e-05,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 5.026508814706984e-08,
+     "p2_change_cycle_to_cycle_W": 0.08733360223868658,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 2,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": 5.937976207177417,
+     "im0_A": -0.05568885988352041,
+     "mean_il_last_A": -8.832679700117927e-05,
+     "mean_im_last_A": 4.688582246066052e-07,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 1.2292489120429512e-09,
+     "p2_change_cycle_to_cycle_W": 0.09000771748833358,
+     "points_last_two_cycles": 20097
+    }
+   ],
+   "last": {
+    "p1_W": 4373.453690309924,
+    "p2_W": 4321.371408886996,
+    "mean_il_A": -8.832679700117927e-05,
+    "mean_im_A": 4.688582246066052e-07,
+    "il_rms_A": 6.731804236084703,
+    "transitions": [
+     {
+      "bridge": 1,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": -1.5308031536405906,
+      "bridge_current_primary_referred_A": -1.5308031536405906,
+      "incoming": {
+       "s2": {
+        "vds_at_turn_on_V": 800.7915580987304
+       },
+       "s3": {
+        "vds_at_turn_on_V": 800.7915580987138
+       }
+      },
+      "outgoing_diode_A": {
+       "s1": 1.5307176078313205,
+       "s4": 1.5307176074499438
+      },
+      "incoming_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "outgoing_diodes_conducting": true,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 800.7915580987304
+     },
+     {
+      "bridge": 1,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": 1.530624922606684,
+      "bridge_current_primary_referred_A": 1.530624922606684,
+      "incoming": {
+       "s1": {
+        "vds_at_turn_on_V": 800.7915503132439
+       },
+       "s4": {
+        "vds_at_turn_on_V": 800.7915503132747
+       }
+      },
+      "outgoing_diode_A": {
+       "s2": 1.5305393702729617,
+       "s3": 1.5305393709750206
+      },
+      "incoming_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "outgoing_diodes_conducting": true,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 800.7915503132747
+     },
+     {
+      "bridge": 2,
+      "direction": "falling",
+      "t_sample_in_period_s": 3.015666666666667e-06,
+      "bridge_current_A": -24.359019422254768,
+      "bridge_current_primary_referred_A": -12.179509711127384,
+      "incoming": {
+       "s6": {
+        "vds_at_turn_on_V": -1.2871816397544558
+       },
+       "s7": {
+        "vds_at_turn_on_V": -1.2871816397544402
+       }
+      },
+      "outgoing_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "incoming_diode_A": {
+       "s6": 24.35922865085375,
+       "s7": 24.359228650857077
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -1.2871816397544402
+     },
+     {
+      "bridge": 2,
+      "direction": "rising",
+      "t_sample_in_period_s": 8.015666666666668e-06,
+      "bridge_current_A": 24.35867074969032,
+      "bridge_current_primary_referred_A": 12.17933537484516,
+      "incoming": {
+       "s5": {
+        "vds_at_turn_on_V": -1.287174665891346
+       },
+       "s8": {
+        "vds_at_turn_on_V": -1.2871746658915095
+       }
+      },
+      "outgoing_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "incoming_diode_A": {
+       "s5": 24.358879978153382,
+       "s8": 24.358879978163444
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -1.287174665891346
+     }
+    ],
+    "vds_on_max_b1_V": 800.7915580987304,
+    "vds_on_max_b2_V": -1.287174665891346
+   },
+   "previous_cycle": {
+    "p1_W": 4373.374461828802,
+    "p2_W": 4321.281401169507,
+    "vds_on_max_b1_V": 800.7915587162843,
+    "vds_on_max_b2_V": -1.2871741507783876
+   },
+   "half": null
+  },
+  {
+   "v2_V": 450.0,
+   "phi_deg": 22.5,
+   "converged": true,
+   "stages": [
+    {
+     "stage": 0,
+     "cycles": 14,
+     "solver_variant": "as specified",
+     "il0_A": 16.071357142857146,
+     "im0_A": -0.10858638996138997,
+     "mean_il_last_A": 0.010529096073769784,
+     "mean_im_last_A": -0.015991797846015992,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 0.000129522860919451,
+     "p2_change_cycle_to_cycle_W": 0.6346725265320856,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 1,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": 15.515024221444873,
+     "im0_A": -0.09160936418796024,
+     "mean_il_last_A": -0.00024667143571884334,
+     "mean_im_last_A": 3.0770746346585726e-06,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 2.258255943843324e-06,
+     "p2_change_cycle_to_cycle_W": 0.7035965011946246,
+     "points_last_two_cycles": 20097
+    }
+   ],
+   "last": {
+    "p1_W": 11083.690410173866,
+    "p2_W": 11009.68414417923,
+    "mean_il_A": -0.00024667143571884334,
+    "mean_im_A": 3.0770746346585726e-06,
+    "il_rms_A": 14.869589569665644,
+    "transitions": [
+     {
+      "bridge": 1,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": -0.6670160066937996,
+      "bridge_current_primary_referred_A": -0.6670160066937996,
+      "incoming": {
+       "s2": {
+        "vds_at_turn_on_V": 6.917876642981355
+       },
+       "s3": {
+        "vds_at_turn_on_V": 6.917876642945885
+       }
+      },
+      "outgoing_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "incoming_diode_A": {
+       "s2": -4.810581389843852e-69,
+       "s3": -4.810581377851048e-69
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 6.917876642981355
+     },
+     {
+      "bridge": 1,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": 0.6665425376027088,
+      "bridge_current_primary_referred_A": 0.6665425376027088,
+      "incoming": {
+       "s1": {
+        "vds_at_turn_on_V": 6.906981960254939
+       },
+       "s4": {
+        "vds_at_turn_on_V": 6.90698196029222
+       }
+      },
+      "outgoing_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "incoming_diode_A": {
+       "s1": -5.972147352572702e-69,
+       "s4": -5.972147399464399e-69
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 6.90698196029222
+     },
+     {
+      "bridge": 2,
+      "direction": "falling",
+      "t_sample_in_period_s": 3.224e-06,
+      "bridge_current_A": -42.575710815278725,
+      "bridge_current_primary_referred_A": -21.287855407639363,
+      "incoming": {
+       "s6": {
+        "vds_at_turn_on_V": -1.651518534023463
+       },
+       "s7": {
+        "vds_at_turn_on_V": -1.6515185340234666
+       }
+      },
+      "outgoing_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "incoming_diode_A": {
+       "s6": 42.57592680157545,
+       "s7": 42.575926801575406
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -1.651518534023463
+     },
+     {
+      "bridge": 2,
+      "direction": "rising",
+      "t_sample_in_period_s": 8.224000000000001e-06,
+      "bridge_current_A": 42.57476506996327,
+      "bridge_current_primary_referred_A": 21.287382534981635,
+      "incoming": {
+       "s5": {
+        "vds_at_turn_on_V": -1.65149961910919
+       },
+       "s8": {
+        "vds_at_turn_on_V": -1.6514996191093552
+       }
+      },
+      "outgoing_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "incoming_diode_A": {
+       "s5": 42.574981055902846,
+       "s8": 42.57498105590805
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -1.65149961910919
+     }
+    ],
+    "vds_on_max_b1_V": 6.917876642981355,
+    "vds_on_max_b2_V": -1.65149961910919
+   },
+   "previous_cycle": {
+    "p1_W": 11083.06965191933,
+    "p2_W": 11008.980547678035,
+    "vds_on_max_b1_V": 6.91968324773643,
+    "vds_on_max_b2_V": -1.6514969101663326
+   },
+   "half": null
+  },
+  {
+   "v2_V": 400.0,
+   "phi_deg": -3.0,
+   "converged": true,
+   "stages": [
+    {
+     "stage": 0,
+     "cycles": 14,
+     "solver_variant": "as specified",
+     "il0_A": -1.9040000000000006,
+     "im0_A": 0.012868725868725872,
+     "mean_il_last_A": 0.008690213961246814,
+     "mean_im_last_A": 0.009153144977323197,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 0.0003201500843681404,
+     "p2_change_cycle_to_cycle_W": 0.535054430231412,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 1,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": -1.1459671687064221,
+     "im0_A": 0.007726048081468272,
+     "mean_il_last_A": 0.007953629098794237,
+     "mean_im_last_A": -0.0005124423488984643,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 7.527850105364386e-06,
+     "p2_change_cycle_to_cycle_W": -0.05168492841778516,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 2,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": -1.1266824246423692,
+     "im0_A": 0.007794593117809063,
+     "mean_il_last_A": -0.000682530034483639,
+     "mean_im_last_A": -1.686486595305577e-05,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 1.0468671236285587e-06,
+     "p2_change_cycle_to_cycle_W": -0.04650989622064117,
+     "points_last_two_cycles": 20097
+    }
+   ],
+   "last": {
+    "p1_W": -858.2400674834058,
+    "p2_W": -880.6627222764779,
+    "mean_il_A": -0.000682530034483639,
+    "mean_im_A": -1.686486595305577e-05,
+    "il_rms_A": 1.1212101993979138,
+    "transitions": [
+     {
+      "bridge": 1,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": 1.1495767647439035,
+      "bridge_current_primary_referred_A": 1.1495767647439035,
+      "incoming": {
+       "s2": {
+        "vds_at_turn_on_V": 11.080163277779894
+       },
+       "s3": {
+        "vds_at_turn_on_V": 11.080163277768975
+       }
+      },
+      "outgoing_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "incoming_diode_A": {
+       "s2": -3.6502436190263335e-104,
+       "s3": -3.650243625908597e-104
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 11.080163277779894
+     },
+     {
+      "bridge": 1,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": -1.150937944936004,
+      "bridge_current_primary_referred_A": -1.150937944936004,
+      "incoming": {
+       "s1": {
+        "vds_at_turn_on_V": 11.087050895913762
+       },
+       "s4": {
+        "vds_at_turn_on_V": 11.087050895807806
+       }
+      },
+      "outgoing_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "incoming_diode_A": {
+       "s1": -3.1898268992075075e-104,
+       "s4": -3.1898269109899025e-104
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 11.087050895913762
+     },
+     {
+      "bridge": 2,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.5156666666666665e-06,
+      "bridge_current_A": 0.3907970649405872,
+      "bridge_current_primary_referred_A": 0.1953985324702936,
+      "incoming": {
+       "s6": {
+        "vds_at_turn_on_V": 400.7129495394072
+       },
+       "s7": {
+        "vds_at_turn_on_V": 400.7129495394075
+       }
+      },
+      "outgoing_diode_A": {
+       "s5": 0.40390079771325815,
+       "s8": 0.4039007977152015
+      },
+      "incoming_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "outgoing_diodes_conducting": true,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 400.7129495394075
+     },
+     {
+      "bridge": 2,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.515666666666668e-06,
+      "bridge_current_A": -0.39136430996767146,
+      "bridge_current_primary_referred_A": -0.19568215498383573,
+      "incoming": {
+       "s5": {
+        "vds_at_turn_on_V": 400.71302194543784
+       },
+       "s8": {
+        "vds_at_turn_on_V": 400.7130219454379
+       }
+      },
+      "outgoing_diode_A": {
+       "s6": 0.4044412244879563,
+       "s7": 0.4044412244884812
+      },
+      "incoming_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "outgoing_diodes_conducting": true,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 400.7130219454379
+     }
+    ],
+    "vds_on_max_b1_V": 11.087050895913762,
+    "vds_on_max_b2_V": 400.7130219454379
+   },
+   "previous_cycle": {
+    "p1_W": -858.1936544668972,
+    "p2_W": -880.6162123802573,
+    "vds_on_max_b1_V": 11.087888389612665,
+    "vds_on_max_b2_V": 400.71304059105194
+   },
+   "half": null
+  },
+  {
+   "v2_V": 400.0,
+   "phi_deg": -10.0,
+   "converged": true,
+   "stages": [
+    {
+     "stage": 0,
+     "cycles": 14,
+     "solver_variant": "as specified",
+     "il0_A": -6.348571428571432,
+     "im0_A": 0.04289961389961391,
+     "mean_il_last_A": -0.00850851452757601,
+     "mean_im_last_A": -0.012584578750868427,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 1.958961276784521e-06,
+     "p2_change_cycle_to_cycle_W": -0.25994056319177616,
+     "points_last_two_cycles": 20097
+    },
+    {
+     "stage": 1,
+     "cycles": 8,
+     "solver_variant": "as specified",
+     "il0_A": -6.446229114409861,
+     "im0_A": 0.05628307932167714,
+     "mean_il_last_A": 5.804048561547566e-06,
+     "mean_im_last_A": 8.559875554414022e-06,
+     "max_vds_change_cycle_to_cycle_frac_of_bus": 1.4002305555038674e-08,
+     "p2_change_cycle_to_cycle_W": -0.2601016532162248,
+     "points_last_two_cycles": 20097
+    }
+   ],
+   "last": {
+    "p1_W": -4865.217683075138,
+    "p2_W": -4880.410146085182,
+    "mean_il_A": 5.804048561547566e-06,
+    "mean_im_A": 8.559875554414022e-06,
+    "il_rms_A": 6.335798960964679,
+    "transitions": [
+     {
+      "bridge": 1,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.599e-06,
+      "bridge_current_A": 6.593763283469947,
+      "bridge_current_primary_referred_A": 6.593763283469947,
+      "incoming": {
+       "s2": {
+        "vds_at_turn_on_V": -0.9281637484378522
+       },
+       "s3": {
+        "vds_at_turn_on_V": -0.9281637483929899
+       }
+      },
+      "outgoing_diode_A": {
+       "s1": 0.0,
+       "s4": 0.0
+      },
+      "incoming_diode_A": {
+       "s2": 6.593756582774851,
+       "s3": 6.5937565806889324
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.9281637483929899
+     },
+     {
+      "bridge": 1,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.599000000000001e-06,
+      "bridge_current_A": -6.593751733191311,
+      "bridge_current_primary_referred_A": -6.593751733191311,
+      "incoming": {
+       "s1": {
+        "vds_at_turn_on_V": -0.928163499635275
+       },
+       "s4": {
+        "vds_at_turn_on_V": -0.9281634995293189
+       }
+      },
+      "outgoing_diode_A": {
+       "s2": 0.0,
+       "s3": 0.0
+      },
+      "incoming_diode_A": {
+       "s1": 6.593745032609149,
+       "s4": 6.593745027692421
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": true,
+      "max_vds_at_turn_on_V": -0.9281634995293189
+     },
+     {
+      "bridge": 2,
+      "direction": "falling",
+      "t_sample_in_period_s": 2.3212222222222223e-06,
+      "bridge_current_A": 3.6775192780193238,
+      "bridge_current_primary_referred_A": 1.8387596390096619,
+      "incoming": {
+       "s6": {
+        "vds_at_turn_on_V": 89.78967959333794
+       },
+       "s7": {
+        "vds_at_turn_on_V": 89.78967959336896
+       }
+      },
+      "outgoing_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "incoming_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 89.78967959336896
+     },
+     {
+      "bridge": 2,
+      "direction": "rising",
+      "t_sample_in_period_s": 7.321222222222223e-06,
+      "bridge_current_A": -3.6775272683603557,
+      "bridge_current_primary_referred_A": -1.8387636341801779,
+      "incoming": {
+       "s5": {
+        "vds_at_turn_on_V": 89.79039563533412
+       },
+       "s8": {
+        "vds_at_turn_on_V": 89.79039563500338
+       }
+      },
+      "outgoing_diode_A": {
+       "s6": 0.0,
+       "s7": 0.0
+      },
+      "incoming_diode_A": {
+       "s5": 0.0,
+       "s8": 0.0
+      },
+      "outgoing_diodes_conducting": false,
+      "incoming_diodes_conducting": false,
+      "max_vds_at_turn_on_V": 89.79039563533412
+     }
+    ],
+    "vds_on_max_b1_V": -0.9281634995293189,
+    "vds_on_max_b2_V": 89.79039563533412
+   },
+   "previous_cycle": {
+    "p1_W": -4864.959831241034,
+    "p2_W": -4880.150044431965,
+    "vds_on_max_b1_V": -0.9281634989771703,
+    "vds_on_max_b2_V": 89.79039250252482
+   },
+   "half": null
+  }
+ ]
+}

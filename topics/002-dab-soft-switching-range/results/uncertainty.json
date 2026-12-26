@@ -1,0 +1,79 @@
+{
+ "method": "one factor at a time and six combined corners; band is the envelope of all runs",
+ "factors": [
+  "charge=-20%",
+  "charge=+20%",
+  "dead_time=-20ns",
+  "dead_time=+20ns",
+  "inductance=-5%",
+  "inductance=+5%",
+  "stray=100pF",
+  "corner_low",
+  "corner_high",
+  "corner_mixed_a",
+  "corner_mixed_b",
+  "corner_mixed_c",
+  "corner_mixed_d",
+  "form=sqrt_plus_constant",
+  "form=junction_only"
+ ],
+ "band": {
+  "boundary1_350V_W": {
+   "baseline": 100.0,
+   "low": 100.0,
+   "high": 100.0,
+   "low_at": "baseline",
+   "high_at": "baseline",
+   "largest_single_factor": "charge=-20%"
+  },
+  "boundary1_400V_W": {
+   "baseline": 5233.2033404540225,
+   "low": 3336.086947581345,
+   "high": 6509.471974775149,
+   "low_at": "corner_mixed_d",
+   "high_at": "corner_mixed_c",
+   "largest_single_factor": "dead_time=-20ns"
+  },
+  "boundary1_450V_W": {
+   "baseline": null,
+   "low": 8497.796188781935,
+   "high": null,
+   "low_at": "corner_mixed_d",
+   "high_at": "baseline",
+   "largest_single_factor": "dead_time=-20ns"
+  },
+  "boundary2_350V_W": {
+   "baseline": 5872.648772438341,
+   "low": 5476.984931573955,
+   "high": 6374.762318305306,
+   "low_at": "corner_mixed_b",
+   "high_at": "corner_mixed_a",
+   "largest_single_factor": "inductance=-5%"
+  },
+  "boundary2_400V_W": {
+   "baseline": 827.4849502177066,
+   "low": 507.38425146259175,
+   "high": 1721.4215926317693,
+   "low_at": "corner_mixed_b",
+   "high_at": "corner_mixed_a",
+   "largest_single_factor": "stray=100pF"
+  },
+  "boundary2_450V_W": {
+   "baseline": 100.0,
+   "low": 100.0,
+   "high": 100.0,
+   "low_at": "baseline",
+   "high_at": "baseline",
+   "largest_single_factor": "charge=-20%"
+  },
+  "soft_fraction_percent": {
+   "baseline": 37.0,
+   "low": 29.545454545454547,
+   "high": 48.0,
+   "low_at": "corner_mixed_c",
+   "high_at": "corner_mixed_d",
+   "largest_single_factor": "dead_time=-20ns"
+  }
+ },
+ "note": "sensitivity grid: port-2 voltage step 10 V, commanded phase shift step 0.5 degree; the baseline here is on that grid"
+}

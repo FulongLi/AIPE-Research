@@ -1,0 +1,61 @@
+{
+ "status": "compared",
+ "points": 36,
+ "fraction_within_10_percent_of_bus": {
+  "bridge1": 1.0,
+  "bridge2": 0.9722222222222222
+ },
+ "max_abs_difference_over_bus": {
+  "bridge1": 0.019929723750000006,
+  "bridge2": 0.11615110628571428
+ },
+ "max_power_difference_over_rated": 0.007120674000000053,
+ "boundaries_interpolated_on_the_grid": [
+  {
+   "v2_V": 350.0,
+   "bridge": 1,
+   "model_W": 2924.44638,
+   "circuit_W": 2935.29,
+   "difference_W": -10.8436200000001
+  },
+  {
+   "v2_V": 350.0,
+   "bridge": 2,
+   "model_W": 5872.6487724574445,
+   "circuit_W": 5794.35868358315,
+   "difference_W": 78.29008887429427
+  },
+  {
+   "v2_V": 400.0,
+   "bridge": 1,
+   "model_W": 6105.4836411510705,
+   "circuit_W": 6149.518529018803,
+   "difference_W": -44.03488786773232
+  },
+  {
+   "v2_V": 400.0,
+   "bridge": 2,
+   "model_W": 823.7822083590778,
+   "circuit_W": 809.6768465164805,
+   "difference_W": 14.10536184259729
+  },
+  {
+   "v2_V": 450.0,
+   "bridge": 1,
+   "model_W": 10790.709936966443,
+   "circuit_W": 10707.204396599238,
+   "difference_W": 83.50554036720496
+  },
+  {
+   "v2_V": 450.0,
+   "bridge": 2,
+   "model_W": -3834.65729,
+   "circuit_W": -3882.06,
+   "difference_W": 47.40270999999984
+  }
+ ],
+ "max_boundary_difference_W": 83.50554036720496,
+ "note": "boundaries here are interpolated on the coarse pre-registered grid for both model and circuit, so that like is compared with like; they are coarser than the boundaries of boundaries.csv",
+ "thresholds": "confirmed: >= 90 % of points within 10 % of bus for each bridge, power within 3 % of rated, boundaries within 300 W; refuted: < 70 % or a boundary off by more than 1 kW",
+ "verdict": "confirmed"
+}

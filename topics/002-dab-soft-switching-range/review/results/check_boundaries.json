@@ -1,0 +1,339 @@
+{
+ "what": "Checker's circuit: boundary power per bridge (5 % of bus at gate turn-on); evidence type: circuit simulation",
+ "ngspice": "ngspice-42 : Circuit level simulation program",
+ "method": "For each configuration (port-2 voltage, dead time) the commanded phase shift is scanned coarsely, then finely inside the interval that holds the highest phase shift at which a bridge is still above 5 % of its bus voltage at gate turn-on. The boundary power is the port-2 power interpolated linearly to the 5 % line between the two adjacent fine points. Above the reported boundary every scanned point up to the end of the scan is soft (checked, flagged otherwise). ",
+ "configurations": {
+  "400V_200ns": {
+   "v2_V": 400.0,
+   "dead_time_s": 2e-07,
+   "bridge1": {
+    "boundary_p2_W": 5153.3391206989,
+    "boundary_p1_W": 5169.562950302231,
+    "boundary_phi_deg": 11.09543808974273,
+    "bracket": [
+     {
+      "phi_deg": 11.0625,
+      "p2_W": 5137.953358678486,
+      "vds_on_max_b1_V": 41.36566059535433
+     },
+     {
+      "phi_deg": 11.25,
+      "p2_W": 5225.536773544376,
+      "vds_on_max_b1_V": 33.591640801585136
+     }
+    ],
+    "all_soft_above_in_scan": true,
+    "all_soft_above_in_coarse_scan": true,
+    "threshold_V": 40.0
+   },
+   "bridge2": {
+    "boundary_p2_W": 818.1631777859966,
+    "boundary_p1_W": 835.7852553386384,
+    "boundary_phi_deg": 1.7598880325782669,
+    "bracket": [
+     {
+      "phi_deg": 1.6875,
+      "p2_W": 816.5500877689475,
+      "vds_on_max_b2_V": 25.351371439505556
+     },
+     {
+      "phi_deg": 1.875,
+      "p2_W": 820.7283250745364,
+      "vds_on_max_b2_V": 11.490210841965874
+     }
+    ],
+    "all_soft_above_in_scan": true,
+    "all_soft_above_in_coarse_scan": true,
+    "threshold_V": 20.0
+   },
+   "scan_p2_range_W": [
+    -491.84264553741616,
+    10484.444398678568
+   ],
+   "all_converged": true
+  },
+  "400V_100ns": {
+   "v2_V": 400.0,
+   "dead_time_s": 1e-07,
+   "bridge1": {
+    "boundary_p2_W": 2183.4008638996334,
+    "boundary_p1_W": 2186.2918585375974,
+    "boundary_phi_deg": 5.098310824570124,
+    "bracket": [
+     {
+      "phi_deg": 5.0625,
+      "p2_W": 2162.956993300465,
+      "vds_on_max_b1_V": 43.281659130469755
+     },
+     {
+      "phi_deg": 5.25,
+      "p2_W": 2269.9979727629166,
+      "vds_on_max_b1_V": 26.099393869914323
+     }
+    ],
+    "all_soft_above_in_scan": true,
+    "all_soft_above_in_coarse_scan": true,
+    "threshold_V": 40.0
+   },
+   "bridge2": {
+    "boundary_p2_W": 1618.4669746388593,
+    "boundary_p1_W": 1622.0796061748968,
+    "boundary_phi_deg": 2.7415772320002203,
+    "bracket": [
+     {
+      "phi_deg": 2.625,
+      "p2_W": 1612.8924329197432,
+      "vds_on_max_b2_V": 35.79250447203679
+     },
+     {
+      "phi_deg": 2.8125,
+      "p2_W": 1621.8583909751917,
+      "vds_on_max_b2_V": 10.39222229256881
+     }
+    ],
+    "all_soft_above_in_scan": true,
+    "all_soft_above_in_coarse_scan": true,
+    "threshold_V": 20.0
+   },
+   "scan_p2_range_W": [
+    -335.3964790069312,
+    10486.341948856605
+   ],
+   "all_converged": true
+  },
+  "400V_150ns": {
+   "v2_V": 400.0,
+   "dead_time_s": 1.5e-07,
+   "bridge1": {
+    "boundary_p2_W": 3007.255985002641,
+    "boundary_p1_W": 3012.757313187159,
+    "boundary_phi_deg": 6.626878625171039,
+    "bracket": [
+     {
+      "phi_deg": 6.5625,
+      "p2_W": 2973.5320999890423,
+      "vds_on_max_b1_V": 42.0132248526338
+     },
+     {
+      "phi_deg": 6.75,
+      "p2_W": 3071.7514767348252,
+      "vds_on_max_b1_V": 36.149793335325626
+     }
+    ],
+    "all_soft_above_in_scan": true,
+    "all_soft_above_in_coarse_scan": true,
+    "threshold_V": 40.0
+   },
+   "bridge2": {
+    "boundary_p2_W": 1377.2822937223493,
+    "boundary_p1_W": 1384.9764027763883,
+    "boundary_phi_deg": 1.5949846830273298,
+    "bracket": [
+     {
+      "phi_deg": 1.5,
+      "p2_W": 1372.9981068026198,
+      "vds_on_max_b2_V": 30.962573952509107
+     },
+     {
+      "phi_deg": 1.6875,
+      "p2_W": 1381.455102413356,
+      "vds_on_max_b2_V": 9.322425766679657
+     }
+    ],
+    "all_soft_above_in_scan": true,
+    "all_soft_above_in_coarse_scan": true,
+    "threshold_V": 20.0
+   },
+   "scan_p2_range_W": [
+    -1832.3295983299656,
+    10485.344330755632
+   ],
+   "all_converged": true
+  },
+  "400V_300ns": {
+   "v2_V": 400.0,
+   "dead_time_s": 3e-07,
+   "bridge1": {
+    "boundary_p2_W": 8485.132632479226,
+    "boundary_p1_W": 8531.424185699638,
+    "boundary_phi_deg": 18.872424481787466,
+    "bracket": [
+     {
+      "phi_deg": 18.75,
+      "p2_W": 8434.232687468028,
+      "vds_on_max_b1_V": 45.9781436517967
+     },
+     {
+      "phi_deg": 18.9375,
+      "p2_W": 8512.188824592366,
+      "vds_on_max_b1_V": 36.822279413320075
+     }
+    ],
+    "all_soft_above_in_scan": true,
+    "all_soft_above_in_coarse_scan": true,
+    "threshold_V": 40.0
+   },
+   "bridge2": {
+    "boundary_p2_W": 854.1766127924884,
+    "boundary_p1_W": 861.3457523067488,
+    "boundary_phi_deg": 3.505485880999003,
+    "bracket": [
+     {
+      "phi_deg": 3.375,
+      "p2_W": 847.5807860681753,
+      "vds_on_max_b2_V": 30.966333557458498
+     },
+     {
+      "phi_deg": 3.5625,
+      "p2_W": 857.0585740199474,
+      "vds_on_max_b2_V": 15.208402306343421
+     }
+    ],
+    "all_soft_above_in_scan": true,
+    "all_soft_above_in_coarse_scan": true,
+    "threshold_V": 20.0
+   },
+   "scan_p2_range_W": [
+    -8.081501639758473,
+    10482.92861366417
+   ],
+   "all_converged": false
+  },
+  "350V_200ns": {
+   "v2_V": 350.0,
+   "dead_time_s": 2e-07,
+   "bridge1": {
+    "boundary_p2_W": null,
+    "note": "soft at every scanned point",
+    "threshold_V": 40.0
+   },
+   "bridge2": {
+    "boundary_p2_W": 5794.501316241088,
+    "boundary_p1_W": 5822.58750099409,
+    "boundary_phi_deg": 8.025103790469707,
+    "bracket": [
+     {
+      "phi_deg": 7.875,
+      "p2_W": 5788.405770126151,
+      "vds_on_max_b2_V": 36.547280812588355
+     },
+     {
+      "phi_deg": 8.0625,
+      "p2_W": 5796.0199342520145,
+      "vds_on_max_b2_V": 12.754642790691976
+     }
+    ],
+    "all_soft_above_in_scan": true,
+    "all_soft_above_in_coarse_scan": true,
+    "threshold_V": 17.5
+   },
+   "scan_p2_range_W": [
+    2934.0552553601237,
+    9266.007342984221
+   ],
+   "all_converged": true
+  },
+  "375V_200ns": {
+   "v2_V": 375.0,
+   "dead_time_s": 2e-07,
+   "bridge1": {
+    "boundary_p2_W": null,
+    "note": "soft at every scanned point",
+    "threshold_V": 40.0
+   },
+   "bridge2": {
+    "boundary_p2_W": 3942.790469205527,
+    "boundary_p1_W": 3953.6800661137668,
+    "boundary_phi_deg": 2.8027619252087677,
+    "bracket": [
+     {
+      "phi_deg": 2.625,
+      "p2_W": 3932.6470720336215,
+      "vds_on_max_b2_V": 44.67615490680617
+     },
+     {
+      "phi_deg": 2.8125,
+      "p2_W": 3943.346140281778,
+      "vds_on_max_b2_V": 17.329724903209488
+     }
+    ],
+    "all_soft_above_in_scan": true,
+    "all_soft_above_in_coarse_scan": true,
+    "threshold_V": 18.75
+   },
+   "scan_p2_range_W": [
+    3044.7997395460857,
+    9874.702879546818
+   ],
+   "all_converged": true
+  },
+  "425V_200ns": {
+   "v2_V": 425.0,
+   "dead_time_s": 2e-07,
+   "bridge1": {
+    "boundary_p2_W": 7817.288971640524,
+    "boundary_p1_W": 7854.997367784102,
+    "boundary_phi_deg": 16.40486899532801,
+    "bracket": [
+     {
+      "phi_deg": 16.3125,
+      "p2_W": 7773.298613580767,
+      "vds_on_max_b1_V": 44.38933037477909
+     },
+     {
+      "phi_deg": 16.5,
+      "p2_W": 7862.594725408274,
+      "vds_on_max_b1_V": 35.47942026534747
+     }
+    ],
+    "all_soft_above_in_scan": true,
+    "all_soft_above_in_coarse_scan": true,
+    "threshold_V": 40.0
+   },
+   "bridge2": {
+    "boundary_p2_W": null,
+    "note": "soft at every scanned point",
+    "threshold_V": 21.25
+   },
+   "scan_p2_range_W": [
+    -3590.8941620472774,
+    11086.890630389606
+   ],
+   "all_converged": true
+  },
+  "450V_200ns": {
+   "v2_V": 450.0,
+   "dead_time_s": 2e-07,
+   "bridge1": {
+    "boundary_p2_W": 10327.575312561356,
+    "boundary_p1_W": 10393.428889013163,
+    "boundary_phi_deg": 21.011131966433318,
+    "bracket": [
+     {
+      "phi_deg": 21.0,
+      "p2_W": 10322.35660911909,
+      "vds_on_max_b1_V": 40.506121965136344
+     },
+     {
+      "phi_deg": 21.1875,
+      "p2_W": 10410.2572420653,
+      "vds_on_max_b1_V": 31.981314687688837
+     }
+    ],
+    "all_soft_above_in_scan": true,
+    "all_soft_above_in_coarse_scan": true,
+    "threshold_V": 40.0
+   },
+   "bridge2": {
+    "boundary_p2_W": null,
+    "note": "soft at every scanned point",
+    "threshold_V": 22.5
+   },
+   "scan_p2_range_W": [
+    -3878.8678864600997,
+    11672.335531154253
+   ],
+   "all_converged": true
+  }
+ }
+}

@@ -1,0 +1,110 @@
+* Checker's DAB circuit, v400_phi3 stage 2
+* v1=800 v2=400 phi_deg=3 n=2 L=3.5e-05 Lm=0.00518 dead=2e-07
+* t=0: centre of bridge-1 positive half-cycle; phi>0: bridge-2 gates delayed, power port 1 -> port 2
+V1 p 0 DC 800
+V2 s 0 DC 400
+* ---- s1: drain p, source a
+Vch_s1 p ch_s1 DC 0
+Bch_s1 ch_s1 a I=V(ch_s1,a)*(1e-08+21.2765957447*(min(max(V(g_s1),0),1))*(min(max(V(g_s1),0),1))*(3-2*(min(max(V(g_s1),0),1))))
+Vdi_s1 a di_s1 DC 0
+Bd_s1 di_s1 p I=50*(max((V(di_s1,p)-0.8),0)+0.05*ln(1+exp(-abs((V(di_s1,p)-0.8))/0.05)))
+Cinf_s1 p a 5.56024537093e-11 IC=0.0498978349467
+Bq_s1 q_s1 0 V=18.34194159*(1-exp(-(max(V(p,a),-20))/24.27887768))+46.7362091*(1-exp(-(max(V(p,a),-20))/194.2310214))
+Cq_s1 q_s1 qs_s1 1e-09 IC=0.0496625242845
+Vq_s1 qs_s1 0 DC 0
+Fq_s1 p a Vq_s1 1
+Vg_s1 g_s1 0 PULSE(1 0 2.399e-06 2e-09 2e-09 5.198e-06 1e-05)
+* ---- s2: drain a, source 0
+Vch_s2 a ch_s2 DC 0
+Bch_s2 ch_s2 0 I=V(ch_s2,0)*(1e-08+21.2765957447*(min(max(V(g_s2),0),1))*(min(max(V(g_s2),0),1))*(3-2*(min(max(V(g_s2),0),1))))
+Vdi_s2 0 di_s2 DC 0
+Bd_s2 di_s2 a I=50*(max((V(di_s2,a)-0.8),0)+0.05*ln(1+exp(-abs((V(di_s2,a)-0.8))/0.05)))
+Cinf_s2 a 0 5.56024537093e-11 IC=799.950102165
+Bq_s2 q_s2 0 V=18.34194159*(1-exp(-(max(V(a,0),-20))/24.27887768))+46.7362091*(1-exp(-(max(V(a,0),-20))/194.2310214))
+Cq_s2 q_s2 qs_s2 1e-09 IC=64.3178417347
+Vq_s2 qs_s2 0 DC 0
+Fq_s2 a 0 Vq_s2 1
+Vg_s2 g_s2 0 PULSE(0 1 2.599e-06 2e-09 2e-09 4.798e-06 1e-05)
+* ---- s3: drain p, source b
+Vch_s3 p ch_s3 DC 0
+Bch_s3 ch_s3 b I=V(ch_s3,b)*(1e-08+21.2765957447*(min(max(V(g_s3),0),1))*(min(max(V(g_s3),0),1))*(3-2*(min(max(V(g_s3),0),1))))
+Vdi_s3 b di_s3 DC 0
+Bd_s3 di_s3 p I=50*(max((V(di_s3,p)-0.8),0)+0.05*ln(1+exp(-abs((V(di_s3,p)-0.8))/0.05)))
+Cinf_s3 p b 5.56024537093e-11 IC=799.950102165
+Bq_s3 q_s3 0 V=18.34194159*(1-exp(-(max(V(p,b),-20))/24.27887768))+46.7362091*(1-exp(-(max(V(p,b),-20))/194.2310214))
+Cq_s3 q_s3 qs_s3 1e-09 IC=64.3178417347
+Vq_s3 qs_s3 0 DC 0
+Fq_s3 p b Vq_s3 1
+Vg_s3 g_s3 0 PULSE(0 1 2.599e-06 2e-09 2e-09 4.798e-06 1e-05)
+* ---- s4: drain b, source 0
+Vch_s4 b ch_s4 DC 0
+Bch_s4 ch_s4 0 I=V(ch_s4,0)*(1e-08+21.2765957447*(min(max(V(g_s4),0),1))*(min(max(V(g_s4),0),1))*(3-2*(min(max(V(g_s4),0),1))))
+Vdi_s4 0 di_s4 DC 0
+Bd_s4 di_s4 b I=50*(max((V(di_s4,b)-0.8),0)+0.05*ln(1+exp(-abs((V(di_s4,b)-0.8))/0.05)))
+Cinf_s4 b 0 5.56024537093e-11 IC=0.0498978349467
+Bq_s4 q_s4 0 V=18.34194159*(1-exp(-(max(V(b,0),-20))/24.27887768))+46.7362091*(1-exp(-(max(V(b,0),-20))/194.2310214))
+Cq_s4 q_s4 qs_s4 1e-09 IC=0.0496625242845
+Vq_s4 qs_s4 0 DC 0
+Fq_s4 b 0 Vq_s4 1
+Vg_s4 g_s4 0 PULSE(1 0 2.399e-06 2e-09 2e-09 5.198e-06 1e-05)
+* ---- s5: drain s, source c
+Vch_s5 s ch_s5 DC 0
+Bch_s5 ch_s5 c I=V(ch_s5,c)*(1e-08+40*(min(max(V(g_s5),0),1))*(min(max(V(g_s5),0),1))*(3-2*(min(max(V(g_s5),0),1))))
+Vdi_s5 c di_s5 DC 0
+Bd_s5 di_s5 s I=50*(max((V(di_s5,s)-0.8),0)+0.05*ln(1+exp(-abs((V(di_s5,s)-0.8))/0.05)))
+Cinf_s5 s c 1.76000751508e-10 IC=-0.053862871772
+Bq_s5 q_s5 0 V=20.99176624*(1-exp(-(max(V(s,c),-20))/14.108319))+45.93533881*(1-exp(-(max(V(s,c),-20))/112.866552))
+Cq_s5 q_s5 qs_s5 1e-09 IC=-0.10222251735
+Vq_s5 qs_s5 0 DC 0
+Fq_s5 s c Vq_s5 1
+Vg_s5 g_s5 0 PULSE(1 0 2.48233333333e-06 2e-09 2e-09 5.198e-06 1e-05)
+* ---- s6: drain c, source 0
+Vch_s6 c ch_s6 DC 0
+Bch_s6 ch_s6 0 I=V(ch_s6,0)*(1e-08+40*(min(max(V(g_s6),0),1))*(min(max(V(g_s6),0),1))*(3-2*(min(max(V(g_s6),0),1))))
+Vdi_s6 0 di_s6 DC 0
+Bd_s6 di_s6 c I=50*(max((V(di_s6,c)-0.8),0)+0.05*ln(1+exp(-abs((V(di_s6,c)-0.8))/0.05)))
+Cinf_s6 c 0 1.76000751508e-10 IC=400.053862872
+Bq_s6 q_s6 0 V=20.99176624*(1-exp(-(max(V(c,0),-20))/14.108319))+45.93533881*(1-exp(-(max(V(c,0),-20))/112.866552))
+Cq_s6 q_s6 qs_s6 1e-09 IC=65.6003327184
+Vq_s6 qs_s6 0 DC 0
+Fq_s6 c 0 Vq_s6 1
+Vg_s6 g_s6 0 PULSE(0 1 2.68233333333e-06 2e-09 2e-09 4.798e-06 1e-05)
+* ---- s7: drain s, source d
+Vch_s7 s ch_s7 DC 0
+Bch_s7 ch_s7 d I=V(ch_s7,d)*(1e-08+40*(min(max(V(g_s7),0),1))*(min(max(V(g_s7),0),1))*(3-2*(min(max(V(g_s7),0),1))))
+Vdi_s7 d di_s7 DC 0
+Bd_s7 di_s7 s I=50*(max((V(di_s7,s)-0.8),0)+0.05*ln(1+exp(-abs((V(di_s7,s)-0.8))/0.05)))
+Cinf_s7 s d 1.76000751508e-10 IC=400.053862872
+Bq_s7 q_s7 0 V=20.99176624*(1-exp(-(max(V(s,d),-20))/14.108319))+45.93533881*(1-exp(-(max(V(s,d),-20))/112.866552))
+Cq_s7 q_s7 qs_s7 1e-09 IC=65.6003327184
+Vq_s7 qs_s7 0 DC 0
+Fq_s7 s d Vq_s7 1
+Vg_s7 g_s7 0 PULSE(0 1 2.68233333333e-06 2e-09 2e-09 4.798e-06 1e-05)
+* ---- s8: drain d, source 0
+Vch_s8 d ch_s8 DC 0
+Bch_s8 ch_s8 0 I=V(ch_s8,0)*(1e-08+40*(min(max(V(g_s8),0),1))*(min(max(V(g_s8),0),1))*(3-2*(min(max(V(g_s8),0),1))))
+Vdi_s8 0 di_s8 DC 0
+Bd_s8 di_s8 d I=50*(max((V(di_s8,d)-0.8),0)+0.05*ln(1+exp(-abs((V(di_s8,d)-0.8))/0.05)))
+Cinf_s8 d 0 1.76000751508e-10 IC=-0.053862871772
+Bq_s8 q_s8 0 V=20.99176624*(1-exp(-(max(V(d,0),-20))/14.108319))+45.93533881*(1-exp(-(max(V(d,0),-20))/112.866552))
+Cq_s8 q_s8 qs_s8 1e-09 IC=-0.10222251735
+Vq_s8 qs_s8 0 DC 0
+Fq_s8 d 0 Vq_s8 1
+Vg_s8 g_s8 0 PULSE(1 0 2.48233333333e-06 2e-09 2e-09 5.198e-06 1e-05)
+* ---- series path, magnetising inductance, ideal transformer
+Vil a la DC 0
+Lser la lb 3.5e-05 IC=1.0616560627
+Rsp lb tp 0.02
+Lm tp b 0.00518 IC=-0.015601372745
+Esec ts0 d tp b 0.5
+Vis ts0 ts DC 0
+Fpri tp b Vis 0.5
+Rss ts c 0.005
+.options method=gear maxord=2 trtol=1e6 reltol=1e-05 abstol=1e-07 vntol=1e-05 chgtol=1e-14
+Fqp1 0 qp1 V1 1
+Cqp1 qp1 0 1e-06 IC=0
+Fqp2 0 qp2 V2 1
+Cqp2 qp2 0 1e-06 IC=0
+.save v(a) v(b) v(c) v(d) i(Vil) i(Vis) v(qp1) v(qp2) i(Lm) i(Vch_s1) i(Vdi_s1) i(Vch_s2) i(Vdi_s2) i(Vch_s3) i(Vdi_s3) i(Vch_s4) i(Vdi_s4) i(Vch_s5) i(Vdi_s5) i(Vch_s6) i(Vdi_s6) i(Vch_s7) i(Vdi_s7) i(Vch_s8) i(Vdi_s8)
+.tran 2e-08 8e-05 6e-05 1e-09 uic
+.end

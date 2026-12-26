@@ -1,0 +1,131 @@
+{
+ "analytical_rated_point": {
+  "tool": "aipe-electrical v0.6.0 dab-sps",
+  "tool_values": {
+   "power_W": 10000.0,
+   "i_switch_primary_A": -14.285714285714288,
+   "i_switch_secondary_primary_referred_A": 14.285714285714288,
+   "max_power_W": 22857.14285714286,
+   "i_rms_A": 13.677530110804833
+  },
+  "model_c_zero_capacitance_zero_dead_time": {
+   "power_W": 9999.999942400022,
+   "i_switch_primary_A": -14.285714189714264,
+   "i_switch_secondary_primary_referred_A": 14.285714189714312,
+   "max_power_W": 22857.14285714286,
+   "i_rms_A": 13.677530023069716
+  },
+  "relative_difference": {
+   "power_W": 5.7599978390499014e-09,
+   "i_switch_primary_A": 6.720001675120101e-09,
+   "i_switch_secondary_primary_referred_A": 6.719998317805674e-09,
+   "max_power_W": 0.0,
+   "i_rms_A": 6.414543871481095e-09
+  },
+  "tolerance": 1e-06,
+  "pass": true
+ },
+ "resonant_transition_constant_capacitance": {
+  "closed_form": "u(t) - e = (V - e) cos(w0 t) - Z0 I0 sin(w0 t); I_min = sqrt(4 C V e / L)",
+  "case": "C = 150 pF per device, L = 35 uH, V = 800 V, other bridge held at 800 V (referred), dead time 400 ns",
+  "max_voltage_error_over_bus": 9.593037475497112e-12,
+  "voltage_tolerance": 0.0001,
+  "i_min_closed_form_A": 3.3123146848433,
+  "i_min_model_A": 3.3123257155848425,
+  "i_min_relative_difference": 3.330221489184342e-06,
+  "i_min_tolerance": 0.001,
+  "pass": true
+ },
+ "level2_circuit_linear_capacitance": {
+  "status": "run",
+  "circuit": "aipe-electrical v0.6.0 dab-sim Level 2, linear 187 pF per device, L_m 1 mH, stiff ports, losses as in the reference Level 2 spec; ngspice",
+  "reading": "largest v_ds of the incoming device in the 30 ns before its gate crosses 7.5 V, i.e. the value just before the channel conducts (the gate ramp of that circuit is 20 ns long); the tool's own summary value is sampled at the 7.5 V crossing, after conduction has begun, and is listed for comparison",
+  "rows": [
+   {
+    "phi_deg": 22.5,
+    "max_step_fraction": 4000,
+    "vds_S1_V": -0.6679997876942707,
+    "vds_S5_V": -3.7503922481880636,
+    "tool_summary_v_ds_before_turn_on_S1_V": -0.6456289738592336,
+    "tool_summary_v_ds_before_turn_on_S5_V": -3.752306041591172,
+    "model_vres1_V": 0.0,
+    "model_vres2_V": 0.0
+   },
+   {
+    "phi_deg": 22.5,
+    "max_step_fraction": 8000,
+    "vds_S1_V": -0.6281094447208488,
+    "vds_S5_V": -3.913526091648407,
+    "tool_summary_v_ds_before_turn_on_S1_V": -0.6464935418922664,
+    "tool_summary_v_ds_before_turn_on_S5_V": -3.711969120543782,
+    "model_vres1_V": 0.0,
+    "model_vres2_V": 0.0
+   },
+   {
+    "phi_deg": 10.0,
+    "max_step_fraction": 4000,
+    "vds_S1_V": 141.23288234607435,
+    "vds_S5_V": -2.7134594313027947,
+    "tool_summary_v_ds_before_turn_on_S1_V": 0.4365762764871453,
+    "tool_summary_v_ds_before_turn_on_S5_V": -2.3511279596485353,
+    "model_vres1_V": 128.5914156799072,
+    "model_vres2_V": 0.0
+   },
+   {
+    "phi_deg": 10.0,
+    "max_step_fraction": 8000,
+    "vds_S1_V": 141.54313777049106,
+    "vds_S5_V": -2.142886266011942,
+    "tool_summary_v_ds_before_turn_on_S1_V": 0.4369152994087864,
+    "tool_summary_v_ds_before_turn_on_S5_V": -2.0381523438435334,
+    "model_vres1_V": 128.5914156799072,
+    "model_vres2_V": 0.0
+   },
+   {
+    "phi_deg": 8.0,
+    "max_step_fraction": 4000,
+    "vds_S1_V": 274.92917281558846,
+    "vds_S5_V": -1.6457522794100328,
+    "tool_summary_v_ds_before_turn_on_S1_V": 0.6691020366800611,
+    "tool_summary_v_ds_before_turn_on_S5_V": -1.5945396304276167,
+    "model_vres1_V": 282.11437893459123,
+    "model_vres2_V": 0.0
+   },
+   {
+    "phi_deg": 8.0,
+    "max_step_fraction": 8000,
+    "vds_S1_V": 275.05577105611644,
+    "vds_S5_V": -1.6742972399951555,
+    "tool_summary_v_ds_before_turn_on_S1_V": 0.6700768002019988,
+    "tool_summary_v_ds_before_turn_on_S5_V": -1.6247729012096706,
+    "model_vres1_V": 282.11437893459123,
+    "model_vres2_V": 0.0
+   },
+   {
+    "phi_deg": 5.0,
+    "max_step_fraction": 4000,
+    "vds_S1_V": 802.6787783869698,
+    "vds_S5_V": -0.1879102228793954,
+    "tool_summary_v_ds_before_turn_on_S1_V": 0.6871625347947518,
+    "tool_summary_v_ds_before_turn_on_S5_V": -0.19681034253138305,
+    "model_vres1_V": 763.595613244267,
+    "model_vres2_V": 0.0
+   },
+   {
+    "phi_deg": 5.0,
+    "max_step_fraction": 8000,
+    "vds_S1_V": 802.6816846025237,
+    "vds_S5_V": -0.20238919427077917,
+    "tool_summary_v_ds_before_turn_on_S1_V": 0.6887693185885889,
+    "tool_summary_v_ds_before_turn_on_S5_V": -0.19582343649518258,
+    "model_vres1_V": 763.595613244267,
+    "model_vres2_V": 0.0
+   }
+  ],
+  "max_difference_over_bus_bridge1": 0.048857589197820774,
+  "max_difference_over_bus_bridge2": 0.009783815229121019,
+  "time_step_halving_max_change_over_bus": 0.0014264329132271313,
+  "tolerance": 0.05,
+  "pass": true
+ }
+}

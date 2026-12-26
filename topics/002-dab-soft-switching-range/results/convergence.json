@@ -1,0 +1,18 @@
+{
+ "integrator": "scipy RK45, relative tolerance 1e-9 (default) against 1e-11",
+ "max_change_of_vds_at_turn_on_over_bus": 1.093988686307057e-09,
+ "tolerance": 0.01,
+ "boundary_400V_bridge1_W": {
+  "rtol_1e-7": 5225.5211838090045,
+  "rtol_1e-9": 5225.521086648272
+ },
+ "boundary_400V_bridge2_W": {
+  "rtol_1e-7": 829.2553123916653,
+  "rtol_1e-9": 829.2553773646861
+ },
+ "boundary_change_W": 9.716073236631928e-05,
+ "boundary_tolerance_W": 50.0,
+ "boundary_400V_bridge1_half_phase_grid_W": 5233.203354177795,
+ "boundary_400V_bridge1_full_phase_grid_W": 5225.521086648272,
+ "pass": true
+}

@@ -1,0 +1,77 @@
+{
+ "database": "AIPE Semiconductor Database",
+ "tag": "v3.6.0",
+ "devices": {
+  "bridge1": {
+   "part": "C4MS047120K",
+   "record": "datasheet_wolfspeed_c4ms047120k",
+   "review_status": "machine_transcribed",
+   "source": "Wolfspeed datasheet C4MS047120K (Rev. 3, September 2026)",
+   "rights_status": "source_terms_restrict_reuse_no_consent",
+   "values": {
+    "coss": {
+     "record_id": "datasheet_wolfspeed_c4ms047120k:coss:29",
+     "value": 5.7e-11,
+     "unit": "F",
+     "drain_source_voltage_V": 1000.0
+    },
+    "eoss": {
+     "record_id": "datasheet_wolfspeed_c4ms047120k:Eoss:31",
+     "value": 3.7e-05,
+     "unit": "J",
+     "drain_source_voltage_V": 1000.0
+    },
+    "co_er": {
+     "record_id": "datasheet_wolfspeed_c4ms047120k:co_er:32",
+     "value": 8.3e-11,
+     "unit": "F",
+     "drain_source_voltage_V": null,
+     "range_upper_voltage_V": 800.0
+    },
+    "co_tr": {
+     "record_id": "datasheet_wolfspeed_c4ms047120k:co_tr:33",
+     "value": 1.36e-10,
+     "unit": "F",
+     "drain_source_voltage_V": null,
+     "range_upper_voltage_V": 800.0
+    }
+   }
+  },
+  "bridge2": {
+   "part": "C3M0025065K",
+   "record": "datasheet_wolfspeed_c3m0025065k",
+   "review_status": "machine_transcribed",
+   "source": "Wolfspeed datasheet C3M0025065K (Rev. 03, September 2024)",
+   "rights_status": "source_terms_restrict_reuse_no_consent",
+   "values": {
+    "coss": {
+     "record_id": "datasheet_wolfspeed_c3m0025065k:coss:24",
+     "value": 1.78e-10,
+     "unit": "F",
+     "drain_source_voltage_V": 600.0,
+     "voltage_basis": "printed condition, bias given as a range; read as its upper end"
+    },
+    "co_er": {
+     "record_id": "datasheet_wolfspeed_c3m0025065k:co_er:26",
+     "value": 2.36e-10,
+     "unit": "F",
+     "drain_source_voltage_V": null,
+     "range_upper_voltage_V": 400.0
+    },
+    "co_tr": {
+     "record_id": "datasheet_wolfspeed_c3m0025065k:co_tr:27",
+     "value": 3.4e-10,
+     "unit": "F",
+     "drain_source_voltage_V": null,
+     "range_upper_voltage_V": 400.0
+    },
+    "eoss": {
+     "record_id": "datasheet_wolfspeed_c3m0025065k:Eoss:28",
+     "value": 3.7e-05,
+     "unit": "J",
+     "drain_source_voltage_V": 600.0
+    }
+   }
+  }
+ }
+}
