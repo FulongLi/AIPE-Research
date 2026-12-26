@@ -8,7 +8,7 @@ question: "For a 10 kW, 800 V to 400 V, 100 kHz dual active bridge under single-
 description: "Where a 10 kW dual active bridge loses zero-voltage switching once output charge and dead time are counted, against the current-direction rule."
 domains:
   - "converters"
-  - "semiconductors"
+  - "devices"
 topics:
   - "dual active bridge"
   - "zero-voltage switching"
@@ -46,7 +46,7 @@ hardware_stage:
     measurement: "Drain and gate voltage of a low-side device on one oscilloscope; drain read when the gate leaves its off level."
     instrument:
       class: "Oscilloscope of 200 MHz or more, 100:1 high-voltage passive probe on the drain, passive probe on the gate"
-      requirement: "Channels deskewed to 1 ns: the drain moves by up to 15 V/ns, and 5 % of the bus is 40 V; probe gain within 2 %."
+      requirement: "channels deskewed to 1 ns: the drain moves by up to 15 V/ns, and 5 % of the bus is 40 V; probe gain within 2 %"
     criterion:
       confirmed: "Measured value between 504 and 800 V."
       refuted: "Measured value outside 504 to 800 V."
@@ -65,7 +65,7 @@ hardware_stage:
     measurement: "Drain and gate voltage of a low-side device on one oscilloscope; drain read when the gate leaves its off level."
     instrument:
       class: "Oscilloscope of 200 MHz or more, 100:1 high-voltage passive probe on the drain, passive probe on the gate"
-      requirement: "Channels deskewed to 1 ns and probe gain within 2 %; check at rated power that 100 ns leaves no shoot-through."
+      requirement: "channels deskewed to 1 ns and probe gain within 2 %; check at rated power that 100 ns leaves no shoot-through"
     criterion:
       confirmed: "Measured value between 0 and 40 V."
       refuted: "Measured value outside 0 to 40 V."
@@ -84,7 +84,7 @@ hardware_stage:
     measurement: "Capacitance against drain-source voltage under DC bias, integrated to charge."
     instrument:
       class: "Power device analyser or impedance analyser with a high-voltage bias fixture"
-      requirement: "Bias to 800 V and 3 % capacitance uncertainty from 20 pF to 3 nF; the band to resolve is 20 %."
+      requirement: "bias to 800 V and 3 % capacitance uncertainty from 20 pF to 3 nF; the band to resolve is 20 %"
     criterion:
       confirmed: "Measured value between 101 and 152 nC."
       refuted: "Measured value outside 101 to 152 nC."

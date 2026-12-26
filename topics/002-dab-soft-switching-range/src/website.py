@@ -75,7 +75,7 @@ def main(commit=LINK_COMMIT):
                      ("measurement", meas)):
             check(f"{hid} {n}", t, 140)
         check(hid + " class", icls, 120); assert not icls.endswith(".")
-        check(hid + " requirement", ireq, 160)
+        check(hid + " requirement", ireq, 160); assert ireq[0].islower() and not ireq.endswith(".")
         crit = (f"Measured value between {low:g} and {high:g} {unit}.", f"Measured value outside {low:g} to {high:g} {unit}.",
                 f"Measurement uncertainty above {half:g} {unit} (half the band, or 5 % of the bus if larger)."
                 if unit == "V" else f"Measurement uncertainty above {half:g} {unit}, the half-width of the band.")
@@ -113,7 +113,7 @@ def main(commit=LINK_COMMIT):
         "800 V, 400 V, 2 kW, 100 kHz, single phase shift, dead time 200 ns at the gates, room temperature",
         v1, l1, h1, "V", "Stray capacitance at the switching node (0 to 100 pF assumed), then the dead time",
         build, "Drain and gate voltage of a low-side device on one oscilloscope; drain read when the gate leaves its off level.",
-        scope, "Channels deskewed to 1 ns: the drain moves by up to 15 V/ns, and 5 % of the bus is 40 V; probe gain within 2 %.",
+        scope, "channels deskewed to 1 ns: the drain moves by up to 15 V/ns, and 5 % of the bus is 40 V; probe gain within 2 %",
         max(0.5 * (h1 - l1), 40))
     hw_rows += hw(
         "H3", f"With a 100 ns dead time the 800 V bridge is soft at 400 V and 3 kW, where it turns on at about {hard3} V with 200 ns.",
@@ -121,7 +121,7 @@ def main(commit=LINK_COMMIT):
         "800 V, 400 V, 3 kW, 100 kHz, single phase shift, dead time 100 ns at the gates, room temperature",
         0, 0, 40, "V", "The soft-switching threshold of 5 % of the bus voltage; the model's own band is 0 to 1 V",
         build, "Drain and gate voltage of a low-side device on one oscilloscope; drain read when the gate leaves its off level.",
-        scope, "Channels deskewed to 1 ns and probe gain within 2 %; check at rated power that 100 ns leaves no shoot-through.",
+        scope, "channels deskewed to 1 ns and probe gain within 2 %; check at rated power that 100 ns leaves no shoot-through",
         40)
     ql, qh = round(0.8 * q350, 0), round(1.2 * q350, 0)
     hw_rows += hw(
@@ -132,7 +132,7 @@ def main(commit=LINK_COMMIT):
         "No converter: five parts of C3M0025065K (and of C4MS047120K to 800 V) in a test fixture.",
         "Capacitance against drain-source voltage under DC bias, integrated to charge.",
         "Power device analyser or impedance analyser with a high-voltage bias fixture",
-        "Bias to 800 V and 3 % capacitance uncertainty from 20 pF to 3 nF; the band to resolve is 20 %.",
+        "bias to 800 V and 3 % capacitance uncertainty from 20 pF to 3 nF; the band to resolve is 20 %",
         round(0.5 * (qh - ql), 0))
 
     front = f"""---
@@ -145,7 +145,7 @@ question: {q("For a 10 kW, 800 V to 400 V, 100 kHz dual active bridge under sing
 description: {q(description)}
 domains:
   - "converters"
-  - "semiconductors"
+  - "devices"
 topics:
   - "dual active bridge"
   - "zero-voltage switching"
