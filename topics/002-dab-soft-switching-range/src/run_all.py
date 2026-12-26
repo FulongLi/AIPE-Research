@@ -491,6 +491,8 @@ def main():
         compare.main()
         import figures
         figures.main()
+        import website
+        website.main()
         environment(out, t_start)
         checksums(out)
     log(f"done in {time.time() - t_start:.0f} s")
