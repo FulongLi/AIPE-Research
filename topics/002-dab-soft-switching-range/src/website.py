@@ -44,8 +44,6 @@ def main(commit=LINK_COMMIT):
     eff = {(float(r["v2_V"]), float(r["power_W"])): r for r in rows("efficiency.csv")}
     hp = {r["id"]: r for r in rows("hardware_predictions.csv")}
     conf = json.loads((RESULTS / "confirmation.json").read_text())
-    fit = json.loads((RESULTS / "coss_fit.json").read_text())["devices"]["bridge2"]
-    q350 = fit["charge_by_form_C"]["350 V"]["junction_plus_constant"] * 1e9
     e1, e2, e3 = eff[(400.0, 1000.0)], eff[(400.0, 2000.0)], eff[(400.0, 3000.0)]
     f1 = conf["fraction_within_10_percent_of_bus"]
     w1, w5 = hp["W1-a"], hp["W5-a"]
@@ -123,17 +121,19 @@ def main(commit=LINK_COMMIT):
         build, "Drain and gate voltage of a low-side device on one oscilloscope; drain read when the gate leaves its off level.",
         scope, "channels deskewed to 1 ns and probe gain within 2 %; check at rated power that 100 ns leaves no shoot-through",
         40)
-    ql, qh = round(0.8 * q350, 0), round(1.2 * q350, 0)
+    d1 = hp["D1"]
+    dv, dl, dh = round(float(d1["predicted"]), 1), round(float(d1["band_low"]), 1), round(float(d1["band_high"]), 1)
     hw_rows += hw(
-        "H10", f"The output charge of C3M0025065K from 0 to 350 V is {q350:.1f} nC, as the law fitted to four datasheet values gives.",
-        "Output charge of the device from 0 V to 350 V, gate shorted to source",
-        "Single device, off state, 25 °C, five parts",
-        round(q350, 1), ql, qh, "nC", "Assumed part tolerance of 20 %; the three fitted capacitance forms differ by less than 1 %",
-        "No converter: five parts of C3M0025065K (and of C4MS047120K to 800 V) in a test fixture.",
-        "Capacitance against drain-source voltage under DC bias, integrated to charge.",
-        "Power device analyser or impedance analyser with a high-voltage bias fixture",
-        "bias to 800 V and 3 % capacitance uncertainty from 20 pF to 3 nF; the band to resolve is 20 %",
-        round(0.5 * (qh - ql), 0))
+        "H8", f"At 400 V and 2 kW, shortening the dead time from 200 ns to 100 ns lowers the converter loss by {dv:g} W, the capacitive turn-on energy.",
+        "Converter loss with 200 ns dead time minus converter loss with 100 ns",
+        "800 V, 400 V, 2 kW, 100 kHz, single phase shift, dead time 200 ns and 100 ns at the gates, equal heat-sink temperature",
+        dv, dl, dh, "W", "Stray capacitance at the switching node (0 to 100 pF assumed), then the dead time",
+        build[:-1] + ", dead time switchable.",
+        "DC power on both ports, the two dead times alternated after thermal settling; difference of the losses.",
+        "Two-port power analyser, 0.05 % of reading plus 0.05 % of range or better",
+        "about 3 W of loss uncertainty at 2 kW before the difference cancels gain and offset, against a predicted "
+        f"{dv:g} W; electrical measurement suffices",
+        round(0.5 * (dh - dl), 1))
 
     front = f"""---
 title: "Soft-switching range of the 10 kW dual active bridge"
