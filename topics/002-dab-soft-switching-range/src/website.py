@@ -66,6 +66,45 @@ def main(commit=LINK_COMMIT):
     description = check("description", "Where a 10 kW dual active bridge loses zero-voltage switching once output "
                         "charge and dead time are counted, against the current-direction rule.", 160)
 
+    intro = check("intro", "A transistor that turns on while voltage still stands across it burns the energy stored in "
+                  "its own capacitance, every cycle. Soft switching (zero-voltage switching) lets the circuit's current "
+                  "empty that capacitance first, in the short dead time when both transistors of a leg are off. Design "
+                  "tools call a switch soft when that current flows in the right direction. This work also counts how "
+                  "much charge must move and how long the dead time lasts, for a 10 kW dual active bridge, an isolated "
+                  "direct-current converter with two transistor bridges: the soft region is about half what the rule shows.", 600)
+    d100, l50 = sens["dead_time_ns=100"], sens["series_inductance_uH=50"]
+    done_items = [
+        (f"Map over power and port-2 voltage under three criteria: all eight switches soft over {frac['C']:.0f} % of the plane, "
+         f"{frac['A']:.0f} % by the current-direction rule.",
+         "Checker's independent circuit on 36 points and recomputation; planning agent's rebuild"),
+        (f"Mechanism: the current reverses inside the dead time and the voltage falls back; boundary at 400 V "
+         f"{kw(b400['C_bridge1_W'])} kW with 200 ns, {kw(d100['boundary1_400V_W'])} kW with 100 ns.",
+         "Checker's circuit at 100, 150, 200 and 300 ns; planning agent's own small model"),
+        (f"Design levers: 50 µH lowers the 400 V boundary to {kw(l50['boundary1_400V_W'])} kW; the turns ratio only moves "
+         f"the hard region; no setting holds the plane.",
+         "Not checked independently; planning agent's rebuild from the same code"),
+        (f"Turn-on loss from the charge and energy balance at 400 V: {float(e1['added_turn_on_loss_W']):.1f} W at 1 kW, "
+         f"{float(e2['added_turn_on_loss_W']):.1f} W at 2 kW, where the tools assume none.",
+         "Loss recomputed by the checker; the efficiency chain not checked independently"),
+        (f"Uncertainty band of the 400 V boundary, {bl / 1e3:.1f} to {bh / 1e3:.1f} kW, dominated by 20 ns of dead time.",
+         "Not checked independently"),
+    ]
+    open_software = [
+        "Other modulation schemes (extended, dual, triple phase shift) on the same plane: the next topic.",
+        "The reverse power direction beyond the three points the checker ran: no sensitivities or loss table yet.",
+        "Parasitics left out that a circuit can carry: loop and common-source inductance, winding capacitance, reverse recovery.",
+        "A dead time that follows the current, instead of one fixed value.",
+        "Manufacturer device models in the circuit, in place of a capacitance law fitted to four datasheet values.",
+    ]
+    assert 3 <= len(done_items) <= 6 and len(open_software) <= 5
+    for t, c in done_items:
+        check("done_items text", t, 140); check("done_items check", c, 90)
+    for t in open_software:
+        check("open_software", t, 140)
+    extra = "intro: " + q(intro) + "\ndone_items:\n" + "".join(
+        f"  - text: {q(t)}\n    check: {q(c)}\n" for t, c in done_items) + "open_software:\n" + "".join(
+        f"  - {q(t)}\n" for t in open_software)
+
     def hw(hid, prediction, quantity, op, value, low, high, unit, dom, build, meas, icls, ireq, half):
         assert low <= value <= high and high > low
         check(hid + " prediction", prediction, 160)
@@ -158,7 +197,7 @@ schema: 2
 finding: {q(finding)}
 done: {q(done)}
 limits: {q(limits)}
-ai_disclosure: {q("Planned, computed, checked and written by AI agents: a builder and a separate checker that wrote its own circuit and recomputed the headline numbers, supervised by a planning agent that rebuilt the results. No person has reviewed the code, the numbers or this text. Nothing was built or measured by AIPE.")}
+{extra}ai_disclosure: {q("Planned, computed, checked and written by AI agents: a builder and a separate checker that wrote its own circuit and recomputed the headline numbers, supervised by a planning agent that rebuilt the results. No person has reviewed the code, the numbers or this text. Nothing was built or measured by AIPE.")}
 evidence:
   - kind: "model"
     summary: {q(f"Time-domain solution of the dead-time interval with voltage-dependent output capacitance: at 400 V the leading 800 V bridge is soft only above {kw(b400['C_bridge1_W'])} kW (band {bl / 1e3:.1f} to {bh / 1e3:.1f} kW); all eight switches are soft over {frac['C']:.0f} % of the plane, against {frac['A']:.0f} % by the current-direction rule.")}
