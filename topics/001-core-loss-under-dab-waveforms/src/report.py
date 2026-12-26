@@ -692,6 +692,42 @@ inconclusive by the criteria above.
               "published design is at 100 °C. Three-slope flux is not covered. DC bias is covered at the design flux only up to "
               "15 A/m. Copper loss and temperature rise are the tool's unvalidated estimates. Not reviewed by a person.")
     assert len(done) <= 400 and len(limits) <= 400 and len(finding) <= 200 and len(description) <= 160, (len(done), len(limits), len(finding), len(description))
+    intro = ("Every transformer core turns part of the power it carries into heat. This core loss decides how large the core must be and how "
+             "hot it runs, and since nobody can measure every operating point, a design tool predicts it from a formula: here iGSE, the loss "
+             "model the design tool uses, fitted to measurements with sine-shaped flux. A dual active bridge, a common isolated DC-DC "
+             "converter, drives the core with triangular flux instead. This work compared the formula with open measurements under such "
+             "flux and asked whether the difference would change the transformer of a 10 kW reference design.")
+    cb = cell(cn, region='biased (|H_dc| > 2 A/m)')
+    cbox = cell(cn, region='biased, design box, triangular 50 %')
+    done_items = [
+        {"text": ("Error of the tool's loss model at the design point against measured N87 rows: "
+                  + ", ".join(f"{pct(h1T[t]['median_e'])} at {t} °C" for t in ('25', '50', '70', '90')) + "."),
+         "check": "Recomputed by the checker with its own code and by the planning agent: same medians."},
+        {"text": (f"Design rerun with measured loss at 90 °C: same core and turns, total loss within "
+                  f"{pct(abs(B['difference']['total_loss_change_used_for_verdict']), False, 1)}, hot-spot rise {B['difference']['hotspot_rise_change_K']:+.1f} K."),
+         "check": "Tool runs repeated by the checker; the hot-spot rise was not checked independently."},
+        {"text": (f"DC bias: 15 A/m raises the measured loss at the design point to {min(e15):.2f} to {max(e15):.2f} times; "
+                  "the model has no term for it."),
+         "check": "Ratio recomputed by the checker and by the planning agent with other interpolations."},
+        {"text": (f"A two-parameter DC-bias correction passes on held-out rows ({pct(cb.median_abs_e_corrected, False, 1)} against "
+                  f"{pct(cb.median_abs_e_baseline, False, 1)}) and fails at the design point ({pct(cbox.median_abs_e_corrected, False, 1)} against {pct(cbox.median_abs_e_baseline, False, 1)})."),
+         "check": "Fit and held-out errors recomputed by the checker for N87 only."},
+        {"text": "The tool's shipped parameter sets and the published design are reproduced; one command rebuilds every number.",
+         "check": "Sets refitted by the checker; the whole run rebuilt by the planning agent."},
+    ]
+    open_software = [
+        "Flux with three slopes (uneven leakage split, voltage ratio away from 1): the open table holds no such waveform.",
+        "The comparison at the published design temperature of 100 °C: the open data end at 90 °C.",
+        "DC bias above 15 A/m at the design flux amplitude: the table does not reach it at 100 kHz.",
+        "The DC-bias correction for the nine other materials is computed here but was not recomputed by the checker.",
+        f"The first hypothesis stays inconclusive: {h1T['25']['n']} to {h1T['90']['n']} rows in the design cell where 20 were required.",
+    ]
+    assert len(intro) <= 600, len(intro)
+    assert 3 <= len(done_items) <= 6 and len(open_software) <= 5
+    for item in done_items:
+        assert len(item["text"]) <= 140 and len(item["check"]) <= 90, (len(item["text"]), len(item["check"]), item)
+    for text in open_software:
+        assert len(text) <= 140, (len(text), text)
     front = {
         "title": "Core loss under dual-active-bridge flux waveforms", "lang": "en",
         "permalink": "/frontiers/core-loss-under-dab-waveforms/", "translation_key": "core-loss-under-dab-waveforms",
@@ -701,7 +737,7 @@ inconclusive by the criteria above.
         "description": description, "domains": ["magnetics", "converters"],
         "topics": ["core loss", "dual active bridge", "iGSE", "transformer design"],
         "opened": day, "updated": day, "featured": False, "schema": 2,
-        "finding": finding, "done": done, "limits": limits,
+        "intro": intro, "finding": finding, "done": done, "done_items": done_items, "open_software": open_software, "limits": limits,
         "ai_disclosure": ("Planned, computed, checked and written by AI agents: a builder and a separate checker that recomputed the headline "
                           "numbers with its own code, supervised by a planning agent that rebuilt the results. No person has reviewed the "
                           "code, the numbers or this text. Nothing was built or measured by AIPE."),
