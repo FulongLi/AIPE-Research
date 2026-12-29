@@ -43,6 +43,10 @@ v_g that of the geometry (the outlines and the permeability).
    b. Streaming with σ of the shell divided by 1000, open circuit: voltage. Derive
       the closed form yourself from the static field; agreement within 1 %.
    c. Numerical floor: *solid* cylinder (no bore), device case: the emf of item 2.
+   d. (Added while the check was running.) Small signal: shell with full σ, v_m = v,
+      v_g = 0.9999 v, open circuit: voltage between shell and lead; second value at
+      v_g = 0.999 v. Derive the expected value from the streaming closed form of 1b
+      and report the difference.
 2. **Device, streaming at full σ, applied field**, each with both starts:
    - volume average of J_z/σ over the shell times the length, for each R_m;
    - open-circuit voltage between shell and lead; current for 0 and 683 Ω;

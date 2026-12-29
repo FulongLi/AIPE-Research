@@ -47,8 +47,8 @@ def fig1():
 
 def route_b_points(b):
     """(slip, uV) pairs the checker delivered; see review/results/route_b.json."""
-    pts = b.get("figure_points", [])
-    return [(p["slip"], abs(p["voltage_V"]) * 1e6) for p in pts if p["slip"] > 0]
+    v = lambda job: abs(b["jobs"][job]["out"]["uniform/open"]["voltage_V"]) * 1e6
+    return [(1.0, v("streaming")), (1e-3, v("slip1e-3")), (1e-4, v("slip1e-4"))]
 
 
 def fig2():

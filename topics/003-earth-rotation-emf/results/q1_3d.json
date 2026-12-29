@@ -1,0 +1,47 @@
+{
+ "field_V_per_m": 0.01593,
+ "cases": [
+  {
+   "mesh_mm": 6.0,
+   "unknowns": 70684,
+   "case": "uniform, along the axis",
+   "mean_shell_current_A": -6.940069109989266e-14,
+   "joule_heat_W": 1.7515172212377602e-16
+  },
+  {
+   "mesh_mm": 6.0,
+   "unknowns": 70684,
+   "case": "uniform, oblique",
+   "mean_shell_current_A": -5.034049978006628e-14,
+   "joule_heat_W": 1.8621188922288151e-16
+  },
+  {
+   "mesh_mm": 6.0,
+   "unknowns": 70684,
+   "case": "control: in the shell only",
+   "mean_shell_current_A": 4.496626046807726e-06,
+   "joule_heat_W": 2.1489068921176606e-08
+  },
+  {
+   "mesh_mm": 4.0,
+   "unknowns": 73266,
+   "case": "uniform, along the axis",
+   "mean_shell_current_A": -8.471269045067974e-16,
+   "joule_heat_W": 1.7507368669939819e-16
+  },
+  {
+   "mesh_mm": 4.0,
+   "unknowns": 73266,
+   "case": "uniform, oblique",
+   "mean_shell_current_A": 4.87803355848849e-16,
+   "joule_heat_W": 1.8617210856628888e-16
+  },
+  {
+   "mesh_mm": 4.0,
+   "unknowns": 73266,
+   "case": "control: in the shell only",
+   "mean_shell_current_A": 4.494770130959146e-06,
+   "joule_heat_W": 2.14802030788846e-08
+  }
+ ]
+}

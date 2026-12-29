@@ -1,0 +1,28 @@
+{
+ "checks": {
+  "static field, both routes within 0.1 %": true,
+  "streaming at low conductivity within 1 %": true,
+  "streaming at full conductivity, A against B within 1 %": true,
+  "floor below 0.14 uV": true,
+  "small slip within 1 %": true,
+  "half mesh and step below 0.05 uV": true
+ },
+ "device_largest_V": {
+  "route_A": 3.4711608587478798e-15,
+  "route_B": 1.2161056224535562e-11
+ },
+ "floor_solid_V": {
+  "route_A": 3.474064785846665e-15,
+  "route_B": 6.247315165186507e-15
+ },
+ "streaming_open_V": {
+  "route_A": -0.008596520301853275,
+  "route_B": -0.008596305603145064,
+  "closed_form_low_sigma": -0.008596520372644417
+ },
+ "streaming_short_A": {
+  "route_A": -1.256507451663472e-05,
+  "route_B": -1.2564758699434331e-05
+ },
+ "verdict": "claim refuted (the derivation, not the measurement)"
+}
