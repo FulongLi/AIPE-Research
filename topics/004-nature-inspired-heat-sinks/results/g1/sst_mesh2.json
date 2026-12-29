@@ -1,0 +1,19 @@
+{
+ "model": "sst",
+ "mesh_factor": 2.0,
+ "air_cells": 189160,
+ "metal_cells": 11504,
+ "iterations": 600,
+ "return_code": 0,
+ "seconds": 84.6304669380188,
+ "R_K_per_W": 1.1366024002449422,
+ "dp_Pa": 11.300509414388216,
+ "change_last_500_percent": [
+  0.016679886402068345,
+  0.26165654318026776
+ ],
+ "energy_balance": -0.00032980412157224137,
+ "source_simulated_R": 1.043,
+ "source_measured_R": 1.1264399999999999,
+ "source_simulated_dp_Pa": 11.2
+}
