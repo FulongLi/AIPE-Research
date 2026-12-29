@@ -76,6 +76,20 @@ The pack value replaces the AIPE database's 0.8 W/mK, which is marked engineerin
 
 About twenty catalogue and web searches found **no** optimised comparison of printed metal and ceramic paths in a transformer with their own loss counted, against a tuned baseline. That is not proof: the nearest papers are closed to us, and I know them by title or search summary only. They cover heat extractors embedded in magnetic parts with an optimum volume (10.1109/tpel.2008.2005367), heat pipes in transformers (10.1080/09398368.2009.11463713) and AlN plates in a 200 kW transformer (10.1109/ecce53617.2023.10362391). Neither AlN paths nor printed coolers are new. If a closed paper turns out to hold the comparison, this becomes a reproduction with field-null placement and branching as the new questions.
 
+## What this says about the tool
+
+Model against model, no measurement. Rise over 40 °C air of the winding means and of the hottest point, same losses (37.1 W), dry transformer with the tool's paths only (`results/gate1.json`). The tool: 61.0, 62.4 and 54.6 K, core 34.6 K.
+
+| Assumption removed, one after the other | P, S, P means, K | Hottest point, K |
+| --- | --- | --- |
+| none: the 3-D model with all four | 62.6, 63.9, 57.4 | 64.4 |
+| winding isothermal over its height | 62.9, 67.3, 57.2 | 76.8 |
+| outer primary cooled over the secondary's height, 37 instead of 26 mm | 71.7, 78.2, 69.8 | 87.7 |
+| wire isothermal along its length | 72.1, 78.7, 70.4 | 88.2 |
+| ferrite isothermal | 87.4, 91.6, 81.2 | 100.9 |
+
+The tool's network also leaves out paths that exist (winding to yoke and outer legs), so 101 K is not a prediction for the real part either.
+
 ## Checking, compute, risks
 
 I build. One checker in a fresh context gets claim, geometry and material table, not my code, and recomputes B* and the best structure with GetDP and its own finite-volume code.

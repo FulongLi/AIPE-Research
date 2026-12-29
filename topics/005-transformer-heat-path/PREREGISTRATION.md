@@ -248,3 +248,14 @@ with the commit of this file. Where these entries differ from the text above, th
     confirmed, instead of a third mesh.
 15. **Bobbin wall.** With the 1.3 mm plastic bobbin a sheet in the P/S gaps, with its films, never fits, which would close half of B*'s
     choices. The wall may therefore shrink to 0.5 mm (J) before anything else is shrunk, for every variant.
+
+**2026-12-29, fourth entry, during the first search stage and before any freeze.** Known at this point: best B1 in air, 81.8 °C. No other search
+result has been looked at. Points 16 and 17 were asked for by the planning session.
+
+16. **Resolved check of branching.** For each sink one 3-D heat run of frozen S2-n with every rib resolved along the turn, at least two cells
+    per rib, and one of its S2-0 on the same grid. The narrowest rib is 0.5 mm wide, which with the solid shares fixes the spacing. If D_b differs
+    from the homogenised value by more than 0.1 G, H2 is "undetermined" for that sink.
+17. **Cooling the centre leg.** The core plate of B* lies on the outer faces of both yokes and both outer legs, in both sinks. The leg itself has no free
+    face: its sides carry the winding, and the core has no gap in which a plate could sit. The conventional way to it is the bent sheet at
+    the inner null, which lies along the leg and is among B*'s choices.
+18. Levels are given in °C, differences in K, and D in kelvin whatever the verdict.
