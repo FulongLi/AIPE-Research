@@ -28,4 +28,4 @@ need = 17.3e-6 / L / 1.0                  # V/K for a transverse gradient of 1 K
 print(f"Nernst-type: needed {need*1e6:.0f} uV/K at {wall*1e6:.0f} uT in the wall; scaled to 0.4 T: {need*0.4/wall:.2f} V/K;"
       f" solid cylinder {2*B/wall:.2f} of the shell")
 for dT in (0.05, 0.1, 0.3):
-    print(f"uneven Seebeck coefficient: a {dT} K bump inside the rod needs a step of {17.3/dT:.0f} uV/K")
+    print(f"uneven Seebeck coefficient: halves at +-{dT} K need the middle to differ by {17.3/2/dT:.0f} uV/K")

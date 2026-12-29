@@ -44,9 +44,12 @@ with what the open data exclude and tests that can decide.
 3. **Eq. (25) may not follow from its own equation.** With the time derivative
    dropped, shell and leads see different v·B: about 14 mV against 4 mV over
    27.9 cm (est.), so a consistent closed loop should give millivolts, not
-   microvolts. Also, the published emf is an average of J/σ over the wall, but in
-   an open circuit the net current is zero, and so is that average. Both to be
-   computed.
+   microvolts. To be computed.
+   Also, the published emf is an average of J/σ over the wall. The paper does not
+   say for which circuit the average is meant; read for the open circuit in which
+   it was compared, it is zero by conservation of charge. We have not found this
+   objection in [2] or, on the planning session's reading, in [3] or [4]. Currents
+   may still circulate inside the wall, so their distribution is shown with the sum.
 4. **The prediction is not independent of the measurement.** Its conductivity
    (2.07 S/m) comes from the same voltage and current. With the approximate
    data-sheet value the paper quotes (5 S/m), eq. (25) gives about −54 µV (est.).
@@ -84,9 +87,10 @@ with what the open data exclude and tests that can decide.
      saturation near 0.4 T that is 0.17 V/K, which looks far too large. The
      solid cylinder would keep 0.63 of it, and 90° and 270° need not be zero (est.).
    - *Seebeck coefficient uneven along the shell:* with equal end temperatures
-     and a warmer or colder middle it gives an offset that reverses at 180° if the
-     unevenness is symmetric about the middle. A 0.1 K bump needs a step of about
-     170 µV/K (est.). The solid cylinder is another piece and need not show it.
+     it gives an offset that reverses at 180° only if the coefficient is uneven
+     *symmetrically* about the middle and one half of the shell is warmer, the
+     other colder (`design/symmetry.py`). At ±0.1 K the middle must differ by
+     about 90 µV/K (est.). The solid cylinder is another piece and need not show it.
 
 ## What counts as which outcome
 
@@ -120,7 +124,7 @@ state; full (v_m, v_g) plane.
   over time. The claim needs the last one to stay non-zero after many diffusion
   times.
 - Reported side by side: the authors' volume average, and voltage and current of
-  the closed circuit, open and shorted.
+  the meter circuit, open and shorted, and the map of axial current over the wall.
 - Each route also solves the shell at rest in a uniform applied field v × B.
 
 | | Route A | Route B |
@@ -182,7 +186,8 @@ the published size (length 30 cm, outer diameter 20 mm, bore 12 mm).
 | 1 | **Tilt.** Axis in the north-south vertical plane at +32.5°, 0°, −32.5° | −13.6, −11.5, −5.8 µV: one sign | 1 : 0 : −1 |
 | 2 | **Even temperature.** Shell in a stirred, non-conducting liquid bath in a plastic tank; then the gradient reversed on purpose | unchanged | vanishes, then changes sign |
 | 3 | **Thinner wall.** Same outer size, bore 16 mm, then 18 mm | −39, then −92 µV | shrinks to about 0.8, then 0.55 of its value |
-| 4 | **Length**, 30 and 20 cm of the same tube | in proportion to length | depends on the ends; to be computed |
+| 4 | **Seebeck scan.** Both ends at one temperature, a small heater collar (about 1 K) moved along the shell in steps | no change with collar position | maps the unevenness of point 7 |
+| 5 | **Length**, 30 and 20 cm of the same tube | in proportion to length | depends on the ends; to be computed |
 
 All values are for the published inputs (est.). In every run the ambient gradient
 is measured along and across the shell with separate sensors, and probe pairs are
@@ -191,9 +196,14 @@ reversed on purpose, so a small value at 0° cannot be blamed on the field angle
 Row 3 is the authors' own recommendation [4], and here the two explanations move
 in opposite directions. Its walls are 2 mm and 1 mm. We expect the first to be
 workable and the second to be fragile in sintered ferrite; that is judgement, and
-whether such tubes can be bought is not checked. The authors do not accept rings
+whether such tubes can be bought is not checked. The authors are sceptical of rings
 joined end to end [4]. The wall is varied on one tube by widening its
 bore, so that conductivity and Seebeck coefficient stay those of one batch.
+
+*Not a test of point 7:* turning only the shell end for end in the clips. The
+harmful, symmetric unevenness gives the same voltage after the swap, as the claim
+does. A swap reveals only the other kind, which does not reverse at 180° anyway.
+Row 4 sees both.
 
 *Not a deciding row:* the shell between charged plates, since both sides expect
 zero there. It remains a remark on point 2.
