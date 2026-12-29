@@ -23,12 +23,13 @@ def ev(t, b, tb, k, air_power=None, q=None):
 
 REF = ev(.0015, .003, .006, 209., q=.0128179)
 PF = REF.volumetric_flow * REF.pressure_drop_Pa
+PRINT = "wall>=0.8 gap>=1.2"
 CASES = [("optimised, k 209, wall>=1.0 gap>=2.0", 209., .001, .002, 1.),
-         ("optimised, k 209, wall>=0.5 gap>=1.0", 209., .0005, .001, 1.),
-         ("optimised, k 150, wall>=0.8 gap>=1.2", 150., .0008, .0012, 1.),
-         ("optimised, k 120, wall>=0.8 gap>=1.2", 120., .0008, .0012, 1.),
-         ("optimised, k 150, wall>=0.8 gap>=1.2, quarter air power", 150., .0008, .0012, .25),
-         ("optimised, perfect conductor, wall>=0.8 gap>=1.2", 1e6, .0008, .0012, 1.)]
+         ("optimised, k 209, wall>=0.5 gap>=1.0", 209., .0005, .001, 1.)]
+# printed AlSi10Mg as built, stress relieved, hardened: doi 10.1038/s41598-021-85047-2, table 2
+CASES += [(f"optimised, k {k}, {PRINT}", float(k), .0008, .0012, 1.) for k in (124, 168, 183)]
+CASES += [(f"optimised, k 168, {PRINT}, quarter air power", 168., .0008, .0012, .25),
+          (f"optimised, perfect conductor, {PRINT}", 1e6, .0008, .0012, 1.)]
 
 
 def run(c):

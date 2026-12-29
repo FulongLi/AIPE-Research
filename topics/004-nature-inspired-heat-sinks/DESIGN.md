@@ -16,13 +16,20 @@ straight and pin fins optimised with the same budget? The sources are discrete d
 | --- | --- |
 | AIPE reference plate fins, 209 W/mK | 0.209 |
 | Optimised plate fins, 209 W/mK, wall ≥ 0.5 mm, gap ≥ 1 mm | 0.158 |
-| Optimised plate fins, "printed": 150 W/mK, wall ≥ 0.8 mm, gap ≥ 1.2 mm | 0.181 |
+| Optimised plate fins, printed and stress-relieved: 168 W/mK [1], wall ≥ 0.8 mm, gap ≥ 1.2 mm | 0.173 |
+| The same as built, without heat treatment: 124 W/mK [1] | 0.195 |
 | Same limits, perfect conductor (no fin or spreading loss) | 0.101 |
 
 1. Optimising the plain fin alone gives 24 %, which a paper with a weak baseline would credit to its shape.
-2. Printing costs about 14 % (lower conductivity, thicker walls). A printed shape must earn that back first.
-3. Conduction accounts for about 0.08 of the 0.181 K/W, the air side for the rest.
-4. Case and pad (0.558 K/W per device) add 9.7 K to the sink's 12.6 K: a 10 % better sink lowers the junction by 1.3 K.
+2. Printing costs about 10 % (lower conductivity, thicker walls), or 23 % without heat treatment. A printed shape must
+   earn that back first.
+3. Conduction accounts for about 0.07 of the 0.173 K/W, the air side for the rest.
+4. Case and pad (0.558 K/W per device) add 9.7 K to the sink's 12.1 K: a 10 % better sink lowers the junction by 1.2 K.
+
+**The weak baseline is visible in print.** One simulation study ranks a lattice first, its temperature after 15 s
+about 28 % (in °C) below the best fins, but at equal air speed and 161 Pa against 50 Pa [2]. Another reports printed minimal-surface sinks ahead of
+pin fins in equal volume. It gives the lattices twice the surface, sets one fixed film coefficient in its simulation, and
+I found no pressure drop in its text [3].
 
 **Metric.** R = (mean temperature of the hottest footprint − inlet air) / total heat. Also reported: junction rise, and
 mass at equal R. Secondary condition: AIPE's generic fan curve instead of equal air power.
@@ -55,13 +62,18 @@ room for free shapes, but needs the surrounding air, radiation and long transien
 Left out: shark-skin riblets, which act on turbulent drag, while the optimised fins run at Re ≈ 700 (e); full 3-D
 topology optimisation, which would have to resolve sub-millimetre walls in every iteration on 4 cores.
 
-Assumed print limits (B1 and families): wall ≥ 0.8 mm, gap ≥ 1.2 mm, overhang ≤ 45° from vertical, no closed voids.
-Conductivity 150 W/mK, varied 110 to 180. **These are assumptions, not sourced values** (see Risks).
+The pin family includes elongated, staggered pins. That covers offset-strip fins, the conventional cousin of the gills.
+
+Conductivity of printed AlSi10Mg: 168 W/mK stress-relieved, varied from 124 (as built) to 183 (hardened) [1]; that paper
+derives it from electrical conductivity. **Assumed, not sourced:** wall ≥ 0.8 mm, gap ≥ 1.2 mm, overhang ≤ 45° from
+vertical, no closed voids.
 
 ## Method
 
 1. **Anchors.** OpenFOAM against closed forms for parallel plates (friction and both Nusselt limits, within 2 %), then
-   developing flow against AIPE's plate-fin correlation. A published measurement is still needed (see Risks).
+   developing flow against AIPE's plate-fin correlation. Measured anchor: air pressure drop of plain fins, 3.5 and 5.3 mm
+   pitch, within 10 % [4]. Its data exist only as plots, so I would read points off for the comparison and publish the
+   deviation, not the points. A measured resistance of a whole sink is still missing.
 2. **Reduced model** (Python/SciPy): the sink as an anisotropic porous block on a solid base, air and metal temperatures
    separate, all four footprints. Flow and heat-transfer closures come from OpenFOAM unit cells for *every* family,
    baselines included, so no family has a privileged model.
@@ -102,15 +114,15 @@ inconclusive. A check command on stored results runs in minutes.
 - **Unsteady flow.** The steady solver was still converging at 0.5 m/s inlet speed but stalled at 1.0 and 2.5 m/s
   (different meshes, stair-step walls); the baseline sees about 2.2 m/s (e). If the gyroid's time-dependent runs do not
   fit the time box, its verdict is inconclusive.
-- **Literature not read.** The session's network blocks the publisher and repository hosts. I saw only search summaries of
-  the studies in your brief and of printed AlSi10Mg data, so none is cited. Without access there is no measured anchor and
-  no sourced conductivity or roughness.
+- **Literature partly read.** [1] to [4] were opened; the figures were not examined. The printed-copper study in your
+  brief and the topology-optimisation comparisons sit on hosts still blocked, so they are not cited. Roughness of printed
+  channels is unsourced.
 - **Small effect.** 5 % of R is 0.6 K at 70 W, so the hardware test needs more heat.
 
 ## Hardware stage (sketch)
 
 Three pieces: best printed plate or pin fin, best nature-inspired sink, extruded B2, with STL files from the code. At 200 W
-in a duct, 5 % of R is about 1.8 K, against an assumed 0.2 K for matched thermocouples. First, and cheapest: the
+in a duct, 5 % of R is about 1.7 K, against an assumed 0.2 K for matched thermocouples. First, and cheapest: the
 conductivity of a printed coupon.
 
 ## Page: three figures
@@ -120,8 +132,18 @@ by cause. (3) Gain against printed conductivity and roughness, showing where it 
 
 ## Decisions I need from you
 
-1. **Hosts to allow** (owner's network setting): `utw10945.utweb.utexas.edu`, `link.springer.com`,
-   `backend.orbit.dtu.dk`, `par.nsf.gov`, `pmc.ncbi.nlm.nih.gov`. Or send me a measured plate-fin data set and a
-   conductivity source that you have opened.
+1. Is the pressure-drop anchor [4] enough beside closed forms, or do you know a measured, ducted plate-fin resistance? If
+   not, the claims will say "the simulation shows" and name no measured agreement on resistance.
 2. The 5 % and 15 % thresholds, and whether the headline is against B1 (my proposal, with B2 beside it) or B2.
 3. If compute runs short, I would drop the gyroid's time-dependent runs first. Agreed?
+
+## References (opened)
+
+1. Unravelling the multi-scale structure–property relationship of laser powder bed fusion processed and heat-treated
+   AlSi10Mg, *Scientific Reports*, 2021, 10.1038/s41598-021-85047-2 (table 2).
+2. Evaluation of Active Heat Sinks Design under Forced Convection—Effect of Geometric and Boundary Parameters,
+   *Materials*, 2021, 10.3390/ma14082041.
+3. Heat transfer performance of compact TPMS lattice heat sinks via metal additive manufacturing, *Progress in Additive
+   Manufacturing*, 2025, 10.1007/s40964-025-01366-0.
+4. Numerical and Experimental Study of Air-to-Air Plate Heat Exchangers with Plain and Offset Strip Fin Shapes,
+   *Energies*, 2020, 10.3390/en13215710.
