@@ -1,0 +1,3 @@
+# Timing probe only: gyroid strip, stair-step mesh. Run in an empty directory: timing_case.sh <cells per period> <inlet m/s> [seconds]
+export WM_PROJECT_DIR=/usr/share/openfoam OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
+rm -rf 0 processor* constant/polyMesh constant/*/polyMesh; python3 "$(dirname "$0")/timing_case.py" $1 $2 4; mv 0 0.keep_; blockMesh >l.bm 2>&1; cp zones constant/polyMesh/cellZones; splitMeshRegions -cellZones -overwrite > l.split 2>&1; tail -3 l.split; rm -rf 0; mv 0.keep_ 0; decomposePar -allRegions >l.dec 2>&1; tail -3 l.dec; time timeout ${3:-80} mpirun -np 4 chtMultiRegionSimpleFoam -parallel > log 2>&1; tail -25 log
