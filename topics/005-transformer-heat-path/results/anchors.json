@@ -1,0 +1,38 @@
+{
+ "plate in parallel field, 0.4 mm copper, W/m2": {
+  "closed_form": 1116.1164375534463,
+  "coarse": 1116.119689545011,
+  "fine": 1116.1166402675155,
+  "error": 1.8162448145453425e-07,
+  "change_on_halving": -2.7320344977432853e-06,
+  "tolerance": 0.02,
+  "passed": true
+ },
+ "Dowell, three 0.2 mm foils, resistance factor": {
+  "closed_form": 1.463050088453524,
+  "coarse": 1.4630506286141651,
+  "fine": 1.4630501221459544,
+  "error": 2.3028897455645847e-08,
+  "change_on_halving": -3.4617271660319915e-07,
+  "tolerance": 0.02,
+  "passed": true
+ },
+ "strip in transverse field at 1 kHz, W/m": {
+  "closed_form": 5.790167915305757e-05,
+  "coarse": 5.789824109660199e-05,
+  "fine": 5.789810963239909e-05,
+  "error": -6.164796445784493e-05,
+  "change_on_halving": -2.2706078873779845e-06,
+  "tolerance": 0.02,
+  "passed": true
+ },
+ "heated slab, layer and surface coefficient, K": {
+  "closed_form": 28.734929078014183,
+  "coarse": 28.734929078022184,
+  "fine": 28.734929078008662,
+  "error": -1.921796055626146e-13,
+  "change_on_halving": -4.705125178361413e-13,
+  "tolerance": 0.001,
+  "passed": true
+ }
+}

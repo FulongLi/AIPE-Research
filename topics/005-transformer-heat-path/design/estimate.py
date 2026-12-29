@@ -19,8 +19,11 @@ def plate_loss(h_peak, t, sigma, f):
     return h_peak ** 2 / (sigma * delta) * (np.sinh(x) - np.sin(x)) / (np.cosh(x) + np.cos(x))
 
 
-def network(kp, k_air=.03, k_bob=.3, k_ins=.12, k_side=None, fins=0., h=40.):
-    """Mid-build temperatures, degC, ambient 40; k_side: filling between winding and outer legs."""
+def network(kp, k_air=.03, k_bob=.3, k_ins=.12, k_side=None, fins=0., h=40., packed=False, plate=0., p=P):
+    """Hottest mid-build rise and floor, K, ambient 40 degC. k_side: filling between winding and
+    outer legs. packed: turns touching (the AIPE tool's heat path) instead of spread over the window.
+    plate: conductance of a 40 degC cold plate on the core, W/K."""
+    hp, hs = (.0261008, .0372701) if packed else (HGT, HGT)
     T = np.array([75., 100., 100., 95.])
     for _ in range(80):
         hr = .9 * 5.67e-8 * ((T + 273.15) ** 2 + 313.15 ** 2) * (T + 273.15 + 313.15)
@@ -28,20 +31,20 @@ def network(kp, k_air=.03, k_bob=.3, k_ins=.12, k_side=None, fins=0., h=40.):
 
         def link(i, j, g):
             G[i, i] += g; G[j, j] += g; G[i, j] -= g; G[j, i] -= g
-        link(0, 1, HGT / (.001305 / kp / per(.0016) + .0013 / k_bob / per(.00095) + .0003 / k_air / per(.00015)))
+        link(0, 1, hp / (.001305 / kp / per(.0016) + .0013 / k_bob / per(.00095) + .0003 / k_air / per(.00015)))
         for i in (0, 1):
             a, c = BUILD[i], BUILD[i + 1]
-            link(i + 1, i + 2, HGT * per(a[1]) / ((a[1] - a[0]) / 2 / kp + .0002 / k_ins + (c[1] - c[0]) / 2 / kp))
+            link(i + 1, i + 2, min(hp, hs) * per(a[1]) / ((a[1] - a[0]) / 2 / kp + .0002 / k_ins + (c[1] - c[0]) / 2 / kp))
         if k_side:
-            link(0, 3, 2 * .032 * HGT / (.0013 / kp + .00205 / k_side))
-        G[0, 0] += (h + hr[0]) * A_CORE
+            link(0, 3, 2 * .032 * hp / (.0013 / kp + .00205 / k_side))
+        G[0, 0] += (h + hr[0]) * A_CORE + plate
         G[3, 3] += (h + hr[3]) * (A_END + fins)
-        T = 40 + np.linalg.solve(G, P)
+        T = 40 + np.linalg.solve(G, p)
     # floor: every surface at one temperature, i.e. no internal resistance at all
     t = 80.
     for _ in range(80):
         hr = .9 * 5.67e-8 * ((t + 273.15) ** 2 + 313.15 ** 2) * (t + 273.15 + 313.15)
-        t = 40 + P.sum() / ((A_CORE + A_END + fins) * (h + hr))
+        t = 40 + p.sum() / ((A_CORE + A_END + fins) * (h + hr) + plate)
     return T.max() - 40, t - 40
 
 
@@ -53,6 +56,15 @@ if __name__ == "__main__":
                          ("potted, 1 W/mK, 200 cm2 fins", dict(k_air=1., k_ins=.3, k_side=1., fins=.02))):
             r, f = network(kp, **kw)
             print(f"  pack {kp:3.1f} W/mK  {name:30s} {r:5.1f}  floor {f:5.1f}  gap {r - f:5.1f}")
+    hot = np.array([21.152, 9.282 * .1263 / .2949, 6.619, 9.282 * .1686 / .2949])
+    print("Against the AIPE tool (62.4 K mid-build): "
+          f"spread turns, design losses {network(.8)[0]:.1f}; spread, losses at temperature {network(.8, p=hot)[0]:.1f}; "
+          f"packed turns, losses at temperature {network(.8, p=hot, packed=True)[0]:.1f}")
+    cp = 2000 * .0705 * .032
+    print(f"Cold plate on one yoke face, {cp:.1f} W/K, potted 1 W/mK; core taken as isothermal")
+    for kp in (.3, .8, 1.5):
+        r, f = network(kp, k_air=1., k_ins=.3, k_side=1., plate=cp)
+        print(f"  pack {kp:3.1f} W/mK  {r:5.1f}  floor {f:5.1f}  gap {r - f:5.1f}")
     H = 10 * 18.07 / HGT
     area = HGT * (.137 + .158)
     print(f"Peak field at a P/S interface, fundamental: {H:.0f} A/m; two sheets, {area * 1e4:.0f} cm2 together")
@@ -60,6 +72,7 @@ if __name__ == "__main__":
         for f in (1e5, 3e5):
             print(f"  {name}, {f / 1e3:.0f} kHz: " + ", ".join(
                 f"{t * 1e3:.1f} mm {plate_loss(H, t, s, f) * area:.2f} W (k t {k * t * 1e3:.0f} mW/K)" for t in (1e-4, 2e-4, 4e-4)))
+    print(f"Primary turns packed to 26.1 mm: field at the primary {10 * 18.07 / .0261:.0f} A/m, plate loss there x {(HGT / .0261) ** 2:.1f}")
     e0 = 8.854e-12
     for n, er, t in (("0.2 mm film, er 3.5", 3.5, 2e-4), ("0.7 mm alumina, er 9.8", 9.8, 7e-4)):
         print(f"  parallel-plate capacitance of both P/S interfaces, {n}: {e0 * er * area / t * 1e9:.2f} nF")
