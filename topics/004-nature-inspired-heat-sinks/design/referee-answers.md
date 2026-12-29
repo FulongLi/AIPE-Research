@@ -26,6 +26,19 @@
 - e. "5 % of R is 1.3 K at the junction": **corrected**. 5 % is 0.6 K at 70 W; 1.2 K belongs to 10 %. The page gets the right one.
 - f. Same care for mass: **accepted**, own verdict.
 
-## Topic 005 session
+## Topic 005 session (ten points on 64c9266; PREREGISTRATION.md carries the result)
 
-Not received when this was written.
+1. *Verification may not resolve the threshold.* **Accepted, order changed.** u is measured on the baseline as gate G2 after
+   the pre-registration but before any family is run; above 2 % the work stops. The limit is fixed in advance.
+2. *Show the bound first.* **Accepted.** Split and winnable share are reported. The threshold stays a flat 5 % of R, because a
+   share of a small winnable part could confirm an effect nobody would notice.
+3. *Baseline has less freedom.* **Accepted**, with zero branching levels as the control.
+4. *Too many chances to confirm.* **Accepted in part.** R is primary, the winner is frozen before its CFD, and the count of
+   twelve verdicts is published. Two baselines stay, by decision of the planning session.
+5. *Closures for developing flow.* **Accepted.** Length-dependent closures, channel model for gills, and gate G3 before the search.
+6. *Headline.* **Accepted.** Both side by side.
+7. *Wall limit.* **Accepted in part.** 1.0 mm nominal, 0.5 and 0.8 varied. One limit for all families: no source supports
+   different ones.
+8. *Bulk conductivity.* **Accepted.** Stated, same treatment for all.
+9. *Unsteady flow on both sides.* **Accepted.** One rule for all; pins get a time-dependent run if they fail it.
+10. *200 W is another operating point.* **Accepted.** Predictions are computed at 200 W.

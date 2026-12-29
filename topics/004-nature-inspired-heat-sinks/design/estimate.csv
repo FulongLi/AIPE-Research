@@ -9,5 +9,9 @@ case,fin_mm,gap_mm,base_mm,R_sink_K_per_W,R_convective,R_base_and_spreading,flow
 "printed, k 168, wall>=1.0 gap>=1.2, air power x 0.33",1.01,2.12,7.10,0.2222,0.1819,0.0403,6.66,17.9,0.119,592,530,0.1355
 "printed, k 168, wall>=1.0 gap>=1.2, air power x 3.00",1.01,1.42,7.41,0.1433,0.1036,0.0397,12.37,86.9,1.075,887,630,0.0730
 "perfect conductor, wall>=1.0 gap>=1.2",1.00,1.79,2.03,0.1067,0.1067,0.0000,9.98,35.9,0.358,721,483,0.0904
-"printed optimum, 0.15 mm lost per wall",1.30,1.50,7.31,0.1922,0.1523,0.0399,7.30,49.1,0.358,590,574,0.1236
-"printed optimum, 0.30 mm lost per wall",1.60,1.20,7.31,0.2255,0.1856,0.0399,5.43,66.0,0.358,438,574,0.1662
+"printed, k 168, 0.05 mm lost per wall, as drawn before",1.00,1.80,7.31,0.1805,0.1406,0.0399,8.60,41.7,0.358,693,,0.1050
+"printed, k 168, 0.05 mm lost per wall, optimised again",1.02,1.83,7.28,0.1806,0.1406,0.0399,8.86,40.4,0.358,734,,0.1019
+"printed, k 168, 0.30 mm lost per wall, as drawn before",1.00,1.80,7.31,0.2255,0.1856,0.0399,5.43,66.0,0.358,438,,0.1662
+"printed, k 168, 0.30 mm lost per wall, optimised again",1.00,2.38,6.76,0.1989,0.1581,0.0408,8.05,44.5,0.358,765,,0.1122
+"printed, k 168, 0.35 mm lost per wall, as drawn before",1.00,1.80,7.31,0.2438,0.2039,0.0399,4.82,74.3,0.358,388,,0.1871
+"printed, k 168, 0.35 mm lost per wall, optimised again",1.02,2.46,6.60,0.2027,0.1616,0.0411,7.89,45.4,0.358,773,,0.1144

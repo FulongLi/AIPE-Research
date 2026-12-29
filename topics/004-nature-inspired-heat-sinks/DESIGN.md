@@ -1,6 +1,6 @@
 # 004 Nature-inspired heat sinks: design note (step 1, third version, after the first referee round)
 
-Nothing here is a result. (e) marks planning estimates: `design/estimate.csv` (AIPE-Thermal-Design `8d3d846` correlations,
+**Superseded by `PREREGISTRATION.md`; kept as history.** Nothing here is a result. (e) marks planning estimates: `design/estimate.csv` (AIPE-Thermal-Design `8d3d846` correlations,
 one seed) and `design/gyroid_bound.csv` (two coarse flow runs). Answers to referees: `design/referee-answers.md`.
 
 ## Question

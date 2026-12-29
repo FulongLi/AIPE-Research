@@ -52,12 +52,22 @@ if __name__ == "__main__":
     for n, x, r in rows:
         w.writerow([n] + [f"{v*1e3:.2f}" for v in x] + [f"{r.r_total:.4f}", f"{r.r_convective:.4f}", f"{r.r_total-r.r_convective:.4f}",
                    f"{r.volumetric_flow*1e3:.2f}", f"{r.pressure_drop_Pa:.1f}", f"{r.volumetric_flow*r.pressure_drop_Pa:.3f}", f"{r.reynolds_dh:.0f}", f"{r.mass_kg*1e3:.0f}", f"{1/(1.10*1007*r.volumetric_flow):.4f}"])
-    # gap lost to printing: each gap of the printed optimum narrowed at equal air power; metal and base term unchanged
-    x, r0 = next((x, r) for n, x, r in rows if n == f"printed, k 168, {PRINT}")
-    base = r0.r_total - r0.r_convective
-    for loss in (.15e-3, .30e-3):  # m per wall
-        t, b, tb = x[0] + 2 * loss, x[1] - 2 * loss, x[2]
-        r = ev(t, b, tb, 168. * x[0] / t, PF)
-        w.writerow([f"printed optimum, {loss*1e3:.2f} mm lost per wall"] + [f"{v*1e3:.2f}" for v in (t, b, tb)] + [
-            f"{r.r_convective+base:.4f}", f"{r.r_convective:.4f}", f"{base:.4f}", f"{r.volumetric_flow*1e3:.2f}", f"{r.pressure_drop_Pa:.1f}",
-            f"{r.volumetric_flow*r.pressure_drop_Pa:.3f}", f"{r.reynolds_dh:.0f}", f"{r0.mass_kg*1e3:.0f}", f"{1/(1.10*1007*r.volumetric_flow):.4f}"])
+    # gap lost to printing, per wall: the printed optimum as drawn, and a new optimum that knows the loss.
+    # The lost gap is filled with matter that blocks air but carries no heat; mass is that of the drawn fins.
+    def lossy(x, loss):
+        r = ev(x[0] + 2 * loss, x[1] - 2 * loss, x[2], 168. * x[0] / (x[0] + 2 * loss), PF)
+        full = ev(*x, 168., PF)
+        return r, r.r_convective + full.r_total - full.r_convective
+    x0 = next(x for n, x, r in rows if n == f"printed, k 168, {PRINT}")
+    for loss in (.05e-3, .30e-3, .35e-3):
+        def cost(x):
+            try:
+                return lossy(x, loss)[1]
+            except ValueError:
+                return 9.
+        o = differential_evolution(cost, [(.001, .003), (.0012, .006), (.002, .012)], seed=1, maxiter=20, popsize=8, polish=False)
+        for name, x in (("as drawn before", x0), ("optimised again", o.x)):
+            r, R = lossy(x, loss)
+            w.writerow([f"printed, k 168, {loss*1e3:.2f} mm lost per wall, {name}"] + [f"{v*1e3:.2f}" for v in x] + [
+                f"{R:.4f}", f"{r.r_convective:.4f}", f"{R-r.r_convective:.4f}", f"{r.volumetric_flow*1e3:.2f}", f"{r.pressure_drop_Pa:.1f}",
+                f"{r.volumetric_flow*r.pressure_drop_Pa:.3f}", f"{r.reynolds_dh:.0f}", "", f"{1/(1.10*1007*r.volumetric_flow):.4f}"])
