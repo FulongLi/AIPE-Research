@@ -39,11 +39,11 @@ def main():
         return g.addPlaneSurface([g.addCurveLoop(l)])
 
     nl = max(2, round(4 / fac))
-    radii = [0.] + list(d0 + ts * np.linspace(0, 1, nl + 1)) + [.0044, .0083, .0112]
+    radii = [0.] + list(d0 + ts * np.linspace(0, 1, nl + 1)) + [.0044, .0083, .0112, .0125]
     radii = sorted(set(np.round(radii, 9)))
     tools = [(2, quarter(d)) for d in radii]
-    tools += [(2, g.addRectangle(OL, 0, 0, .03525 - OL, HY)), (2, g.addRectangle(0, HY, 0, SLIT, .014)),
-              (2, g.addRectangle(HX, 0, 0, .03525 - HX, HY))]
+    tools += [(2, g.addRectangle(OL, 0, 0, .03525 - OL, HY)), (2, g.addRectangle(0, HY, 0, SLIT, .0125)),
+              (2, g.addRectangle(HX, 0, 0, .03525 - HX, HY)), (2, g.addRectangle(0, HY, 0, HX, .0125))]
     box = [(2, g.addRectangle(0, 0, 0, R, R))]
     g.fragment(box, tools); g.synchronize()
     fine = []
@@ -61,6 +61,25 @@ def main():
         f.setNumber(b, k, v)
     f.setAsBackgroundMesh(b)
     gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 0)
+    # bands around the leg: structured quadrilaterals, since first-order edge elements on long thin
+    # triangles put false currents across the sheet
+    dd = lambda x, y: np.hypot(max(x - HX, 0), max(y - HY, 0)) if (x > HX - 1e-7 or y > HY - 1e-7) else -1.
+    for _, srf in gmsh.model.getEntities(2):
+        cur = gmsh.model.getBoundary([(2, srf)], oriented=False)
+        pts = {t for c in cur for _, t in gmsh.model.getBoundary([c], oriented=False)}
+        q = [gmsh.model.getValue(0, t, []) for t in pts]
+        ds = [dd(x, y) for x, y, _ in q]
+        if len(pts) != 4 or min(ds) < -.5 or max(ds) > .01251:
+            continue
+        for _, c in cur:
+            e = [dd(*gmsh.model.getValue(0, t, [])[:2]) for _, t in gmsh.model.getBoundary([(1, c)], oriented=False)]
+            if abs(e[0] - e[1]) > 1e-7:
+                w = abs(e[0] - e[1]); k = 1 if d0 - 1e-7 < min(e) and max(e) < d0 + ts + 1e-7 else max(1, round(w / .6e-3 / fac))
+            else:
+                k = max(1, round(gmsh.model.occ.getMass(1, c) / 1.6e-3 / fac))
+                if gmsh.model.getType(1, c) == "Circle": k = max(k, 6)
+            gmsh.model.mesh.setTransfiniteCurve(c, k + 1)
+        gmsh.model.mesh.setTransfiniteSurface(srf); gmsh.model.mesh.setRecombine(2, srf)
     zs = [(0, .012, 4), (.012, .018, 5), (.018, HS, 5), (HS, .0202, 3), (.0202, ZW, 2), (ZW, ZY, 3), (ZY, .055, 4)]
     n = [max(1, round(k / fac)) for *_, k in zs]
     base = gmsh.model.getEntities(2)
@@ -68,37 +87,45 @@ def main():
     gmsh.model.mesh.generate(2)
     tags, xyz, _ = gmsh.model.mesh.getNodes()
     idx = {t: i for i, t in enumerate(tags)}; P = xyz.reshape(-1, 3)[:, :2]
-    tri = np.array([idx[t] for _, s in base for t in gmsh.model.mesh.getElementsByType(2, s)[1]]).reshape(-1, 3)
-    used = np.unique(tri); new = -np.ones(len(P), int); new[used] = np.arange(len(used)); P = P[used]; tri = new[tri]
+    get = lambda ty, k: np.array([idx[t] for _, s in base for t in gmsh.model.mesh.getElementsByType(ty, s)[1]], int).reshape(-1, k)
+    faces = [get(2, 3), get(3, 4)]
+    used = np.unique(np.concatenate([q.ravel() for q in faces])); new = -np.ones(len(P), int); new[used] = np.arange(len(used))
+    P = P[used]; faces = [new[q] for q in faces]
     gmsh.finalize()
     z = np.unique(np.concatenate([np.linspace(lo, hi, k + 1) for (lo, hi, _), k in zip(zs, n)]).round(9))
     N, L = len(P), len(z)
-    c = P[tri].mean(1); d = np.where((c[:, 0] < HX) & (c[:, 1] < HY), -1., np.hypot(np.maximum(c[:, 0] - HX, 0), np.maximum(c[:, 1] - HY, 0)))
-    leg = d < 0; outer = (c[:, 0] > OL) & (c[:, 0] < .03525) & (c[:, 1] < HY); yoke = (c[:, 0] < .03525) & (c[:, 1] < HY)
-    sheet = (d > d0) & (d < d0 + ts) & (c[:, 0] > SLIT)
-    el = []
-    for k in range(L - 1):
-        zm = (z[k] + z[k + 1]) / 2
-        reg = np.full(len(tri), 1)
-        if zm < ZW: reg[leg | outer] = 2
-        elif zm < ZY: reg[yoke] = 2
-        if zm < HS:
-            part = np.where(c[:, 1] < HY, 3, np.where(c[:, 0] < HX, 5, 4)); reg[sheet] = part[sheet]
-        el += [(r, *(t + k * N + 1), *(t + (k + 1) * N + 1)) for r, t in zip(reg, tri)]
+    el, bt, sides = [], [], []
+    for tri, ty, tb in ((faces[0], 6, 2), (faces[1], 5, 3)):
+        c = P[tri].mean(1)
+        # distance from the nodes, not the centroid: on a coarse arc the centroid falls into the next layer
+        dn = np.hypot(np.maximum(P[tri][:, :, 0] - HX, 0), np.maximum(P[tri][:, :, 1] - HY, 0)).mean(1)
+        d = np.where((c[:, 0] < HX) & (c[:, 1] < HY), -1., dn)
+        leg = d < 0; outer = (c[:, 0] > OL) & (c[:, 0] < .03525) & (c[:, 1] < HY); yoke = (c[:, 0] < .03525) & (c[:, 1] < HY)
+        sheet = (d > d0) & (d < d0 + ts) & (c[:, 0] > SLIT)
+        assert ty == 5 or not sheet.any(), "sheet must be hexahedra"
+        for k in range(L - 1):
+            zm = (z[k] + z[k + 1]) / 2
+            reg = np.full(len(tri), 1)
+            if zm < ZW: reg[leg | outer] = 2
+            elif zm < ZY: reg[yoke] = 2
+            if zm < HS:
+                part = np.where(c[:, 1] < HY, 3, np.where(c[:, 0] < HX, 5, 4)); reg[sheet] = part[sheet]
+            el += [(ty, r, *(t + k * N + 1), *(t + (k + 1) * N + 1)) for r, t in zip(reg, tri)]
+        bt += [(tb, 10, *(t + (L - 1) * N + 1)) for t in tri]
+        m = tri.shape[1]; sides += [tri[:, [q, (q + 1) % m]] for q in range(m)]
     # Dirichlet faces: x = 0, y = 0 and the outer box
     be = []
-    edges = np.sort(np.vstack([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), 1)
+    edges = np.sort(np.vstack(sides), 1)
     u, cnt = np.unique(edges, axis=0, return_counts=True)
     for i, j in u[cnt == 1]:
-        be += [(10, i + k * N + 1, j + k * N + 1, j + (k + 1) * N + 1, i + (k + 1) * N + 1) for k in range(L - 1)]
-    bt = [(10, *(t + (L - 1) * N + 1)) for t in tri]
+        be += [(3, 10, i + k * N + 1, j + k * N + 1, j + (k + 1) * N + 1, i + (k + 1) * N + 1) for k in range(L - 1)]
     with open(out / "m.msh", "w") as h:
         h.write(f"$MeshFormat\n2.2 0 8\n$EndMeshFormat\n$Nodes\n{N * L}\n")
         for k in range(L):
             for i in range(N): h.write(f"{k * N + i + 1} {P[i, 0]:.10g} {P[i, 1]:.10g} {z[k]:.10g}\n")
         h.write(f"$EndNodes\n$Elements\n{len(el) + len(be) + len(bt)}\n"); q = 0
-        for ty, lst in ((6, el), (3, be), (2, bt)):
-            for r, *v in lst:
+        for lst in (el, be, bt):
+            for ty, r, *v in lst:
                 q += 1; h.write(f"{q} {ty} 2 {r} {r} {' '.join(map(str, v))}\n")
         h.write("$EndElements\n")
     dist = f"Hypot[(X[]>{HX})?X[]-{HX}:0,(Y[]>{HY})?Y[]-{HY}:0]"
@@ -112,7 +139,7 @@ Constraint {{ {{ Name a0; Case {{ {{ Region Sur; Value 0; }} }} }} }}
 FunctionSpace {{ {{ Name Ha; Type Form1; BasisFunction {{ {{ Name se; NameOfCoef ae; Function BF_Edge; Support Region[{{Dom,Sur}}]; Entity EdgesOf[All]; }} }}
  Constraint {{ {{ NameOfCoef ae; EntityType EdgesOf; NameOfConstraint a0; }} }} }} }}
 Jacobian {{ {{ Name V; Case {{ {{ Region Sur; Jacobian Sur; }} {{ Region All; Jacobian Vol; }} }} }} }}
-Integration {{ {{ Name I; Case {{ {{ Type Gauss; Case {{ {{ GeoElement Prism; NumberOfPoints 21; }} }} }} }} }} }}
+Integration {{ {{ Name I; Case {{ {{ Type Gauss; Case {{ {{ GeoElement Prism; NumberOfPoints 21; }} {{ GeoElement Hexahedron; NumberOfPoints 34; }} }} }} }} }} }}
 Formulation {{ {{ Name Mag; Type FemEquation; Quantity {{ {{ Name a; Type Local; NameOfSpace Ha; }} }}
  Equation {{ Galerkin {{ [nu[]*Dof{{d a}},{{d a}}]; In Dom; Jacobian V; Integration I; }}
   Galerkin {{ DtDof[sigma[]*Dof{{a}},{{a}}]; In Dom; Jacobian V; Integration I; }}
@@ -131,9 +158,9 @@ PostOperation {{ {{ Name O; NameOfPostProcessing P; Operation {{
     (out / "log.txt").write_text(r.stdout + r.stderr)
     # eighth to whole: factor 8; peak phasors: factor 1/2 -> 4. "en" is the mean energy, L = 4 en / I_peak^2
     v = {k: float((out / f"{k}.txt").read_text().split()[1]) for k in ("a", "b", "c", "air", "en")}
-    res = dict(prisms=len(el), layers_through_sheet=nl, thickness_mm=ts * 1e3, d_mm=d0 * 1e3, loss_straight_W=v["a"], loss_corner_W=v["b"], loss_end_W=v["c"],
+    res = dict(cells=len(el), layers_through_sheet=nl, thickness_mm=ts * 1e3, d_mm=d0 * 1e3, loss_straight_W=v["a"], loss_corner_W=v["b"], loss_end_W=v["c"],
                loss_sheet_W=v["a"] + v["b"] + v["c"], loss_regularisation_W=v["air"],
-               leakage_primary_uH=4 * v["en"] / 18.07 ** 2 * 1e6, mesh_s=round(t1 - t0, 1), solve_s=round(time.time() - t1, 1))
+               leakage_primary_uH=4 * v["en"] / 18.07 ** 2 * 1e6, sheet_cells=sum(e[1] in (3, 4, 5) for e in el), mesh_s=round(t1 - t0, 1), solve_s=round(time.time() - t1, 1))
     print(json.dumps(res)); (out / "res.json").write_text(json.dumps(res))
 
 

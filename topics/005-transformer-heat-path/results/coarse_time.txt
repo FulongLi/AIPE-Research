@@ -1,0 +1,7 @@
+bar 4 x 0.4 mm in axial field, W/m: series 4.2482 FE 4.2482 error -0.00% halving +0.00%
+bar 10 x 0.8 mm in axial field, W/m: series 20.8178 FE 20.8177 error -0.00% halving +0.01%
+heated anisotropic box, K: series 0.6110 FV 0.6113 error +0.06% halving -0.15%
+window section, sheets in the P/S gaps, W/m: [40.  40.7] closed form 42.41179999999999
+field, one section, four harmonics, 3927 unknowns: 0.40 s
+window section, sheet at the inner null, W/m: [0.068]
+heat, 37^3 = 50653 cells: 0.33 s
