@@ -174,4 +174,49 @@ reproduction; a converter whose magnetising or unbalanced field moves the nulls.
 
 ## Deviations
 
-None.
+**2026-12-29, before any variant was optimised or its temperature computed.** Requested by the planning session, whose message crossed
+with the commit of this file. Where these entries differ from the text above, they hold.
+
+1. **Interface layer: one range for all.** 0.15 mm nominal, band 0.05 to 0.40 mm (J), for printed parts, bent sheet and flat ceramic
+   alike. It replaces 0.20 mm for printed parts and 0.10 mm for the others, which put printing at a disadvantage without a
+   source. Each kind of part has its own layer, drawn independently. Shown both ways, without verdict: printed part closer (0.05 to
+   0.15 mm, the litz being wound on it) and looser (0.15 to 0.40 mm), the others unchanged. If H1 changes between the two, the
+   page says so beside the verdict.
+
+2. **Metal at the null under real currents.** "Costs almost nothing" is stated as a result only after 3-D runs of frozen S1 with flanges
+   and with primary and secondary current as separate phasors, so that phase shift and magnetising current are in. The core is
+   driven at 0.146 T. Harmonics 1, 3 and 5 are solved, the rest scaled from 2-D. Points: 10 kW, and the low-power point of topic 002
+   with the largest ratio of magnetising to load current. "Almost nothing" means at most 0.3 W in total, about 1 % of the transformer's
+   loss; otherwise the value is stated without the phrase.
+
+3. **Split of the gain,** per sink, as a chain that adds up exactly:
+
+   | Share | From | To |
+   | --- | --- | --- |
+   | better filling | B0 | B1 |
+   | placement with conventional parts | B1 | B* |
+   | **what only printing can do** | B* | S3 |
+   | more surface | S3 | S3 with fins |
+
+   The third share is D and carries the verdict. Because the order matters for surface, B* with fins is shown beside it; this replaces the
+   averaging over the order. Each share is given with its band from the paired draws.
+
+4. **Frequency sweep as a registered result,** "the model predicts", with a band from 100 of the paired draws. Sheet of 0.1, 0.4 and 1.0 mm
+   copper and 1.0 mm printed aluminium, once in both P/S gaps and once at the inner null, all else as in B1 with its best compound, 75 to
+   400 kHz, per sink. Reported for each of the eight cases: the highest frequency at which the hot spot is lower with the metal than
+   without; or "pays up to 400 kHz", or "does not pay at 75 kHz". This is added to step 7, not in its place.
+
+5. **Headlines, written beforehand.** x, y and the bands come from the results; the words do not change.
+
+   | Outcome | Air | Cold plate |
+   | --- | --- | --- |
+   | Confirmed gain | "In air a printed heat path lowers the model's hot spot by x K beyond the best conventional solution." | "On a cold plate a printed heat path lowers the model's hot spot by x K beyond the best conventional solution." |
+   | No gain | "In air, potting with bent sheet and flat ceramic does as well as a printed heat path." | "On a cold plate, potting with bent sheet and flat ceramic does as well as a printed heat path." |
+   | Inconclusive | "In air the calculation cannot tell a printed heat path from the best conventional solution." | "On a cold plate the calculation cannot tell a printed heat path from the best conventional solution." |
+   | Undetermined | "In air the answer depends on y, which nobody has measured for this part." | "On a cold plate the answer depends on y, which nobody has measured for this part." |
+   | Decided by the bound | "In air nothing placed inside this transformer can win more than x K." | "On a cold plate nothing placed inside this transformer can win more than x K." |
+
+   Branching, same rule per sink: "Branching wins x K over a plain slab of equal mass" / "A plain slab does as well as a branched one of equal
+   mass" / "The calculation cannot tell a branched path from a plain slab".
+
+   If "nobody has measured" cannot be supported by the search, it reads "for which we found no measurement".

@@ -21,7 +21,7 @@ E 70/33/32, N87, 20 : 10, litz 436 and 889 x 0.1 mm, P-S-P; core 19.1 W, copper 
 
 My network gave 55 K where the tool gives 62 K; this is explained. The tool's thermal network stacks the primary turns touching (26.1 mm high), I used the full 40.4 mm (6.3 K), and it takes losses at the actual temperature (1.3 K). With both changes I get its 62.4 K; with 40.4 mm in its thermal network too it would be 56.1 K. Its leakage and litz formulas use 40.4 mm, so the tool is inconsistent with itself. Nominal here: spread turns; packed turns are a sensitivity case (plate loss at the primary 2.4 times, e).
 
-**The tool's two copper-loss figures for the primary, 9.3 and 5.9 W, differ for the same reason.** The figure it uses takes the packed height in the proximity term, its reference value the full window. An independent strand formula gives 2.1 W of proximity loss for spread and 5.1 W for packed turns; the tool has 2.3 and 5.7 W. For spread turns I believe 5.9 W, so nominal copper loss is 12.0 W, not 15.9 W. The estimates above point 2 still use the tool's 15.9 W.
+**The tool's two copper-loss figures for the primary, 9.3 and 5.9 W, differ for the same reason.** The figure it uses takes the packed height in the proximity term, its reference value the full window. An independent strand formula gives 2.1 W of proximity loss for spread and 5.1 W for packed turns; the tool has 2.3 and 5.7 W. For spread turns I believe 5.9 W, so nominal copper loss is 12.0 W, not 15.9 W. The first figures under "What the estimates say" still use the tool's 15.9 W.
 
 ## Variants
 
