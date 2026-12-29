@@ -48,30 +48,50 @@ def network(kp, k_air=.03, k_bob=.3, k_ins=.12, k_side=None, fins=0., h=40., pac
     return T.max() - 40, t - 40
 
 
+def pack(fill, k_resin, k_cu=385.):
+    """Transverse conductivity of parallel round copper strands in a resin (Maxwell/Hashin-Shtrikman), W/mK."""
+    b = (k_cu - k_resin) / (k_cu + k_resin)
+    return k_resin * (1 + fill * b) / (1 - fill * b)
+
+
 if __name__ == "__main__":
+    print("Transverse pack conductivity, W/mK, closed form; fit of doi 10.3390/en16217295 at resin 0.2 in brackets")
+    for u in (.35, .4, .5, .6):
+        print(f"  copper fill {u:.2f}: resin 0.2 {pack(u, .2):.2f} ({1.796 - 7.126 * u + 9.468 * u * u:.2f}); "
+              f"air only {pack(u, .027):.2f}")
     print("Hottest mid-build rise and floor without internal resistance, K")
-    for kp in (.3, .8, 1.5):
+    for kp in (.35, pack(.4, .2), .9):
         for name, kw in (("dry", {}), ("potted, 1 W/mK", dict(k_air=1., k_ins=.3, k_side=1.)),
                          ("potted, 3 W/mK incl. bobbin", dict(k_air=3., k_bob=3., k_ins=3., k_side=3.)),
                          ("potted, 1 W/mK, 200 cm2 fins", dict(k_air=1., k_ins=.3, k_side=1., fins=.02))):
             r, f = network(kp, **kw)
-            print(f"  pack {kp:3.1f} W/mK  {name:30s} {r:5.1f}  floor {f:5.1f}  gap {r - f:5.1f}")
+            print(f"  pack {kp:4.2f} W/mK  {name:30s} {r:5.1f}  floor {f:5.1f}  gap {r - f:5.1f}")
     hot = np.array([21.152, 9.282 * .1263 / .2949, 6.619, 9.282 * .1686 / .2949])
     print("Against the AIPE tool (62.4 K mid-build): "
           f"spread turns, design losses {network(.8)[0]:.1f}; spread, losses at temperature {network(.8, p=hot)[0]:.1f}; "
           f"packed turns, losses at temperature {network(.8, p=hot, packed=True)[0]:.1f}")
     cp = 2000 * .0705 * .032
-    print(f"Cold plate on one yoke face, {cp:.1f} W/K, potted 1 W/mK; core taken as isothermal")
-    for kp in (.3, .8, 1.5):
-        r, f = network(kp, k_air=1., k_ins=.3, k_side=1., plate=cp)
-        print(f"  pack {kp:3.1f} W/mK  {r:5.1f}  floor {f:5.1f}  gap {r - f:5.1f}")
+    print(f"Cold plate on one yoke face, {cp:.1f} W/K, potted; core taken as isothermal")
+    for kp in (.35, pack(.4, .2), .9):
+        for kf in (1., 3.):
+            r, f = network(kp, k_air=kf, k_bob=.3 if kf < 2 else kf, k_ins=.3 if kf < 2 else kf, k_side=kf, plate=cp)
+            print(f"  pack {kp:4.2f} W/mK, filling {kf:.0f}  {r:5.1f}  floor {f:5.1f}  gap {r - f:5.1f}")
+    print("What is in play over potting at 3 W/mK, pack as it is, K: 'radial' = ideal filling, heat still crosses the other\n"
+          "windings; 'led out' = the faces of every winding section at the floor temperature")
+    for kp in (.35, pack(.4, .2), .9):
+        for name, pl in (("air", 0.), ("cold plate", cp)):
+            ideal = network(kp, k_air=1e4, k_bob=1e4, k_ins=1e4, k_side=1e4, plate=pl)[0]
+            best = network(kp, k_air=3., k_bob=3., k_ins=3., k_side=3., plate=pl)[0]
+            out = network(kp, plate=pl)[1] + 6.61 * .00373 / (8 * kp * .1474 * HGT)
+            print(f"  pack {kp:4.2f} W/mK, {name:10s}  potted {best:5.1f}  radial {ideal:5.1f} (in play {best - ideal:3.1f})"
+                  f"  led out {out:5.1f} (in play {best - out:3.1f})")
     H = 10 * 18.07 / HGT
     area = HGT * (.137 + .158)
     print(f"Peak field at a P/S interface, fundamental: {H:.0f} A/m; two sheets, {area * 1e4:.0f} cm2 together")
-    for name, s, k in (("copper, 100 degC", 4.4e7, 380), ("aluminium alloy", 2.0e7, 150)):
+    for name, s, k in (("copper, 100 degC", 4.4e7, 380), ("printed AlSi10Mg", 168 / (2.44e-8 * 293), 168)):
         for f in (1e5, 3e5):
             print(f"  {name}, {f / 1e3:.0f} kHz: " + ", ".join(
-                f"{t * 1e3:.1f} mm {plate_loss(H, t, s, f) * area:.2f} W (k t {k * t * 1e3:.0f} mW/K)" for t in (1e-4, 2e-4, 4e-4)))
+                f"{t * 1e3:.1f} mm {plate_loss(H, t, s, f) * area:.2f} W (k t {k * t * 1e3:.0f} mW/K)" for t in (1e-4, 2e-4, 4e-4, 8e-4)))
     print(f"Primary turns packed to 26.1 mm: field at the primary {10 * 18.07 / .0261:.0f} A/m, plate loss there x {(HGT / .0261) ** 2:.1f}")
     e0 = 8.854e-12
     for n, er, t in (("0.2 mm film, er 3.5", 3.5, 2e-4), ("0.7 mm alumina, er 9.8", 9.8, 7e-4)):
