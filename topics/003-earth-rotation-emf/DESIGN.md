@@ -16,7 +16,7 @@ A MnZn ferrite shell at rest in a laboratory is reported to give a steady
 The two are answered separately. A zero in Q1 does not identify the error in
 Q2, and no software result shows whether the effect exists.
 
-**What is not new.** That the emf is zero has been argued since 2018 [2] and
+**What is not new.** That the emf is zero has been argued since 2017 [2] and
 again in a 2026 comment, which the authors answered. A zero here is not our
 discovery. Ours are: one calculation that covers the device and a working
 generator, a statement of what the open data exclude, and the tilt test.
