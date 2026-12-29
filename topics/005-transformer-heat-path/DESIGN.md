@@ -1,6 +1,6 @@
 # 005 Heat path in a high-frequency transformer: design note
 
-Step 1, third version, after two referee rounds. Not a pre-registration. (e) marks planning estimates from `design/estimate.py`, a radial thermal network plus closed forms. Only the closed-form anchors have been run (`results/anchors.json`).
+Step 1, fourth version, after the referee reports of topics 003 and 004. Not a pre-registration. (e) marks planning estimates from `design/estimate.py`, a radial thermal network plus closed forms. Run so far: closed-form anchors (`results/anchors.json`) and method checks marked (c) from `checks/`, on generic shapes; no variant has been optimised or compared.
 
 ## Question
 
@@ -10,7 +10,8 @@ For the 10 kW, 800 V to 400 V, 100 kHz transformer AIPE already uses: **which pr
 
 1. **Potting takes most of the gain.** Winding rise in air: 57 K dry, 43 K with 3 W/mK potting; 37 K if all outer surfaces were at one temperature (e).
 2. **After potting, a better filling between the windings is worth only 0.5 to 1 K (e).** The heat still has to cross the other windings, and litz conducts about 0.5 W/mK. A structure must lead heat *out of* the gaps, to air or cold plate. Such a path has about 6 K to win in air and 9 K on a cold plate (e). This is what shape can do and filler cannot.
-3. **Metal must avoid the leakage field.** In both primary/secondary (P/S) gaps, 0.4 mm copper costs 13 W and 0.4 mm printed AlSi10Mg 9 W, against 35 W in total (e). In P-S-P the axial field vanishes inside the inner primary and outside the outer one. There metal should be cheap, except where the field turns: window ends and end turns.
+3. **Metal must avoid the leakage field.** In both primary/secondary (P/S) gaps, 0.4 mm copper costs 13 W and 0.4 mm printed AlSi10Mg 9 W, against 35 W in total (e). In P-S-P the axial field vanishes inside the inner primary and outside the outer one. A first 3-D run confirms it (c): a slit copper bobbin of 0.5 or 1.0 mm at the inner null loses about 0.01 W, a 0.8 mm shell at the outer one 0.02 W. The magnetising field is not in that run.
+4. **Litz is nearly isothermal along the wire** (about 150 W/mK along, 0.5 across): 0.2 K over half a core depth, about 1 K over a quarter turn (e). So a path may pick up the heat at the end turns, outside the window; where it sits along the turn becomes a parameter.
 
 **H1.** Metal at the field nulls plus ceramic in the P/S gaps beats the best conventional solution. That printed metal in the P/S gap is worse than none is nearly certain from point 3; it is a **check**, not a hypothesis.
 
@@ -18,7 +19,7 @@ For the 10 kW, 800 V to 400 V, 100 kHz transformer AIPE already uses: **which pr
 
 E 70/33/32, N87, 20 : 10, litz 436 and 889 x 0.1 mm, P-S-P; core 19.1 W, copper 15.9 W; air at 40 °C, 40 W/m²K. The tool's hot spot is the secondary, 103 °C.
 
-My network gave 55 K where the tool gives 62 K; this is explained. The tool's thermal network stacks the primary turns touching (26.1 mm high), I used the full 40.4 mm (6.3 K), and it takes losses at the actual temperature (1.3 K). With both changes I get its 62.4 K. Its leakage and litz formulas use 40.4 mm, so the tool is inconsistent with itself. Nominal here: spread turns; packed turns are a sensitivity case (plate loss at the primary 2.4 times, e).
+My network gave 55 K where the tool gives 62 K; this is explained. The tool's thermal network stacks the primary turns touching (26.1 mm high), I used the full 40.4 mm (6.3 K), and it takes losses at the actual temperature (1.3 K). With both changes I get its 62.4 K; with 40.4 mm in its thermal network too it would be 56.1 K. Its leakage and litz formulas use 40.4 mm, so the tool is inconsistent with itself. Nominal here: spread turns; packed turns are a sensitivity case (plate loss at the primary 2.4 times, e).
 
 ## Variants
 
@@ -32,19 +33,19 @@ My network gave 55 K where the tool gives 62 K; this is explained. The tool's th
 | S2-n | the same with 1 to 3 levels of branching, equal ceramic mass | what branching is worth |
 | S3 | S1 + S2, at most 8 parameters | H1 |
 
-- **Common to all:** potting, core, turns, current, envelope; 0.4 mm solid insulation and 8 mm along surfaces at 800 V (our assumption, no claim of conformity to a standard); slit holds one turn's voltage (40 V); P/S capacitance no higher than B0. Today's 0.2 mm film gives 1.9 nF, 0.7 mm alumina 1.5 nF (e).
+- **Common to all:** potting, core, turns, current, envelope; 0.4 mm solid insulation and 8 mm along surfaces at 800 V (our assumption, no claim of conformity to a standard); slit holds one turn's voltage (40 V) and is cut after printing or at least 1.2 mm wide, since printed channels can lose 0.5 to 0.7 mm (topic 004, 10.3390/app11094304, not opened by me); P/S capacitance no higher than B0; leakage may change by at most 1.75 µH, 5 % of the converter's 35 µH, which the external inductor can absorb. Today's 0.2 mm film gives 1.9 nF, 0.7 mm alumina 1.5 nF (e).
 - **Sink A, air:** 25 to 60 W/m²K. **Sink B, cold plate:** 40 °C, 2000 W/m²K under one yoke; every variant, baselines included, may also reach the plate from the end turns by potting or sheet. Sinks are never mixed.
-- **Better inside or more surface:** B* and S3 are also run with fins in the free corners of the envelope, and the gain is split into the two causes.
+- **Better inside or more surface:** B* and S3 are also run with fins in the free corners of the envelope, and the gain is split into the two causes. Without fins the wetted outer area is the same for all, and sink A's claim rests on those runs. With fins the result is given twice: film coefficient unchanged, and conductance growing only with the square root of area, because no air power is modelled.
 
 ## Method
 
 - **Loss:** 2-D harmonic finite elements, harmonics 1 to 7, in three sections: window, end turns, and horizontal with the axial field as unknown, which contains the slit and its edge. Litz as homogenised blocks.
-- **3-D first:** one harmonic GetDP run on a generic S1 *before* the optimisation, to bound what the 2-D sections miss through normal field components. If 2-D misses more than 30 % of the added loss, it is corrected or S1 is optimised in 3-D with fewer parameters.
-- **Heat:** 3-D conduction, one eighth (sink B: one quarter), iterated with the loss.
-- **Contact gaps by interface type,** fixed beforehand: potting, sheet, rigid printed part. The gap at which D falls to zero is a reported result.
-- **Anchors:** plate in parallel field, three-foil Dowell, strip in transverse field and heated slab agree within 0.01 %. Open: horizontal section, 3-D conduction. Halving the mesh must change added loss by less than 3 % and hot spot by less than 0.3 K.
-- **Search:** 300 evaluations, 10 seeds, same for all optimised variants; best value against evaluations is shown and must have levelled off for B* and S3.
-- **Frequency:** 50 to 500 kHz at fixed voltage, current, core and litz; core and litz loss recomputed at each. Reported: the frequency where metal equals no metal and equals ceramic, and the wall thickness at which it does.
+- **3-D check of the loss, method done (c):** GetDP, one eighth, about 40 s. A 0.4 mm sheet in the inner P/S gap gives 6.0 W against 5.7 W in closed form with three layers through the sheet; two layers give 4.1 W and are not enough. At the inner null the 2-D window section gives 0.004 W and 3-D 0.005 W for the straight part. Every finalist with metal is rerun this way, with flanges and the magnetising field. If 2-D misses more than 30 % of the loss *and* more than 0.2 W, 3-D is used in the search.
+- **Heat:** 3-D conduction with litz anisotropic along and across the wire, one eighth (sink B: one quarter), iterated with the loss.
+- **Contact gaps by interface type,** fixed beforehand, each with range and filler: potting, sheet, flat ceramic, printed part. The gap at which D falls to zero is a reported result.
+- **Anchors:** plate in parallel field, three-foil Dowell, strip in transverse field, heated slab and bar in an axial field (horizontal section) agree within 0.01 %; heated anisotropic box within 0.06 %. Halving the mesh must change added loss by less than 3 % and hot spot by less than 0.3 K.
+- **Search:** 300 evaluations, 10 seeds, same for all optimised variants; best value against evaluations is shown and must have levelled off; if not, all variants get the same extension.
+- **Frequency:** 50 to 500 kHz at fixed voltage, current, core and litz; core and litz loss recomputed at each. Reported: the frequency where metal equals no metal and equals ceramic, and the wall thickness at which it does. Also: how far off the null, and how thick, metal may be before it stops paying.
 - **Tools:** scikit-fem 13.0.0, Gmsh 5.0.0, SciPy 1.18.1, GetDP 3.2.0.
 
 ## Outcomes, per sink
@@ -63,11 +64,11 @@ D is also given at low, nominal and high pack conductivity separately, always be
 | --- | --- | --- |
 | Printed AlN | 168 and 182 W/mK; wall down to about 0.1 mm | [1], [2] |
 | Printed alumina (filament process) | 21.5 W/mK | [3] |
-| Printed AlSi10Mg | 168 W/mK stress-relieved, 124 as built, from electrical conductivity | [4], shared with topic 004 |
+| Printed AlSi10Mg | 168 W/mK stress-relieved, 124 as built; 23.5 and 17.4 MS/m | [4], shared with topic 004, which read its table 2 |
 | Printed copper | 80 % IACS as built, 87 % heat-treated; walls below 0.3 mm unreliable | [5] |
 | Litz in resin | closed form for round strands, 0.47 W/mK at 40 % copper and 0.2 W/mK resin; the fit in [6] gives 0.46 | [6] |
 
-The pack value replaces the AIPE database's 0.8 W/mK, which is marked engineering judgement. Filled potting probably does not enter the strands, so the pack keeps its own resin; without any resin the pack would fall to about 0.06 W/mK (e). **Unsourced, therefore not ready for pre-registration:** AlSi10Mg wall limit (0.8 mm, topic 004's assumption), electrical conductivity of AlSi10Mg (back-calculated), lithographic alumina, contact gaps, permittivities, values at 100 °C.
+The pack value replaces the AIPE database's 0.8 W/mK, which is marked engineering judgement. Filled potting probably does not enter the strands, so the pack keeps its own resin; without any resin the pack would fall to about 0.06 W/mK (e). **Unsourced, therefore not ready for pre-registration:** AlSi10Mg wall limit (0.8 mm, topic 004's assumption), lithographic alumina, contact gaps, permittivities, values at 100 °C.
 
 ## Novelty
 
@@ -77,9 +78,9 @@ About twenty catalogue and web searches found **no** optimised comparison of pri
 
 I build. One checker in a fresh context gets claim, geometry and material table, not my code, and recomputes B* and the best structure with GetDP and its own finite-volume code.
 
-Search: B1, B*, S1, S2-0, S2-n, S3 on two sinks, and B*, S3 with fins, 16 cases x 10 seeds x 300 = 48,000 evaluations, about 10 h on 4 cores **if** a coarse one takes 3 s (not yet timed). Time box: 4 million tokens, report at 2. Close as inconclusive if anchors fail after two repairs.
+Search: B1, B*, S1, S2-0, S2-n, S3 on two sinks, and B*, S3 with fins, 16 cases x 10 seeds x 300 = 48,000 evaluations. Parts timed (c): field, four harmonics, 1.1 s per section; heat, 51,000 cells, 1.2 s. That suggests about 5.5 s with metal and 2.4 s without, so **about 14 h on 4 cores**, just inside the 15 h allowed. The assembled model is not timed. If it is slower, seeds go from 10 to 5 first, equally for all; variants and the baseline's share stay. Time box: 4 million tokens, report at 2. Close as inconclusive if anchors fail after two repairs.
 
-Risks: contact gaps decide the result; 3-D loss at the end turns; ceramic cracking is not modelled.
+Risks: contact gaps decide the result; loss at flanges near the window ends; a printed slit that closes; ceramic cracking is not modelled.
 
 ## Hardware and figures
 
