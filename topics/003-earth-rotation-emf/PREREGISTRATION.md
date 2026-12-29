@@ -205,4 +205,52 @@ rotation). Time box 4 million tokens, report at 2.
 
 ## Deviations
 
-None.
+- **2026-12-29, route A.** Across the wall the series uses Legendre polynomials
+  instead of Bessel functions, because the transient with a moving far field is
+  then one matrix problem. Bore and outside remain exact harmonic series. Bessel
+  functions serve as a separate check of the decay rates. Written after the
+  controls and before the device was run.
+- **2026-12-29, addition.** The comparison of eq. (25) with its own equation is
+  also made at other permeabilities with the Reynolds number kept. Added after
+  the first run of route A. It carries no verdict on the device.
+- **2026-12-29, additions after review.** Written before the data were opened and
+  before the mill was run, but **after the first run of route A, which gave zero
+  for the device**. Route B was not finished.
+  - *If the refitted reversing part differs from 17.3 µV by more than its own 95 %
+    interval,* the mill is run for both values and both are shown.
+  - *The claim in the mill.* Eq. (25) passes at about 9 f0. The mill asks whether a
+    mechanism fits the published pattern; the claim was made for that pattern and
+    its conductivity was taken from the signal. Passing says nothing about whether
+    the claim is possible. That is Q1.
+  - *A further Q1 outcome:* **non-zero, but not eq. (25)**, if both routes agree on a
+    converged emf above 0.14 µV that lies outside 50 to 150 % of eq. (25) or has the
+    other sign. It would refute eq. (25) and leave an effect. Until now such a value
+    fell under "inconclusive".
+  - *A control near the threshold:* geometry and material slipping by 10⁻³, 10⁻⁴ and
+    10⁻⁵ of v; the voltage must be that share of the 8.60 mV within 1 %, so that a
+    signal below 0.14 µV is shown to be visible.
+  - *Known and unknown tests.* C1 to C5 use published values we already know. Passing
+    or failing them is an account of the publication, not a prediction. Only C6 and
+    the refit use something not yet seen. The page says so.
+  - *Whole plane.* Beside the fractions, the page shows the needed offset as a line in
+    the plane of coupling share and following fraction.
+  - *Leave one out.* The refit also gives the range of each offset when any one bin is
+    left out, and its shift for a shared temperature error of 0.0065 K. No
+    significance is quoted.
+- **2026-12-29, the four conclusions,** worded before Q2 is run:
+  1. *Q1 zero, no mechanism sufficient:* "The published voltage is unexplained:
+     standard theory gives none, and none of the errors we could think of reproduces
+     the pattern within the ranges we judged plausible."
+  2. *Q1 zero, a mechanism sufficient:* "Standard theory gives no voltage, and [the
+     mechanism] can reproduce the published pattern within the ranges we judged
+     plausible. Whether it did is open; only a measurement can tell."
+  3. *Q1 supports the claim, no mechanism sufficient:* "Standard theory gives a
+     voltage of the published size, and none of the errors we could think of
+     reproduces the pattern. The published reading stands and needs an independent
+     repetition."
+  4. *Q1 supports the claim, a mechanism sufficient:* "Standard theory gives a voltage
+     of the published size, but [the mechanism] can reproduce the pattern as well.
+     The published measurement does not separate the two."
+
+  "Possible" mechanisms are named after the sentence with what they need. If Q1 is
+  inconclusive, or non-zero but not eq. (25), the first half of the sentence says so.
