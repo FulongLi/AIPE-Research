@@ -100,6 +100,23 @@ def thermal(d, on, wall, coupling, modes, rng, n, width=1.0):
     return s, off * S0, np.sqrt((each ** 2).mean((-1, -2))) * S0, ok
 
 
+def spot_offset(d, centre, even, odd, wall, modes=24):
+    """Offset in uV from an uneven Seebeck coefficient and a Gaussian spot in the air, steady state.
+    The part of the voltage that follows the end-to-end difference is on the line and drops out."""
+    z = np.linspace(-L / 2, L / 2, 151)
+    dz = z[1] - z[0]; w = np.full(151, dz); w[[0, -1]] /= 2
+    k = np.arange(modes)
+    phi = np.cos(k * np.pi * (z[:, None] / L + .5))
+    dphi = -(k * np.pi / L) * np.sin(k * np.pi * (z[:, None] / L + .5))
+    A = np.pi * b * b * (1 - 0.61 ** 2 if wall else 1)
+    air = d["spot_K"][:, None] * np.exp(-((z - centre[:, None]) / d["spot_width_m"][:, None]) ** 2 / 2)
+    c = (air * w) @ phi * np.where(k == 0, 1, 2) / L
+    lam = d["surface_W"] * 2 * np.pi * b / A
+    c = c * (lam[:, None] / (lam[:, None] + d["conductivity"][:, None] * (k * np.pi / L) ** 2))
+    in_clips = w * (abs(z) <= LC / 2)
+    return S0 * ((c @ ((in_clips * np.cos(2 * np.pi * z / L)) @ dphi)) * even + (c @ ((in_clips * np.sin(np.pi * z / L)) @ dphi)) * odd)
+
+
 def meets(shell, solid, drop=None):
     (s1, o1, sp1, k1), (s2, o2, sp2, k2) = shell, solid
     rev = lambda o: (o[:, 2] - o[:, 0]) / 2
@@ -175,6 +192,17 @@ def chunk(job):
             out.append(piece(v[:, None] * rev, S[i]))
     elif name == "M11 pick-up":
         out = [piece(np.stack([rng.permutation(d["pickup_uV"]) for _ in range(4)], -1), S[i]) for i in (0, 1)]
+    elif name == "M12 uneven Seebeck, spot":
+        # steady spot fixed in the room; drawn after the common ranges, so other mechanisms keep their draws
+        d["spot_K"], d["spot_centre_m"] = rng.uniform(-.3 * width, .3 * width, n), rng.uniform(-L / 2, L / 2, n)
+        d["spot_width_m"] = rng.uniform(max(.01, .065 - .035 * width), .065 + .035 * width, n)
+        out = []
+        for i, wall in enumerate((True, False)):
+            e, o = [d[k] if wall else rng.permutation(d[k]) for k in ("uneven_even", "uneven_odd")]
+            off = np.zeros((n, 4))
+            off[:, 0] = spot_offset(d, d["spot_centre_m"], e, o, wall)
+            off[:, 2] = spot_offset(d, -d["spot_centre_m"], e, o, wall)
+            out.append(piece(off, S[i]))
     hit = meets(*out)
     keep = THERMAL.get(name, ()) + (("clip_share_other_end",) if "clip" in name or "draught" in name else ())
     keep += ("vertical_K_per_m", "radiation_share", "surface_W", "conductivity", "scan_hours", "north_K_per_m") if name in THERMAL else ()
@@ -185,12 +213,12 @@ def chunk(job):
 
 
 NAMES = ["reference", "eq. (25)", "eq. (25), 5 S/m", *THERMAL, "M5 fixed offsets", "M6 positions", "M7 Seebeck of field",
-         "M8 Nernst", "M10 flux change", "M11 pick-up"]
+         "M8 Nernst", "M10 flux change", "M11 pick-up", "M12 uneven Seebeck, spot"]
 
 
-def main(draws=NDRAW, modes=12):
+def main(draws=NDRAW, modes=12, names=NAMES):
     jobs, res = [], {}
-    for name in NAMES:
+    for name in names:
         for width in (1.0, .5, 2.0):
             for free in ((False, True) if name in THERMAL else (False,)):
                 jobs += [(name, width, free, i, modes, CHUNK) for i in range(draws // CHUNK)]
@@ -212,7 +240,7 @@ def main(draws=NDRAW, modes=12):
     f0 = {s: {w: res["reference", w, False][s]["all"] / res["reference", w, False]["draws"] for w in (1.0,)} for s in "AB"}
     word = lambda q: "sufficient" if q >= .3 else "possible" if q >= .01 else "excluded"
     out = {"f0": {s: f0[s][1.0] for s in "AB"}, "draws": draws, "scatter_uV": SCATTER, "mechanisms": {}}
-    for name in NAMES[1:]:
+    for name in names[1:]:
         e = {}
         for s in "AB":
             q = {f"width {w}, coupling {'free' if fr else 'equal'}": r[s]["all"] / r["draws"] / f0[s][1.0]
@@ -230,7 +258,14 @@ def main(draws=NDRAW, modes=12):
 
 if __name__ == "__main__":
     n = int(sys.argv[1]) if len(sys.argv) > 1 else NDRAW
-    R = main(n)
+    if len(sys.argv) > 2:                    # one mechanism into the stored table; same draws as in a full run
+        R = main(n, names=["reference", *[q for q in NAMES if q.startswith(sys.argv[2] + " ")]])
+        path = ROOT / "results" / "q2_mill.json"
+        if n == NDRAW and path.exists():
+            old = json.loads(path.read_text()); assert old["f0"] == R["f0"]
+            old["mechanisms"].update(R["mechanisms"]); R = old
+    else:
+        R = main(n)
     if n == NDRAW:
         (ROOT / "results" / "q2_mill.json").write_text(json.dumps(R, indent=1) + "\n")
     print("f0", R["f0"])

@@ -65,3 +65,13 @@ def test_refit_recovers_a_line():
     g = [np.stack([x, 400 * x + a, np.full(20, 2.0)], -1) for a in (-17, 0, 17)]
     s, o, _ = fit(g)
     assert abs(s - 400) < 1e-3 and np.allclose(o, [-17, 0, 17], atol=1e-3)
+
+
+def test_spot_symmetry():
+    """An even profile reverses at 180 deg, an odd one does not; a uniform coefficient gives nothing."""
+    one = lambda v: np.array([v])
+    d = {"spot_K": one(.3), "spot_width_m": one(.05), "surface_W": one(8.0), "conductivity": one(4.0)}
+    f = lambda c, e, o: mill.spot_offset(d, one(c), one(e), one(o), True)[0]
+    assert abs(f(.07, .1, 0) + f(-.07, .1, 0)) < 1e-9 and abs(f(.07, .1, 0)) > .1
+    assert abs(f(.07, 0, .1) - f(-.07, 0, .1)) < 1e-9
+    assert f(.07, 0, 0) == 0

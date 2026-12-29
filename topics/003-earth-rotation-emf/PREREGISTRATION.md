@@ -288,3 +288,14 @@ rotation). Time box 4 million tokens, report at 2.
   - *Thermal ranges stay J.* A search summary names 3.5 to 4.3 W/mK and about
     1050 J/kgK for MnZn ferrite, inside the ranges, but the pages could not be opened
     from here, so they are not cited.
+- **2026-12-29, two additions while the full mill was running;** a trial with 10,000
+  draws had been seen, no output of the full run.
+  - *Longer blocks.* Neighbouring residuals are correlated at 0.6 to 0.8, so the block
+    bootstrap is repeated with blocks of six and nine bins. The widest interval of
+    all is quoted.
+  - *M12, uneven Seebeck coefficient with a local warm or cold spot.* The thermal
+    model of M9 has only surroundings that vary linearly along the shell. M12 adds a
+    spot fixed in the room: Gaussian, ±0.3 K in the air (J), centre anywhere along the
+    shell at 0°, width 3 to 10 cm (J), steady; it is met mirrored at 180° and not at
+    all at 90° and 270°. Unevenness as in M9, drawn separately for each piece. It is
+    judged like the others.
