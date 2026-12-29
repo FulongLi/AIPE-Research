@@ -1,0 +1,65 @@
+"""Planning estimates for DESIGN.md. Not results: a four-node thermal network and
+closed-form plate losses, standard library plus numpy, about one second.
+Transformer: AIPE-Workflows df09ed6, examples/dab-10kw/results-linux/tasks/
+magnetics-transformer-design (E 70/33/32, N87, 20:10, P-S-P litz)."""
+import numpy as np
+
+MU0 = 4e-7 * np.pi
+HGT = 0.0404                                       # winding height, m
+BUILD = [(.0016, .00421), (.00441, .00814), (.00834, .01095)]  # P, S, P from the leg, m
+P = np.array([19.1, 9.29 * .1263 / .2949, 6.61, 9.29 * .1686 / .2949])  # core, P, S, P in W
+A_CORE, A_END = .01585, .00423                     # exposed areas, m2 (published design)
+per = lambda d: 2 * .022 + 2 * .032 + 2 * np.pi * d
+
+
+def plate_loss(h_peak, t, sigma, f):
+    """Eddy loss per face area of a plate in a parallel field, equal on both faces, W/m2."""
+    delta = (np.pi * f * MU0 * sigma) ** -.5
+    x = t / delta
+    return h_peak ** 2 / (sigma * delta) * (np.sinh(x) - np.sin(x)) / (np.cosh(x) + np.cos(x))
+
+
+def network(kp, k_air=.03, k_bob=.3, k_ins=.12, k_side=None, fins=0., h=40.):
+    """Mid-build temperatures, degC, ambient 40; k_side: filling between winding and outer legs."""
+    T = np.array([75., 100., 100., 95.])
+    for _ in range(80):
+        hr = .9 * 5.67e-8 * ((T + 273.15) ** 2 + 313.15 ** 2) * (T + 273.15 + 313.15)
+        G = np.zeros((4, 4))
+
+        def link(i, j, g):
+            G[i, i] += g; G[j, j] += g; G[i, j] -= g; G[j, i] -= g
+        link(0, 1, HGT / (.001305 / kp / per(.0016) + .0013 / k_bob / per(.00095) + .0003 / k_air / per(.00015)))
+        for i in (0, 1):
+            a, c = BUILD[i], BUILD[i + 1]
+            link(i + 1, i + 2, HGT * per(a[1]) / ((a[1] - a[0]) / 2 / kp + .0002 / k_ins + (c[1] - c[0]) / 2 / kp))
+        if k_side:
+            link(0, 3, 2 * .032 * HGT / (.0013 / kp + .00205 / k_side))
+        G[0, 0] += (h + hr[0]) * A_CORE
+        G[3, 3] += (h + hr[3]) * (A_END + fins)
+        T = 40 + np.linalg.solve(G, P)
+    # floor: every surface at one temperature, i.e. no internal resistance at all
+    t = 80.
+    for _ in range(80):
+        hr = .9 * 5.67e-8 * ((t + 273.15) ** 2 + 313.15 ** 2) * (t + 273.15 + 313.15)
+        t = 40 + P.sum() / ((A_CORE + A_END + fins) * (h + hr))
+    return T.max() - 40, t - 40
+
+
+if __name__ == "__main__":
+    print("Hottest mid-build rise and floor without internal resistance, K")
+    for kp in (.3, .8, 1.5):
+        for name, kw in (("dry", {}), ("potted, 1 W/mK", dict(k_air=1., k_ins=.3, k_side=1.)),
+                         ("potted, 3 W/mK incl. bobbin", dict(k_air=3., k_bob=3., k_ins=3., k_side=3.)),
+                         ("potted, 1 W/mK, 200 cm2 fins", dict(k_air=1., k_ins=.3, k_side=1., fins=.02))):
+            r, f = network(kp, **kw)
+            print(f"  pack {kp:3.1f} W/mK  {name:30s} {r:5.1f}  floor {f:5.1f}  gap {r - f:5.1f}")
+    H = 10 * 18.07 / HGT
+    area = HGT * (.137 + .158)
+    print(f"Peak field at a P/S interface, fundamental: {H:.0f} A/m; two sheets, {area * 1e4:.0f} cm2 together")
+    for name, s, k in (("copper, 100 degC", 4.4e7, 380), ("aluminium alloy", 2.0e7, 150)):
+        for f in (1e5, 3e5):
+            print(f"  {name}, {f / 1e3:.0f} kHz: " + ", ".join(
+                f"{t * 1e3:.1f} mm {plate_loss(H, t, s, f) * area:.2f} W (k t {k * t * 1e3:.0f} mW/K)" for t in (1e-4, 2e-4, 4e-4)))
+    e0 = 8.854e-12
+    for n, er, t in (("0.2 mm film, er 3.5", 3.5, 2e-4), ("0.7 mm alumina, er 9.8", 9.8, 7e-4)):
+        print(f"  parallel-plate capacitance of both P/S interfaces, {n}: {e0 * er * area / t * 1e9:.2f} nF")
