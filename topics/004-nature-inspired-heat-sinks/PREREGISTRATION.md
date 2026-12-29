@@ -168,7 +168,8 @@ Before them, a printed coupon for conductivity and clear gap, since these two de
 ## References (opened; figures not examined)
 
 1. Explicit formulas for forced convection in a shrouded longitudinal-fin heat sink with clearance, arXiv 2412.09288. It
-   quotes the range 1/60 (bonding) to 1/6 (die casting) from a handbook that was not opened.
+   quotes the range 1/60 (bonding) to 1/6 (die casting) from an article on the manufacturability of ducted forced-air heat
+   sinks (*Electronics Cooling*, 2007) that was not opened.
 2. Characterization of Geometry and Surface Texture of AlSi10Mg Laser Powder Bed Fusion Channels Using X-ray Computed
    Tomography, *Applied Sciences*, 2021, 10.3390/app11094304.
 3. Unravelling the multi-scale structure–property relationship of laser powder bed fusion processed and heat-treated
