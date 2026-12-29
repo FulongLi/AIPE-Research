@@ -1,6 +1,6 @@
 # Design note: 003 Voltage from Earth's rotation through its own field
 
-Step 1, third version, for criticism. Not a pre-registration. Numbers marked (est.) are
+Step 1, fourth version, after the report from topic 005. Not a pre-registration. Numbers marked (est.) are
 planning estimates, most from `design/estimate.py`; none may be quoted as a result.
 
 ## Question
@@ -33,10 +33,11 @@ with what the open data exclude and tests that can decide.
    device has v_g = v_m; the steady equation of [1] is that of v_g = 0, material
    streaming through a fixed shape, which is a real generator. One solver covers
    both, so the second case is the positive control.
-2. **We expect zero for Q1, and say so.** At rest with the device, steady fields
+2. **We expect zero for Q1, and say so.** It is a proof with a numerical illustration. At rest with the device, steady fields
    give curl E' = 0, and a closed ohmic circuit then carries no current, for any
-   permeability. The calculation tests this argument and must be able to
-   contradict it. The same argument makes the device in Earth's motion and the
+   permeability. The calculation can test the codes, whether the
+   transient really settles to that state, and point 3; it cannot overturn
+   Maxwell's equations, only show what follows from them. The same argument makes the device in Earth's motion and the
    device at rest in an applied uniform field E' = v × B one and the same problem.
    The authors expect no voltage in the second case, with charged plates [4]. If
    both routes return one solution for both cases, that states the disagreement
@@ -53,32 +54,44 @@ with what the open data exclude and tests that can decide.
 4. **The prediction is not independent of the measurement.** Its conductivity
    (2.07 S/m) comes from the same voltage and current. With the approximate
    data-sheet value the paper quotes (5 S/m), eq. (25) gives about −54 µV (est.).
-5. **Orientation is confounded with height.** The table is perpendicular to a
-   field dipping 57.5°, so at 0° and 180° the axis is inclined 32.5° and one
-   clip is 15 cm higher (est.); at 90° and 270° the axis is level. A vertical
-   temperature gradient has the reported symmetry. The authors correct for
-   temperature, so only the *error* of that correction matters: 0.041 K.
-6. **That lead is weaker than the first version said.** Let the probe read a
-   share e of the air's temperature difference and 1 − e of the ferrite's. If
-   ferrite and air differences stay in proportion, the error only changes the
-   slope and gives **no offset**. An offset needs two gradients: a standing
-   vertical one, which the ferrite follows by a fraction k1, and the one that
-   scans the axis (ice, walls), followed by k2. It is then proportional to
-   e·(k1 − k2). With k2 = 1, k1 = 0.60 to 0.76 and 2 K/m, 17 µV needs e of 0.35
-   to 0.58; at 0.6 K/m no e suffices (est.). Four tests, all fixed beforehand:
-   - *Sign.* The paper puts the positive clip and DVM1 at the north end, which is
-     the upper one at 0°, and its voltage rises with temperature difference.
-     Warm air above then gives a negative offset at 0° and a positive one at
-     180° **if k1 < k2**, as reported, and the opposite if k1 > k2.
+5. **Orientation is confounded with height and with north and south.** The table
+   is perpendicular to a field dipping 57.5°, so at 0° and 180° the axis is
+   inclined 32.5° and one clip is 15 cm higher (est.); at 90° and 270° it is
+   level. A vertical temperature gradient has the reported symmetry, and so has a
+   horizontal north-south one if there is no east-west part. The authors correct
+   for temperature, so only the *error* of that correction matters: 0.041 K.
+6. **That lead is weaker than first written, and has two parts.** The probe reads
+   a share e_p of the air's temperature and 1 − e_p of the ferrite's. The voltage
+   is made at the clip contacts, which sit at a share e_c. If ferrite and air
+   differences stay in proportion, both change only the slope and give **no
+   offset**. An offset needs two gradients: a standing one, which the ferrite
+   follows by a fraction k1, and the one that scans the axis (ice, walls, drift),
+   followed by k2. It goes as **(e_p − e_c)·(k1 − k2)**. With k2 = 1, k1 = 0.60 to
+   0.76 and 2 K/m, 17 µV needs a difference of 0.35 to 0.58; at 0.6 K/m none
+   suffices (est.). A taped probe should have only a few per cent; a clip touching
+   at one spot could have 0.27 to 0.56 (est.). Tests, fixed beforehand:
+   - *Sign.* The paper puts the positive clip and DVM1 at the north end, the upper
+     one at 0°, and its voltage rises with temperature difference. With warm air
+     above and k1 < k2, a probe error gives the reported signs (negative at 0°) and
+     a **clip error the opposite**. The likelier error thus needs k1 > k2.
    - *Slope.* The published slopes agree within about 1 % (419 and 417 µV/K). For
-     such e that needs k2 within 2 to 3 % of 1 (est.), unless both slopes are
-     distorted alike.
-   - *Solid cylinder.* The same e would give about 1.25 times the offset (est.);
-     zero is reported. Its separate probe pair must have been coupled far better.
-   - *Scatter.* The offset follows the vertical gradient, reported between 0.6 and
+     such a difference k2 must lie within 2 to 3 % of 1 (est.), unless both slopes
+     are distorted alike. Shell and solid are separate pieces, so the test carries
+     a spread of the Seebeck coefficient between pieces.
+   - *Solid cylinder.* The same shares would give about 1.25 times the offset
+     (est.); zero is reported. But it is not an equal control: on the shell one
+     clip jaw sits in the bore, and a solid rod has none.
+   - *Scatter.* The offset follows the standing gradient, reported between 0.6 and
      2 K/m, so it should vary between runs, and at the second site.
-   The clip angles (145° and 35°) alone fail: their height difference does not
-   change under the 180° turn.
+
+   *Time matters.* Ferrite and air equalise in about 20 min, the shell along its
+   axis in 2.3 h (est.), and runs of 5 to 10 h began in the morning. k1 and k2
+   are only the steady limit of a transient model. *Draught:* the bore is an open
+   tube, inclined only at 0° and 180° and absent in the solid. *Already excluded*
+   on the published numbers: a mere slope error, which would have to be 27 % or
+   more at temperature differences up to 0.15 K, unless it affects every
+   orientation and both pieces alike. The clip angles (145° and 35°) alone fail
+   too: their height difference does not change under the turn.
 7. **Thermovoltages that depend on the material's state**, raised in [3]:
    - *Seebeck coefficient depending on magnetisation:* the voltage is still
      proportional to the temperature difference, so a slope and no offset.
@@ -94,16 +107,22 @@ with what the open data exclude and tests that can decide.
 
 ## What counts as which outcome
 
-Accepted by the planning session for the pre-registration.
+Q1 as accepted by the planning session, plus its fixed control; the Q2 rule is new and
+needs a decision.
 
 | | Outcome | Criterion |
 | --- | --- | --- |
 | Q1 | claim supported | both routes give a converged steady emf, as volume average or through the closed circuit, with the sign of eq. (25) and 50 to 150 % of its size |
 | Q1 | claim refuted | both routes below 0.14 µV (1 % of eq. (25)) for the volume average and for the closed circuit, each route's numerical floor also below 0.14 µV, and the positive control within 1 % of its closed form |
 | Q1 | inconclusive | routes disagree, floor or control fails, or any other value (reported as found) |
-| Q2 | mechanism sufficient | inside parameter ranges fixed beforehand it gives the odd 0°/180° offset *and* the nulls at 90°/270° and in the solid cylinder |
-| Q2 | mechanism excluded | nowhere in those ranges does it do so |
-| Q2 | undetermined | the deciding parameter is not published; we name it |
+| Q2 | mechanism sufficient | at least 10 % of 100,000 draws from priors fixed beforehand meet **all** published conditions at once: offset at 0°/180°, nulls at 90°/270° and in the solid, equal slopes, scatter |
+| Q2 | mechanism possible | 0.1 to 10 % of draws; we name the unpublished parameter that decides |
+| Q2 | mechanism excluded | below 0.1 % of draws, also with all prior ranges doubled |
+
+The Q2 fractions measure how special the needed conditions are, not a probability
+that the mechanism acted. They are repeated with prior ranges halved and doubled;
+if the verdict changes, it is "possible". The solid's null is applied once with
+equal and once with free clip coupling.
 
 If no mechanism is sufficient, the page says so as prominently as a zero in Q1.
 
@@ -133,7 +152,10 @@ state; full (v_m, v_g) plane.
 | How | harmonic and Bessel series, rest frame and inertial frame | finite elements, inertial frame, mesh region carried along with the shell |
 | Tools | Python 3.13, NumPy 2.6.0, SciPy 1.18.1, mpmath 1.3.0 | NGSolve 6.2.2608 |
 
-Controls: static shell field (closed form); sliding bar, v·B·l; v_g = 0. Halving
+Controls: static shell field (closed form); sliding bar, v·B·l; and v_g = 0, whose
+open-circuit voltage at small Reynolds number is v·l times the difference of the
+static mean fields of shell wall and return lead, both closed forms with the lead's
+place fixed beforehand. The 1 % is tested there, then followed up to 0.088. Halving
 mesh and time step must change the emf by less than 0.05 µV. Finite length: the
 general argument plus one coarse 3-D case.
 
@@ -161,16 +183,18 @@ The scatter of the points about each line is compared with what test 4 of point 
 demands; averaging over runs inside a bin weakens this test, and we say by how much.
 
 **Q2, error budget.** Each mechanism gets a size, its symmetry under the turn, and
-a verdict against every published control. Mechanisms: probe coupling (thermal
-model of shell, air, tape and leads); clip and probe position; meter and probe
+a verdict against every published control. Mechanisms: probe and clip
+coupling, from a transient model along the shell with clip and probe nodes, driven
+by standing vertical and horizontal gradients, a daily drift and an ice step;
+draught through the bore; clip and probe position; meter and probe
 offsets; ammeter burden and contact resistance; the three thermovoltages of
 point 7; magnetic drift;
 daily field change; rectified pick-up. The controls get a table of their own:
 
 | Control | Does it separate the claim from a temperature error? (expected) |
 | --- | --- |
-| 90° and 270° | no: axis level, both predict zero |
-| Solid cylinder | yes, if probe coupling was equal, which one probe pair each cannot show |
+| 90° and 270° | no: axis level and east-west, both predict zero |
+| Solid cylinder | partly: other clip seating, no bore, another piece and another probe pair |
 | Mu-metal shell | no: a Seebeck coefficient of a few µV/K hides a temperature error, and it says nothing about a property of the ferrite [3] |
 | Aluminium cage | no: it also evens out temperature |
 | Second site | partly: other gradients should give another offset |
@@ -178,12 +202,14 @@ daily field change; rectified pick-up. The controls get a table of their own:
 ## Hardware stage, cheapest first
 
 A voltmeter resolving 0.1 µV and good to about 1 µV over hours, as published, is
-enough for all rows; the shell is about 700 Ω. Rows 1 and 2 use one shell of
+enough for all rows; the shell is about 700 Ω. Rows 1, 2 and 4 use one shell of
 the published size (length 30 cm, outer diameter 20 mm, bore 12 mm).
 
 | | Test | Claim, eq. (25) | Temperature error |
 | --- | --- | --- | --- |
-| 1 | **Tilt.** Axis in the north-south vertical plane at +32.5°, 0°, −32.5° | −13.6, −11.5, −5.8 µV: one sign | 1 : 0 : −1 |
+| 1a | **East-west tilt.** Axis in the east-west vertical plane, inclined 32.5° | **−1.4 µV** | vertical part in full, about 17 µV |
+| 1b | **Level north-south axis** | **−11.5 µV** | vertical part gone; horizontal part stays |
+| 1c | North-south axis at −32.5° | −5.8 µV, same sign | vertical part reversed |
 | 2 | **Even temperature.** Shell in a stirred, non-conducting liquid bath in a plastic tank; then the gradient reversed on purpose | unchanged | vanishes, then changes sign |
 | 3 | **Thinner wall.** Same outer size, bore 16 mm, then 18 mm | −39, then −92 µV | shrinks to about 0.8, then 0.55 of its value |
 | 4 | **Seebeck scan.** Both ends at one temperature, a small heater collar (about 1 K) moved along the shell in steps | no change with collar position | maps the unevenness of point 7 |
@@ -191,8 +217,12 @@ the published size (length 30 cm, outer diameter 20 mm, bore 12 mm).
 
 All values are for the published inputs (est.). In every run the ambient gradient
 is measured along and across the shell with separate sensors, and probe pairs are
-swapped between pieces. One run per angle in row 1 has the vertical gradient
-reversed on purpose, so a small value at 0° cannot be blamed on the field angle.
+swapped between pieces. Rows 1a and 1b together decide between
+the claim and a vertical gradient; one run per position has the gradient reversed
+on purpose, which also exposes a horizontal one. **In all rows** the temperature is
+measured at the clip contact itself, with the voltage wire as one leg of a
+thermocouple, and every position is run with the bore open and plugged with a
+non-conductor. The claim does not depend on the plug.
 Row 3 is the authors' own recommendation [4], and here the two explanations move
 in opposite directions. Its walls are 2 mm and 1 mm. We expect the first to be
 workable and the second to be fragile in sintered ferrite; that is judgement, and

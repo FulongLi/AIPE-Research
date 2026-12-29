@@ -29,3 +29,8 @@ print(f"Nernst-type: needed {need*1e6:.0f} uV/K at {wall*1e6:.0f} uT in the wall
       f" solid cylinder {2*B/wall:.2f} of the shell")
 for dT in (0.05, 0.1, 0.3):
     print(f"uneven Seebeck coefficient: halves at +-{dT} K need the middle to differ by {17.3/2/dT:.0f} uV/K")
+A, P = pi * b * b * (1 - 0.61**2), 2 * pi * b
+print(f"time constants: ferrite to air {3.6e6*A/(10*P)/60:.0f} min, axial {0.299**2/(pi**2*4/3.6e6)/3600:.1f} h")
+for g in (0.003, 0.01):
+    R = 1 / (4 * 4 * 0.0005)
+    print(f"clip contact, one spot of 0.5 mm radius, {g} W/K to air: share of air temperature {R/(R+1/g):.2f}")
