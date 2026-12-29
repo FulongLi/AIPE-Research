@@ -26,7 +26,8 @@ we tested, ten cannot give its pattern in the ranges assumed; two remain open.**
 0.0001 µV, open, shorted and loaded, from two different starting fields. The diffusion in
 the wall dies out: the two parts of the field's change, 8.4 T/s each, cancel. The same
 solvers give 8.6 mV in a test case that must give a voltage, material sliding through a
-magnetic shape held at rest (its real relative is Faraday's disk), and still see a slip of one part in 10,000. The proof takes one page:
+magnetic shape held at rest (its real relative is Faraday's disk), and still see a slip of
+one part in 10,000. The proof takes one page:
 [PROOF.md](PROOF.md).
 
 ![Voltage against slip](figures/fig1_slip.png)
@@ -55,7 +56,7 @@ picture, on either side:
 
 *Refit of open measurements (doi 10.5281/zenodo.14676436, CC BY 4.0).*
 
-**The obvious suspect is not enough.** At 0° and 180° the rod is inclined and one end is 15 cm
+**The obvious suspect is weak but not cleared.** At 0° and 180° the rod is inclined and one end is 15 cm
 higher; at 90° and 270° it is level. A vertical temperature difference in the room thus has
 exactly the reported symmetry, and 0.041 K is all it takes. The authors correct for
 temperature, so only an error of that correction counts. Of twelve error mechanisms ten
