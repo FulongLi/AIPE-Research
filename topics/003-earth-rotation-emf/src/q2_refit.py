@@ -4,10 +4,12 @@ from pathlib import Path
 
 import numpy as np
 
+from anchor_eq25 import P, eq25
 from q2_duplicates import series
 
 ROOT = Path(__file__).resolve().parents[1]
 SX, SEED, NB, BLOCK = 0.005, 3, 10_000, 3
+KEEP = []                               # bootstrap samples, for ratios between data sets
 SETS = {"shell_voltage": (3, "uV"), "solid_voltage": (4, "uV"), "shell_current": (5, "nA"), "shell_voltage_site_B": (7, "uV")}
 
 
@@ -65,6 +67,7 @@ def analyse(data):
         boot.append(g[idx])
     sl, ol, _ = fit(listed); sb, ob, _ = fit(boot)
     L, B = {"slope": sl, **combos(ang, ol)}, {"slope": sb, **combos(ang, ob)}
+    KEEP.append({k: B[k] for k in ("slope", "reversing_o")})
     out = {}
     for k, v in val.items():
         half = {"listed_errors": 1.96 * L[k].std(), "scaled_by_residuals": 1.96 * L[k].std() * scale}
@@ -105,6 +108,15 @@ if __name__ == "__main__":
     v, i = R["shell_voltage"]["fit"], R["shell_current"]["fit"]
     R["resistance_ohm"] = {"from_slopes": v["slope"]["value"] / i["slope"]["value"] * 1e3,
                            "from_reversing_offsets": v["reversing_o"]["value"] / i["reversing_o"]["value"] * 1e3, "published": 683}
+    kv, kb, ki = KEEP[0], KEEP[1], KEEP[2]
+    q = lambda z: np.percentile(z, [2.5, 97.5]).tolist()
+    rs, ro = kv["slope"] / ki["slope"] * 1e3, kv["reversing_o"] / ki["reversing_o"] * 1e3
+    R["resistance_ohm"].update(interval_from_slopes=q(rs), interval_from_reversing_offsets=q(ro),
+                               ratio_slopes_over_offsets=[float(rs.mean() / ro.mean()), *q(rs / ro)])
+    u = R["solid_voltage"]["fit"]["slope"]["value"]
+    R["slope_shell_over_solid"] = [v["slope"]["value"] / u, *q(kv["slope"] / kb["slope"])]
+    area = np.pi * 0.01 ** 2 * (1 - 0.61 ** 2)
+    R["eq25_with_conductivity_from_slopes_uV"] = eq25({**P, "sigma": 0.279 / R["resistance_ohm"]["from_slopes"] / area}) * 1e6
     R["reproduced_within_3uV_of_17.3"] = abs(v["reversing_o"]["value"] - 17.3) <= 3
     (ROOT / "results" / "q2_refit.json").write_text(json.dumps(R, indent=1) + "\n")
     for k in SETS:
@@ -114,4 +126,4 @@ if __name__ == "__main__":
             print(f"  {q:12s} {e['value']:8.2f}  95% [{e['interval_95'][0]:.2f}, {e['interval_95'][1]:.2f}] ({e['widest']}) leave-one-out [{l[0]:.2f}, {l[1]:.2f}] {e.get('statement','')}")
         print("  free", {a: [round(z, 1) for z in q] for a, q in d["free_slopes_and_offsets"].items()}, "\n  OLS", {a: [round(z, 1) for z in q] for a, q in d["least_squares_slopes_and_offsets"].items()})
         print("  mean dT", {a: round(z, 3) for a, z in d["mean_temperature_difference_K"].items()}, "scatter by orientation", {a: round(z, 1) for a, z in d["scatter_by_orientation"].items()})
-    print("\nresistance", R["resistance_ohm"], "reproduced", R["reproduced_within_3uV_of_17.3"])
+    print("\nresistance", R["resistance_ohm"], R["slope_shell_over_solid"], R["eq25_with_conductivity_from_slopes_uV"], "reproduced", R["reproduced_within_3uV_of_17.3"])

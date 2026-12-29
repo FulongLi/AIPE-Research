@@ -262,3 +262,29 @@ rotation). Time box 4 million tokens, report at 2.
   the file. This looks like a copying slip in the deposited file and does not touch
   the figure. The current at 270° can therefore not be refitted. Nobody was
   contacted.
+- **2026-12-29, after the refit and before the mill was written or run.**
+  - *What the refit showed against the conditions* (`results/q2_refit.json`). The
+    slope of the shell is 0.88 of the solid's (95 % interval 0.79 to 0.98), not equal
+    within 1 %; the 1 % held only for the 180° series. The solid cylinder is not at
+    zero at 90° and 270°: −6.5 and −9.0 µV, both intervals exclude zero.
+  - *Two sets of conditions.* **Set A** is the registered one, C1 to C6, and gives the
+    verdict. **Set B** follows the deposited data: C1 16.7 ± 3 µV; C2 and C3 as before;
+    C4 reversing part ±3.5 µV and the other solid offsets ±10 µV; C5 slope ratio 0.79
+    to 0.98; C6 as before. Set B is shown beside set A, each with its own f0.
+  - *Scatter for C6:* 4.3 µV, the standard deviation of the bins about the fit.
+  - *Thermal model.* The rod with side exchange is solved exactly in cosine modes and
+    in time, so doubling the number of modes replaces halving cells and steps. Clip
+    and probe have no heat capacity. Three runs per orientation, 15 times from 1 to
+    8 h; points beyond ±0.15 K are dropped, as in the published figure. In every run a
+    scan takes the probe difference from one value to another within ±0.15 K, with a
+    time constant of 0.5 to 5 h (J), on top of the standing gradients; these vary by
+    ±30 % between runs (J).
+  - *One parameter added,* because it decides the sign k1 − k2: a share of 0 to 0.6 of
+    the scan reaches the ferrite by radiation, past the air (J).
+  - The two clips are drawn separately; their difference acts through the lag
+    of the ferrite behind the mean air temperature.
+  - *Draught* counts as extra conductance along the shell at 0° and 180°.
+  - *"Coupling equal or free"* (C4) covers clip and probe shares alike.
+  - *Thermal ranges stay J.* A search summary names 3.5 to 4.3 W/mK and about
+    1050 J/kgK for MnZn ferrite, inside the ranges, but the pages could not be opened
+    from here, so they are not cited.
