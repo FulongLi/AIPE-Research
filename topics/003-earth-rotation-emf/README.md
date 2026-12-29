@@ -19,24 +19,23 @@ calculation that contains this diffusion and does not fix the current beforehand
 
 ## Finding
 
-**The published voltage is unexplained: standard theory gives none, and none of the
-errors we could think of reproduces the pattern within the ranges we judged
-plausible.** (This sentence was fixed before the errors were computed.)
+**Standard theory gives no voltage, so the published one is unexplained. Of twelve errors
+we tested, ten cannot give its pattern in the ranges assumed; two remain open.**
 
 **Q1: the theory gives zero.** Two solvers without common code put the device below
 0.0001 µV, open, shorted and loaded, from two different starting fields. The diffusion in
 the wall dies out: the two parts of the field's change, 8.4 T/s each, cancel. The same
-solvers give 8.6 mV when the material slides through a magnetic shape at rest, which is
-a real generator, and still see a slip of one part in 10,000. The proof takes one page:
+solvers give 8.6 mV in a test case that must give a voltage, material sliding through a
+magnetic shape held at rest (its real relative is Faraday's disk), and still see a slip of one part in 10,000. The proof takes one page:
 [PROOF.md](PROOF.md).
 
 ![Voltage against slip](figures/fig1_slip.png)
 
 *Calculation, cross-section of rod, return lead and meter. Not a measurement.*
 
-**The published formula does not follow from its own equation.** Solved with the fields
-matched at both surfaces of the wall, that equation gives 0.00007 µV where the formula,
-eq. (25), gives 13.6 µV. A highly permeable wall takes in the flux offered from outside,
+**The published formula, eq. (25), solves its equation inside the wall but does not match
+the field at the wall's surfaces.** Matched, the same equation gives 0.00007 µV instead of
+13.6 µV. A highly permeable wall takes in the flux offered from outside,
 and currents in it hardly change the total: [EQ25.md](EQ25.md).
 
 **Q2: the signal is in the data.** Our refit of the open data gives 16.7 µV for the part
@@ -60,12 +59,15 @@ picture, on either side:
 higher; at 90° and 270° it is level. A vertical temperature difference in the room thus has
 exactly the reported symmetry, and 0.041 K is all it takes. The authors correct for
 temperature, so only an error of that correction counts. Of twelve error mechanisms ten
-are excluded within our ranges. Two are undetermined, as their verdict changes with the ranges:
+are excluded within our ranges. Two remain open, as their verdict changes with the assumptions:
 
-- *a probe that reads partly air:* it would need a share of about 0.24 on the hollow rod,
-  another coupling on the solid one, and about half of the scan reaching the ferrite by radiation;
-- *uneven material with a warm or cold spot in the room:* only with twice the assumed
-  unevenness, spot and spread.
+- *a probe that reads partly air:* 24 of 100,000 draws pass, against 1006 for a signal with
+  exactly the published symmetry and unknown size; none pass if the probes couple equally to
+  both pieces. Those that pass share a probe reading 16 to 29 % air on the hollow rod (we
+  assumed up to 30 %), another coupling on the solid one, 30 to 58 % of the scan reaching the
+  ferrite by radiation past the air, and warm air above, mostly 0.8 to 2 K/m;
+- *uneven material with a warm or cold spot in the room:* passes only with twice the assumed
+  unevenness, spot and spread (20 of 100,000).
 
 ![Size of each error](figures/fig3_errors.png)
 
@@ -98,6 +100,7 @@ ferrite. If eq. (25) held at the edge of its range, the best case we computed (t
   our intervals may be too narrow.
 - In the deposited file of Fig. 5 the current series at 270° and 90° are identical; the
   published figure shows two different series. We left the 270° current series out.
+- We have not asked the authors about any of this.
 - Conditions C1 to C5 of the test use published values known beforehand: an account of
   the publication, not a prediction.
 - The 2026 comment and reply were read by the planning agent from copies supplied by the
@@ -112,7 +115,7 @@ ferrite. If eq. (25) held at the edge of its range, the best case we computed (t
 | [PROOF.md](PROOF.md), [EQ25.md](EQ25.md) | The proof on one page; why eq. (25) does not follow |
 | [claims.md](claims.md) | Every claim with evidence, tolerance and result file |
 | [HARDWARE-STAGE.md](HARDWARE-STAGE.md) | Five experiments with sizes, instruments and criteria |
-| [review/report.md](review/report.md) | The checker's independent calculation |
+| [review/report.md](review/report.md) | The checker's independent calculation; `review/planning_eq25.py` is the planning session's check of eq. (25) |
 | [DESIGN.md](DESIGN.md), `design/` | Design note and planning estimates; not results |
 | `data/`, `results/`, `figures/` | Open data with checksums, result files, figures |
 

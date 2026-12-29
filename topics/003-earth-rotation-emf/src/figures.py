@@ -89,7 +89,7 @@ def fig3():
     ax.axvline(17.3, color="#777777", ls="--", lw=1.2); ax.text(17.3, len(names) - .55, " 17.3 µV", ha="left", fontsize=8)
     ax.set_yticks(range(len(names)), list(names.values())[::-1]); ax.set_xscale("log"); ax.set_xlim(lo, 200); ax.set_ylim(-.6, len(names) - .1)
     ax.set_xlabel("reversing part each error can give, µV (thick: median to 95 % of draws; thin: largest draw)")
-    finish(fig, "Several errors are large enough, but none reproduces the whole published pattern in the ranges assumed",
+    finish(fig, "Several errors are large enough; ten of twelve cannot give the whole pattern, two remain open",
            "Model with assumed ranges, 100,000 draws each. Right: verdict against all published conditions at once (orange: undetermined).", "fig3_errors.png")
 
 

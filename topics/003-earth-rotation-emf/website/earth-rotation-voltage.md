@@ -17,20 +17,20 @@ opened: 2026-12-29
 updated: 2026-12-29
 featured: false
 schema: 2
-finding: "The published voltage is unexplained: standard theory gives none, and none of the errors we could think of reproduces the pattern within the ranges we judged plausible."
-done: "Registered questions, thresholds and the wording of the conclusions; solved the moving rod with its meter by two methods without common code, with a working generator as control; refitted the authors' open data; tested twelve error mechanisms against the whole published pattern; wrote five experiments."
-limits: "Most ranges in the error analysis are our judgement, and 'excluded' depends on them. The open data hold binned points, not single runs. The calculation uses a cross-section and linear ferrite; a one-page proof covers the rest. Nothing was measured by AIPE. Not reviewed by a person."
+finding: "Standard theory gives no voltage, so the published one is unexplained. Of twelve errors we tested, ten cannot give its pattern in the ranges assumed; two remain open."
+done: "Registered questions, thresholds and the wording of the conclusions; solved the moving rod with its meter by two methods without common code, with a test case that must give a voltage as control; refitted the authors' open data; tested twelve error mechanisms against the whole published pattern; wrote five experiments."
+limits: "Most ranges in the error analysis are our judgement, and 'excluded' depends on them. The open data hold binned points, not single runs. The calculation uses a cross-section and linear ferrite; a one-page proof covers the rest. We have not asked the authors. Nothing was measured by AIPE. Not reviewed by a person."
 intro: "Move a wire through a magnetic field and a voltage appears. The Earth carries everything on it through its own field at hundreds of metres per second, so could a device at rest on a table draw power from that? The usual answer is no: the leads and the meter move along, and all voltages cancel. In 2025 a paper reported that a hollow ferrite rod escapes this and gives 17 millionths of a volt. We calculated the case, refitted the published data and looked for errors that could imitate the signal."
 done_items:
-  - text: "The device gives zero: below 0.0001 µV by two methods, against 17.3 µV measured. The same solvers give 8.6 mV for a real generator."
+  - text: "The device gives zero: below 0.0001 µV by two methods, against 17.3 µV measured. The same solvers give 8.6 mV in a test case that must give a voltage: material sliding through a magnetic shape held at rest."
     check: "Second method written by a separate checker; one-page proof"
-  - text: "The published formula does not follow from its own equation: solved in full it gives 0.00007 µV, not 13.6 µV."
+  - text: "The published formula solves its equation inside the wall but does not match the field at the wall's surfaces; matched, the result is 0.00007 µV, not 13.6 µV."
     check: "Planning agent's own calculation"
   - text: "Refit of the open data: 16.7 µV reverses with the rod (95 % interval 14.0 to 19.0)."
     check: "Planning agent's own fit"
   - text: "The solid control rod is not at zero at 90° and 270° (-6.5 and -9.0 µV)."
     check: "Planning agent's own fit"
-  - text: "Twelve error mechanisms: ten excluded in the ranges assumed, two undetermined."
+  - text: "Twelve error mechanisms: ten excluded in the ranges assumed, two remain open."
     check: "Second mill by the checker: pending"
 open_software:
   - "Better-founded ranges for how probes and clips couple to rod and air; no open source could be read for this work."
@@ -41,11 +41,11 @@ evidence:
   - kind: "model"
     summary: "Two solvers without common code, containing diffusion and leaving the current free, give zero for rod, leads and meter moving together (largest value 0.000012 µV), and 8.6 mV for material sliding through a magnetic shape at rest."
     date: 2026-12-29
-    link: "https://github.com/FulongLi/AIPE-Research/blob/b80120ff706fcae91ea4b0e658c4bb3de53bc15c/topics/003-earth-rotation-emf/results/q1_verdict.json"
+    link: "https://github.com/FulongLi/AIPE-Research/blob/d081ec60bffebe88c4e848c8fa6b1ff735659dce/topics/003-earth-rotation-emf/results/q1_verdict.json"
   - kind: "model"
     summary: "Refit of the authors' open measurements (doi 10.5281/zenodo.14676436, CC BY 4.0): reversing voltage 16.7 µV, 95 % interval 14.0 to 19.0; solid control rod off zero at 90° and 270°."
     date: 2026-12-29
-    link: "https://github.com/FulongLi/AIPE-Research/blob/b80120ff706fcae91ea4b0e658c4bb3de53bc15c/topics/003-earth-rotation-emf/results/q2_refit.json"
+    link: "https://github.com/FulongLi/AIPE-Research/blob/d081ec60bffebe88c4e848c8fa6b1ff735659dce/topics/003-earth-rotation-emf/results/q2_refit.json"
 hardware_stage:
   - id: "H1"
     prediction: "With the axis level and north-south no voltage reverses; the published formula gives 11.5 µV."
@@ -67,7 +67,7 @@ hardware_stage:
       refuted: "Outside ±2 µV, widened by the measurement uncertainty."
       inconclusive: "Measurement uncertainty above 2 µV."
   - id: "H2"
-    prediction: "With the axis inclined 32.5° east-west no voltage reverses; the formula gives 1.4 µV, a vertical temperature gradient would keep its full effect."
+    prediction: "With the axis inclined 32.5° east-west no voltage reverses; the formula gives 1.4 µV, a vertical temperature gradient would keep its full effect. Zero here does not speak against the formula; H1 and H2 decide together."
     quantity: "Half the difference, east end up minus west end up"
     operating_point: "Axis in the east-west vertical plane, inclined 32.5°"
     predicted:
@@ -145,10 +145,11 @@ error mechanisms were then drawn 100,000 times each from assumed ranges and had 
   give two different resistances, 1063 and 752 Ω, which we cannot explain. In the deposited file for the current figure the series
   at 270° and 90° are identical; the published figure shows two different series. We left the 270° current series out.
 - **The obvious suspect.** In the two positions with a signal the rod is inclined and one end is 15 cm higher. A vertical temperature
-  difference in the room has the same pattern, and 0.041 K is enough. The authors correct for temperature. An error of that
-  correction does not reproduce the whole pattern in the ranges we assumed; for one kind of error the answer depends on them.
+  difference in the room has the same pattern, and 0.041 K is enough. The authors correct for temperature. Most errors of
+  that correction cannot give the whole pattern in the ranges we assumed. One remains open: a probe that reads partly air, if it
+  was coupled differently on the hollow and the solid rod.
 - **Power.** The published rod gives at best 0.1 millionth of a millionth of a watt. Even if the formula held, a cubic metre of the
-  best ferrite tubes we computed would give 2 milliwatts.
+  best ferrite tubes we computed would give 2 milliwatts. It would not be an energy source.
 
 ## Limitations and unknowns
 

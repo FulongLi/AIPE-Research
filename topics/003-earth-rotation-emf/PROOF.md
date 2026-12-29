@@ -33,7 +33,8 @@ relative to the shell exists only while the field still changes for the shell.
 **What would break the proof**
 
 - Material moving relative to the magnetic structure (step 2 for the material):
-  Faraday's disk with a sliding contact. The same solver gives 8.6 mV for that case.
+  Faraday's disk with a sliding contact. The same solver gives 8.6 mV for
+  a test case of this kind.
 - A field that keeps changing in the laboratory (step 2).
 - A second driving force, above all a temperature difference (step 5). The ferrite
   makes 417 µV/K, so 0.041 K is the size of the published signal.

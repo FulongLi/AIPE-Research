@@ -299,3 +299,10 @@ rotation). Time box 4 million tokens, report at 2.
     shell at 0°, width 3 to 10 cm (J), steady; it is met mirrored at 180° and not at
     all at 90° and 270°. Unevenness as in M9, drawn separately for each piece. It is
     judged like the others.
+- **2026-12-29, after both results: wording of the conclusion.** The four sentences
+  above did not foresee the outcome "undetermined", which two mechanisms have; one of
+  them passes at the base ranges when the probe coupling may differ between the two
+  pieces. Sentence 1 as written would claim too much. It stays above unchanged; the
+  page uses: "Standard theory gives no voltage, so the published one is unexplained.
+  Of twelve errors we tested, ten cannot give its pattern in the ranges assumed; two
+  remain open."

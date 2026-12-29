@@ -61,6 +61,8 @@ field across the axis; field along the axis and end effects are left out.
 - **build, instrument, measurement:** as H1.
 - **criterion:** confirmed within ±2 µV; refuted outside. A refuted H2 points to a
   temperature error, since the claim also gives almost nothing here.
+  For the same reason a value inside ±2 µV does not speak against eq. (25): the decision
+  comes from H1 and H2 together.
 
 **H1 and H2 together decide.** Signal in H1 and none in H2: as the claim says. Signal
 in H2 and none in H1: a vertical temperature gradient. None in both: the published
