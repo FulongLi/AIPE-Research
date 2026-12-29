@@ -43,7 +43,8 @@ Q2, and no software result shows whether the effect exists.
    probe that read air instead of ferrite would err by 0.02 to 0.12 K (est.)
    and, with warm air above, with the reported sign.
 6. **Against point 5:** the solid cylinder should show the same error, about
-   1.3 times larger (est.), and shows none. The idea survives only if its
+   1.3 times larger (est.), and is
+   reported to show none. The idea survives only if its
    separate probe pair was coupled much better. The clip angles (145° and 35°)
    alone fail: their height difference does not change under the 180° turn.
 
@@ -60,14 +61,12 @@ Thresholds are proposals for the pre-registration.
 | Q2 | mechanism excluded | nowhere in those ranges does it do so |
 | Q2 | undetermined | the deciding parameter is not published; we name it |
 
-If no mechanism is sufficient, the page says that the measurement is unexplained
-by us, with the same prominence as a zero in Q1.
+If no mechanism is sufficient, the page says so as prominently as a zero in Q1.
 
 ## Method
 
 **Anchor.** Reproduce eq. (25) and its uncertainty: −13.7 ± 7.2 µV published,
-−13.6 µV and a 16 to 84 % range of −21 to −7 µV in the estimate. Check the
-published expansion against the full expression, eq. (18).
+−13.6 µV and a 16 to 84 % range of −21 to −7 µV in the estimate.
 
 **Q1, two routes without shared code or parameter file.** Both take the inputs
 from the paper. Cross-section problem with return lead and load as a circuit
@@ -82,24 +81,24 @@ state; full (v_m, v_g) plane.
 
 Controls: static shell field (closed form); sliding bar, v·B·l; v_g = 0. Halving
 mesh and time step must change the emf by less than 0.05 µV. The inertial frame
-cancels terms of 4 to 14 mV, so errors must stay near 1 part in 10⁵; this is
-the hard part of route B. Finite length: the general argument plus one coarse
+cancels terms of 4 to 14 mV, so route B needs about
+1 part in 10⁵, its hard part. Finite length: the general argument plus one coarse
 3-D case.
 
 **Q2, data.** Errors-in-both-variables fit of voltage and current against
 temperature difference, per orientation. Offsets split into a part that reverses
 with the shell and one that does not; common or free slopes. The ratio of
-voltage to current slope gives a second value of the resistance. The files are
-about 11 kB each, so they probably hold binned points without run labels; then
-run-to-run scatter cannot be recovered, and we will say so.
+voltage to current slope gives a second value of the resistance. At about 11 kB
+each the files probably hold binned points without run labels; then run-to-run
+scatter cannot be recovered.
 
 **Q2, error budget.** Each mechanism gets a size, a symmetry under the turn, and
 a verdict against every published control: probe coupling with a thermal model of
 shell, air, tape and leads; clip and probe position; meter and probe offsets;
 ammeter burden and contact resistance; Nernst voltage; magnetic drift; daily
-field change; rectified pick-up. The null in mu-metal (small Seebeck
-coefficient) and in the aluminium cage (which also evens out temperature) are
-tested for whether they separate the hypotheses at all.
+field change; rectified pick-up. The nulls in mu-metal
+(small Seebeck coefficient) and in the aluminium cage (which also evens out
+temperature) may not separate the hypotheses at all; we check.
 
 ## Hardware stage, cheapest first
 
@@ -116,8 +115,7 @@ tested for whether they separate the hypotheses at all.
    prediction; where it does not, the row is dropped.
 
 **Power.** Matched load at the published values: V²/4R ≈ 0.11 pW (est.). The
-page also gives an upper bound per volume if eq. (25) held up to its stated
-limit, magnetic Reynolds number 1.
+page adds a bound per volume if eq. (25) held up to magnetic Reynolds number 1.
 
 ## Inputs and rights
 
@@ -127,13 +125,11 @@ limit, magnetic Reynolds number 1.
   reachable. Only names, sizes and checksums were read; **the files stay
   unopened until the pre-registration is committed**. The offsets published in
   the paper are known to us, so the refit is not blind.
-- [2] arXiv 1712.04283 and arXiv 2510.00066: read. The second objects to the
-  boundary conditions, finds the power negligible, and does not analyse the data.
+- [2] arXiv 1712.04283 and arXiv 2510.00066: read.
 - Phys. Rev. Research 8, 028001 and 028002 (2026): **not read**, the publisher
   shows a browser check. Nor have we read the 2016 theory paper or the 2018 null
   experiment, known only through [1] and [2].
-- Ferrite thermal properties and heat-transfer coefficients: open sources to be
-  found; ranges fixed before the thermal model runs.
+- Ferrite thermal properties and heat-transfer ranges: open sources to be found.
 
 ## Compute, risks, time box
 
