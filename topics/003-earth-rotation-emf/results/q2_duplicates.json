@@ -1,0 +1,41 @@
+{
+ "pairs": [
+  {
+   "a": "Fig. 5, 90 deg",
+   "b": "Fig. 5, 270 deg",
+   "identical_reading_and_error": 31,
+   "rows_a": 31,
+   "rows_b": 31
+  }
+ ],
+ "dropped_incomplete_rows": {
+  "3": {
+   "0 deg": 0,
+   "90 deg": 0,
+   "180 deg": 0,
+   "270deg": 0
+  },
+  "4": {
+   "0 deg": 0,
+   "90 deg": 0,
+   "180 deg": 0,
+   "270deg": 0
+  },
+  "5": {
+   "0 deg": 0,
+   "90 deg": 0,
+   "180 deg": 0,
+   "270 deg": 12
+  },
+  "6": {
+   "a=0": 0,
+   "a/b=0.6": 0
+  },
+  "7": {
+   "0 deg": 0,
+   "90 deg": 0,
+   "180 deg": 0,
+   "270deg": 0
+  }
+ }
+}

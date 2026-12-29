@@ -254,3 +254,11 @@ rotation). Time box 4 million tokens, report at 2.
 
   "Possible" mechanisms are named after the sentence with what they need. If Q1 is
   inconclusive, or non-zero but not eq. (25), the first half of the sentence says so.
+- **2026-12-29, the 270° current series is left out.** Written after the data were
+  opened and before any fit. In the deposited file for Fig. 5 all 31 currents and
+  errors at 270° equal those at 90° digit for digit (`results/q2_duplicates.json`);
+  no other two series agree like this. The published figure shows two different
+  series, and the 270° one reaches 0.21 K, as do the 43 temperature differences in
+  the file. This looks like a copying slip in the deposited file and does not touch
+  the figure. The current at 270° can therefore not be refitted. Nobody was
+  contacted.
