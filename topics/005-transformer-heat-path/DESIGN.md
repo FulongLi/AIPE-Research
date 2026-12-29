@@ -1,6 +1,6 @@
 # 005 Heat path in a high-frequency transformer: design note
 
-Step 1, fourth version, after the referee reports of topics 003 and 004. Not a pre-registration. (e) marks planning estimates from `design/estimate.py`, a radial thermal network plus closed forms. Run so far: closed-form anchors (`results/anchors.json`) and method checks marked (c) from `checks/`, on generic shapes; no variant has been optimised or compared.
+Step 1, fifth version, after the referee reports of topics 003 and 004. Where it differs from `PREREGISTRATION.md`, that file holds. Not a pre-registration. (e) marks planning estimates from `design/estimate.py`, a radial thermal network plus closed forms. Run so far: closed-form anchors (`results/anchors.json`) and method checks marked (c) from `checks/`, on generic shapes; no variant has been optimised or compared.
 
 ## Question
 
@@ -9,8 +9,8 @@ For the 10 kW, 800 V to 400 V, 100 kHz transformer AIPE already uses: **which pr
 ## What the estimates say
 
 1. **Potting takes most of the gain.** Winding rise in air: 57 K dry, 43 K with 3 W/mK potting; 37 K if all outer surfaces were at one temperature (e).
-2. **After potting, a better filling between the windings is worth only 0.5 to 1 K (e).** The heat still has to cross the other windings, and litz conducts about 0.5 W/mK. A structure must lead heat *out of* the gaps, to air or cold plate. Such a path has about 6 K to win in air and 9 K on a cold plate (e). This is what shape can do and filler cannot.
-3. **Metal must avoid the leakage field.** In both primary/secondary (P/S) gaps, 0.4 mm copper costs 13 W and 0.4 mm printed AlSi10Mg 9 W, against 35 W in total (e). In P-S-P the axial field vanishes inside the inner primary and outside the outer one. A first 3-D run confirms it (c): a slit copper bobbin of 0.5 or 1.0 mm at the inner null loses about 0.01 W, a 0.8 mm shell at the outer one 0.02 W. The magnetising field is not in that run.
+2. **After potting, a better filling between the windings is worth only 0.5 to 1 K (e).** The heat still has to cross the other windings, and litz conducts about 0.5 W/mK. A structure must lead heat *out of* the gaps, to air or cold plate. Such a path has about 6 K to win in air and 9 K on a cold plate with the tool's losses, and **about 4 K and 7 K** with the copper loss for spread turns (e). This is what shape can do and filler cannot.
+3. **Metal must avoid the leakage field.** In both primary/secondary (P/S) gaps, 0.4 mm copper costs 13 W and 0.4 mm printed AlSi10Mg 9 W, against 35 W in total (e, fundamental only; with harmonics copper costs 20 W, and 0.1 mm foil 1.0 W instead of 0.3 W). In P-S-P the axial field vanishes inside the inner primary and outside the outer one. A first 3-D run confirms it (c): a slit copper bobbin of 0.5 or 1.0 mm at the inner null loses about 0.01 W, a 0.8 mm shell at the outer one 0.02 W. The magnetising field is not in that run.
 4. **Litz is nearly isothermal along the wire** (about 150 W/mK along, 0.5 across): 0.2 K over half a core depth, about 1 K over a quarter turn (e). So a path may pick up the heat at the end turns, outside the window; where it sits along the turn becomes a parameter.
 
 **H1.** Metal at the field nulls plus ceramic in the P/S gaps beats the best conventional solution. That printed metal in the P/S gap is worse than none is nearly certain from point 3; it is a **check**, not a hypothesis.
@@ -20,6 +20,8 @@ For the 10 kW, 800 V to 400 V, 100 kHz transformer AIPE already uses: **which pr
 E 70/33/32, N87, 20 : 10, litz 436 and 889 x 0.1 mm, P-S-P; core 19.1 W, copper 15.9 W; air at 40 °C, 40 W/m²K. The tool's hot spot is the secondary, 103 °C.
 
 My network gave 55 K where the tool gives 62 K; this is explained. The tool's thermal network stacks the primary turns touching (26.1 mm high), I used the full 40.4 mm (6.3 K), and it takes losses at the actual temperature (1.3 K). With both changes I get its 62.4 K; with 40.4 mm in its thermal network too it would be 56.1 K. Its leakage and litz formulas use 40.4 mm, so the tool is inconsistent with itself. Nominal here: spread turns; packed turns are a sensitivity case (plate loss at the primary 2.4 times, e).
+
+**The tool's two copper-loss figures for the primary, 9.3 and 5.9 W, differ for the same reason.** The figure it uses takes the packed height in the proximity term, its reference value the full window. An independent strand formula gives 2.1 W of proximity loss for spread and 5.1 W for packed turns; the tool has 2.3 and 5.7 W. For spread turns I believe 5.9 W, so nominal copper loss is 12.0 W, not 15.9 W. The estimates above point 2 still use the tool's 15.9 W.
 
 ## Variants
 
@@ -39,7 +41,7 @@ My network gave 55 K where the tool gives 62 K; this is explained. The tool's th
 
 ## Method
 
-- **Loss:** 2-D harmonic finite elements, harmonics 1 to 7, in three sections: window, end turns, and horizontal with the axial field as unknown, which contains the slit and its edge. Litz as homogenised blocks.
+- **Loss:** 2-D harmonic finite elements, odd harmonics 1 to 15, in three sections: window, end turns, and horizontal with the axial field as unknown, which contains the slit and its edge. Litz as homogenised blocks.
 - **3-D check of the loss, method done (c):** GetDP, one eighth, first-order edge elements, 40 s to 150 s. For a 0.4 mm sheet in the inner P/S gap three meshes give 5.68, 5.49 and 5.42 W; the closed form gives 5.70 W for an ideal long sheet, and the straight part agrees with the independent 2-D section within 2 %. At the inner null two meshes give 0.0092 and 0.0085 W in total; the straight part is 0.0048 W against 0.0044 W in 2-D. The sheet must be meshed with hexahedra: long thin prisms gave 4.1, 6.0 and 7.1 W without converging. Every finalist with metal is rerun this way, with flanges and the magnetising field. If 2-D misses more than 30 % of the loss *and* more than 0.2 W, 3-D is used in the search.
 - **Heat:** 3-D conduction with litz anisotropic along and across the wire, one eighth (sink B: one quarter), iterated with the loss.
 - **Contact gaps by interface type,** fixed beforehand, each with range and filler: potting, sheet, flat ceramic, printed part. The gap at which D falls to zero is a reported result.
@@ -68,7 +70,7 @@ D is also given at low, nominal and high pack conductivity separately, always be
 | Printed copper | 80 % IACS as built, 87 % heat-treated; walls below 0.3 mm unreliable | [5] |
 | Litz in resin | closed form for round strands, 0.47 W/mK at 40 % copper and 0.2 W/mK resin; the fit in [6] gives 0.46 | [6] |
 
-The pack value replaces the AIPE database's 0.8 W/mK, which is marked engineering judgement. Filled potting probably does not enter the strands, so the pack keeps its own resin; without any resin the pack would fall to about 0.06 W/mK (e). **Unsourced, therefore not ready for pre-registration:** AlSi10Mg wall limit (0.8 mm, topic 004's assumption), lithographic alumina, contact gaps, permittivities, values at 100 °C.
+The pack value replaces the AIPE database's 0.8 W/mK, which is marked engineering judgement. Filled potting probably does not enter the strands, so the pack keeps its own resin; without any resin the pack would fall to about 0.06 W/mK (e). **Unsourced, entered as judged ranges and varied:** AlSi10Mg wall limit (1.0 mm nominal as in topic 004: shown to be feasible, not shown to be the limit), lithographic alumina, contact gaps, permittivities, values at 100 °C.
 
 ## Novelty
 

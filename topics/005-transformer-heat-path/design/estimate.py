@@ -85,6 +85,16 @@ if __name__ == "__main__":
             out = network(kp, plate=pl)[1] + 6.61 * .00373 / (8 * kp * .1474 * HGT)
             print(f"  pack {kp:4.2f} W/mK, {name:10s}  potted {best:5.1f}  radial {ideal:5.1f} (in play {best - ideal:3.1f})"
                   f"  led out {out:5.1f} (in play {best - out:3.1f})")
+    print("The same with copper loss for spread turns (5.9 + 6.1 W, design/harmonics.py) and core loss of topic 001's table")
+    table = lambda t: float(np.interp(t, (25, 50, 70, 90), (33.92, 24.96, 20.40, 18.2)))
+    for name, pl in (("air", 0.), ("cold plate", cp)):
+        tc = 70.
+        for _ in range(30):
+            q = np.array([table(tc), 5.9 * .1263 / .2949, 6.1, 5.9 * .1686 / .2949])
+            best, floor = network(pack(.4, .2), k_air=3., k_bob=3., k_ins=3., k_side=3., plate=pl, p=q)
+            tc = .5 * tc + .5 * (40 + floor)
+        out = floor + 6.1 * .00373 / (8 * pack(.4, .2) * .1474 * HGT)
+        print(f"  {name:10s} core about {tc:.0f} degC, {q[0]:.1f} W; potted {best:.1f} K, led out {out:.1f} K, in play {best - out:.1f} K")
     H = 10 * 18.07 / HGT
     area = HGT * (.137 + .158)
     print(f"Peak field at a P/S interface, fundamental: {H:.0f} A/m; two sheets, {area * 1e4:.0f} cm2 together")
