@@ -183,4 +183,28 @@ Before them, a printed coupon for conductivity and clear gap, since these two de
 
 ## Deviations
 
-None.
+**2026-12-29, three additions asked for by the planning session on approving this file.** Nothing nature-inspired had been
+evaluated.
+
+1. *Bonded joint.* B2 ignores the joint resistance. Its size, with judged values: 44 fins of 0.5 mm in grooves 2 mm deep,
+   0.1 mm of adhesive at 1 W/mK, give a bonded area of 44 x 0.1 m x 4.5 mm = 0.020 m² and 0.005 K/W, about 3 % of
+   0.158 K/W. Glued on their edges only, without grooves, it would be 0.045 K/W, about 29 %. B2 is therefore favoured by
+   about 3 % if the fins sit in grooves. This is stated once on the page and changes no verdict.
+2. *The measured example.* [5] measured free shapes against its own plate fin (RF-7). At equal air speed the best 2-D
+   shape measured 17 % above its simulated 1.02 K/W, so about 1.19, against about 1.13 for the plate fin: no gain. The best
+   3-D shape is simulated at 0.87 against 1.04 K/W, 16 % lower, but at 28.1 against 11.2 Pa, that is 2.5 times the air
+   power at that speed; its measured value lies within the 1 to 5 % deviation the source gives for its group. Pressure drop
+   was simulated only, and no comparison at equal air power is given. We quote it in those words.
+3. *The page's sentence, fixed now.* R verdicts at the nominal point, best family F:
+   - confirmed against B1 and B2: "At equal air power, F lowers the sink's thermal resistance by x % against the best printed
+     fins and by y % against the best conventional sink."
+   - confirmed against B1 only: "F beats fins printed in the same alloy by x %, but not the best conventional sink, which
+     stays y % better [or: equal within the uncertainty]; the shape helps, printing it does not."
+   - confirmed against B2 only (possible if the printed fins themselves beat B2): "Printing helps here, the shape does not."
+   - confirmed against neither, all refuted: "At equal air power no nature-inspired shape we tried beats well-optimised fins
+     by 5 %."
+   - inconclusive or not determined: "The simulations cannot decide for F", with the reason; no other family's verdict is
+     used to fill the gap.
+   - if the B2 verdict differs between 0.05 and 0.35 mm of lost gap: "Whether F beats the best conventional sink depends on
+     the clear gap the printer keeps; the break-even is x mm per wall." The break-even x is computed in every case and
+     reported if it lies inside the band.
