@@ -68,6 +68,7 @@ def main():
         "draws_kept": int(ok.sum()),
         "eq18_direct_average_uV": {f"{n}x{4*n}": eq18_average(P, n, 4 * n) * uv for n in (8, 16, 32)},
         "eq25_at_datasheet_sigma_5_uV": eq25({**P, "sigma": 5.0}) * uv,
+        "eq25_by_radius_ratio_uV": {str(r): eq25({**P, "ratio": r}) * uv for r in (0.61, 0.7, 0.8, 0.9)},
     }
     path = Path(__file__).resolve().parents[1] / "results" / "anchor_eq25.json"
     path.write_text(json.dumps(out, indent=2) + "\n")

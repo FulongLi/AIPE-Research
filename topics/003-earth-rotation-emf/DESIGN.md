@@ -1,7 +1,7 @@
 # Design note: 003 Voltage from Earth's rotation through its own field
 
-Step 1, second version, for criticism. Not a pre-registration. Numbers marked (est.) are hand
-estimates made while planning; none may be quoted as a result.
+Step 1, third version, for criticism. Not a pre-registration. Numbers marked (est.) are
+planning estimates, most from `design/estimate.py`; none may be quoted as a result.
 
 ## Question
 
@@ -16,10 +16,14 @@ A MnZn ferrite shell at rest in a laboratory is reported to give a steady
 The two are answered separately. A zero in Q1 does not identify the error in
 Q2, and no software result shows whether the effect exists.
 
-**What is not new.** That the emf is zero has been argued since 2017 [2] and
-again in a 2026 comment, which the authors answered. A zero here is not our
-discovery. Ours are: one calculation that covers the device and a working
-generator, a statement of what the open data exclude, and the tilt test.
+**Where the dispute stands.** That the emf is zero was argued in 2017 [2] and
+again in the 2026 comment [3]: the shell's own field moves with the shell, and
+what remains is curl-free. The authors reply [4] that in a shell of low magnetic
+Reynolds number the field also *diffuses* relative to the body, so the current
+need not vanish; they agree on zero for a solid cylinder and for high Reynolds
+number. A zero here is therefore not our discovery. Ours is a calculation that
+**contains the diffusion and does not assume the current either way**, together
+with what the open data exclude and tests that can decide.
 
 ## What planning turned up
 
@@ -32,11 +36,17 @@ generator, a statement of what the open data exclude, and the tilt test.
 2. **We expect zero for Q1, and say so.** At rest with the device, steady fields
    give curl E' = 0, and a closed ohmic circuit then carries no current, for any
    permeability. The calculation tests this argument and must be able to
-   contradict it.
+   contradict it. The same argument makes the device in Earth's motion and the
+   device at rest in an applied uniform field E' = v × B one and the same problem.
+   The authors expect no voltage in the second case, with charged plates [4]. If
+   both routes return one solution for both cases, that states the disagreement
+   more plainly than any formula.
 3. **Eq. (25) may not follow from its own equation.** With the time derivative
    dropped, shell and leads see different v·B: about 14 mV against 4 mV over
    27.9 cm (est.), so a consistent closed loop should give millivolts, not
-   microvolts. To be computed.
+   microvolts. Also, the published emf is an average of J/σ over the wall, but in
+   an open circuit the net current is zero, and so is that average. Both to be
+   computed.
 4. **The prediction is not independent of the measurement.** Its conductivity
    (2.07 S/m) comes from the same voltage and current. With the approximate
    data-sheet value the paper quotes (5 S/m), eq. (25) gives about −54 µV (est.).
@@ -66,6 +76,17 @@ generator, a statement of what the open data exclude, and the tilt test.
      2 K/m, so it should vary between runs, and at the second site.
    The clip angles (145° and 35°) alone fail: their height difference does not
    change under the 180° turn.
+7. **Thermovoltages that depend on the material's state**, raised in [3]:
+   - *Seebeck coefficient depending on magnetisation:* the voltage is still
+     proportional to the temperature difference, so a slope and no offset.
+   - *Nernst type* (magnetisation times transverse gradient): this **does reverse**
+     at 180°, but at 1 K/m needs 62 µV/K in a wall at 143 µT. Scaled to a
+     saturation near 0.4 T that is 0.17 V/K, which looks far too large. The
+     solid cylinder would keep 0.63 of it, and 90° and 270° need not be zero (est.).
+   - *Seebeck coefficient uneven along the shell:* with equal end temperatures
+     and a warmer or colder middle it gives an offset that reverses at 180° if the
+     unevenness is symmetric about the middle. A 0.1 K bump needs a step of about
+     170 µV/K (est.). The solid cylinder is another piece and need not show it.
 
 ## What counts as which outcome
 
@@ -73,8 +94,8 @@ Accepted by the planning session for the pre-registration.
 
 | | Outcome | Criterion |
 | --- | --- | --- |
-| Q1 | claim supported | both routes give a converged steady emf with the sign of eq. (25) and 50 to 150 % of its size |
-| Q1 | claim refuted | both routes below 0.14 µV (1 % of eq. (25)), each route's numerical floor also below 0.14 µV, and the positive control within 1 % of its closed form |
+| Q1 | claim supported | both routes give a converged steady emf, as volume average or through the closed circuit, with the sign of eq. (25) and 50 to 150 % of its size |
+| Q1 | claim refuted | both routes below 0.14 µV (1 % of eq. (25)) for the volume average and for the closed circuit, each route's numerical floor also below 0.14 µV, and the positive control within 1 % of its closed form |
 | Q1 | inconclusive | routes disagree, floor or control fails, or any other value (reported as found) |
 | Q2 | mechanism sufficient | inside parameter ranges fixed beforehand it gives the odd 0°/180° offset *and* the nulls at 90°/270° and in the solid cylinder |
 | Q2 | mechanism excluded | nowhere in those ranges does it do so |
@@ -92,6 +113,15 @@ If no mechanism is sufficient, the page says so as prominently as a zero in Q1.
 from the paper. Cross-section problem with return lead and load as a circuit
 constraint; start-up transient (time constant about 2.5 µs, est.) and steady
 state; full (v_m, v_g) plane.
+
+- The current J is an unknown, never set. The start field is **not** the static
+  one, so that there is something to diffuse.
+- Inside the wall the terms −∂B/∂t, ∇ × (v × B) and η∇²B are reported separately
+  over time. The claim needs the last one to stay non-zero after many diffusion
+  times.
+- Reported side by side: the authors' volume average, and voltage and current of
+  the closed circuit, open and shorted.
+- Each route also solves the shell at rest in a uniform applied field v × B.
 
 | | Route A | Route B |
 | --- | --- | --- |
@@ -129,33 +159,44 @@ demands; averaging over runs inside a bin weakens this test, and we say by how m
 **Q2, error budget.** Each mechanism gets a size, its symmetry under the turn, and
 a verdict against every published control. Mechanisms: probe coupling (thermal
 model of shell, air, tape and leads); clip and probe position; meter and probe
-offsets; ammeter burden and contact resistance; Nernst voltage; magnetic drift;
+offsets; ammeter burden and contact resistance; the three thermovoltages of
+point 7; magnetic drift;
 daily field change; rectified pick-up. The controls get a table of their own:
 
 | Control | Does it separate the claim from a temperature error? (expected) |
 | --- | --- |
 | 90° and 270° | no: axis level, both predict zero |
 | Solid cylinder | yes, if probe coupling was equal, which one probe pair each cannot show |
-| Mu-metal shell | no: a Seebeck coefficient of a few µV/K hides a temperature error |
+| Mu-metal shell | no: a Seebeck coefficient of a few µV/K hides a temperature error, and it says nothing about a property of the ferrite [3] |
 | Aluminium cage | no: it also evens out temperature |
 | Second site | partly: other gradients should give another offset |
 
 ## Hardware stage, cheapest first
 
-1. **Tilt test with the same device.** Keep the axis in the north-south vertical
-   plane and change its inclination. Between +32.5°, 0° and −32.5° the claim
-   goes as 1 : 0.84 : 0.42 with one sign, a vertical-gradient error as
-   1 : 0 : −1 (est.). Needs about 2 µV, which the published set-up reached. The
-   ambient vertical gradient is measured in every run, and one run per angle has
-   it reversed on purpose, so a small value at 0° cannot be blamed on the field
-   angle alone.
-2. **Swap the probe pairs** of shell and solid cylinder; repeat isothermally in
-   a stirred, non-conducting bath.
-3. **Electric drive.** By the claim's own account the driver in the laboratory is
-   the field v × B, 16 mV/m. Apply such a field with plates, reverse it slowly
-   and detect in step, which removes thermal drift.
-4. **Scaling** with length, wall and a coil field, where the claim gives a unique
-   prediction; where it does not, the row is dropped.
+A voltmeter resolving 0.1 µV and good to about 1 µV over hours, as published, is
+enough for all rows; the shell is about 700 Ω. Rows 1 and 2 use one shell of
+the published size (length 30 cm, outer diameter 20 mm, bore 12 mm).
+
+| | Test | Claim, eq. (25) | Temperature error |
+| --- | --- | --- | --- |
+| 1 | **Tilt.** Axis in the north-south vertical plane at +32.5°, 0°, −32.5° | −13.6, −11.5, −5.8 µV: one sign | 1 : 0 : −1 |
+| 2 | **Even temperature.** Shell in a stirred, non-conducting liquid bath in a plastic tank; then the gradient reversed on purpose | unchanged | vanishes, then changes sign |
+| 3 | **Thinner wall.** Same outer size, bore 16 mm, then 18 mm | −39, then −92 µV | shrinks to about 0.8, then 0.55 of its value |
+| 4 | **Length**, 30 and 20 cm of the same tube | in proportion to length | depends on the ends; to be computed |
+
+All values are for the published inputs (est.). In every run the ambient gradient
+is measured along and across the shell with separate sensors, and probe pairs are
+swapped between pieces. One run per angle in row 1 has the vertical gradient
+reversed on purpose, so a small value at 0° cannot be blamed on the field angle.
+Row 3 is the authors' own recommendation [4], and here the two explanations move
+in opposite directions. Its walls are 2 mm and 1 mm. We expect the first to be
+workable and the second to be fragile in sintered ferrite; that is judgement, and
+whether such tubes can be bought is not checked. The authors do not accept rings
+joined end to end [4]. The wall is varied on one tube by widening its
+bore, so that conductivity and Seebeck coefficient stay those of one batch.
+
+*Not a deciding row:* the shell between charged plates, since both sides expect
+zero there. It remains a remark on point 2.
 
 **Power.** Matched load at the published values: V²/4R ≈ 0.11 pW (est.). The
 page adds a bound per volume if eq. (25) held up to magnetic Reynolds number 1.
@@ -170,10 +211,12 @@ page adds a bound per volume if eq. (25) held up to magnetic Reynolds number 1.
   before the pre-registration is committed**. One gap to settle there: Fig. 5 at
   270° has 43 temperature differences but 31 currents. The offsets published in
   the paper are known to us, so the refit is not blind.
-- [2] arXiv 1712.04283 and arXiv 2510.00066: read.
-- Phys. Rev. Research 8, 028001 and 028002 (2026): **not read**, the
-  publisher shows a browser check for the first; the owner is being asked for both. Nor have we read the 2016 theory paper or the 2018 null
-  experiment, known only through [1] and [2].
+- [2] arXiv 1712.04283: read. arXiv 2510.00066, on boundary conditions: read.
+- [3] Comment, Phys. Rev. Research 8, 028001 (2026), doi 10.1103/6qlw-cjr2, and
+  [4] reply, 8, 028002 (2026), doi 10.1103/fwtw-h9xd, both CC BY 4.0: read by the
+  planning session from copies supplied by the owner, not by this session.
+- Not read: the 2016 theory paper and the 2018 null experiment, known only
+  through [1] and [2].
 - Ferrite thermal properties and heat-transfer ranges: open sources to be found.
 
 ## Compute, risks, time box
@@ -181,7 +224,7 @@ page adds a bound per volume if eq. (25) held up to magnetic Reynolds number 1.
 - **Compute:** 4 cores, 15 GB, no GPU; the trial suggests minutes per case.
 - **Risks:** a trivial zero (hence the control and point 3);
   a thermal model with enough freedom to fit anything (hence fixed ranges and the
-  solid cylinder as a joint condition); the unread comment and reply may name an error source we miss.
+  solid cylinder as a joint condition); the offset may stay unexplained, and then the page says so.
 - **Time box:** 4 million tokens, report at 2. Route B gets two attempts at the
   moving mesh; then Q1 rests on route A and a rest-frame finite-element run and
   is labelled weaker.
