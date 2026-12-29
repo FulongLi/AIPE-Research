@@ -1,0 +1,35 @@
+{
+  "source": "doi 10.1103/PhysRevResearch.7.013285, eqs. (18), (19), (25), (26)",
+  "inputs": {
+    "mu_r": 9500.0,
+    "sigma": 2.07,
+    "b": 0.01,
+    "ratio": 0.61,
+    "B": 4.5e-05,
+    "v": 354.0,
+    "l": 0.279
+  },
+  "input_uncertainty": {
+    "mu_r": 2850.0,
+    "sigma": 0.22
+  },
+  "magnetic_reynolds_number": 0.0875049237,
+  "published_uV": {
+    "value": -13.7,
+    "uncertainty": 7.2
+  },
+  "eq25_uV": -13.616591080858658,
+  "eq25_linear_uncertainty_uV": 7.022048711436543,
+  "eq25_percentiles_16_50_84_uV": [
+    -21.19466627320582,
+    -13.420462864424568,
+    -7.29920741672297
+  ],
+  "draws_kept": 199717,
+  "eq18_direct_average_uV": {
+    "8x32": -13.641410409291717,
+    "16x64": -13.641410409291787,
+    "32x128": -13.64141040929185
+  },
+  "eq25_at_datasheet_sigma_5_uV": -53.51762360581445
+}
