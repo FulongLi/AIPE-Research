@@ -220,3 +220,31 @@ with the commit of this file. Where these entries differ from the text above, th
    mass" / "The calculation cannot tell a branched path from a plain slab".
 
    If "nobody has measured" cannot be supported by the search, it reads "for which we found no measurement".
+
+**2026-12-29, second entry, before any run of the assembled model.** Agreed with the planning session.
+
+6. Every headline that rests on a ceramic part names the material (AlN) and is followed by one sentence with the result for alumina.
+7. Figure 1 shows the step from the dry B0 to B* in kelvin beside D.
+8. **How the model represents the parts** (needed to run, not specified above). Window and end turns are one body in the coordinates distance
+   from the leg, length along the turn, height; the core is a second body; thin layers are cells of their own. Coverage below 1 is taken as
+   part and compound side by side, because the litz spreads heat along the turn. Branches are ribs on a 0.5 mm barrier slab, widest where they
+   leave the winding and dividing towards mid-height; the ribbed layer is homogenised by its solid share. Sheet and printed metal are copper; printed
+   aluminium enters the sweep. In B every variant except B1 has an aluminium block under the end turns, behind 0.4 mm film; B1 has
+   compound there. The bent sheet may bend over the end of the winding, as the printed flange does.
+
+**2026-12-29, third entry, after gates G1 to G4 and before the search.** Disclosed: the first temperatures of B1 are now known.
+
+9. **G1 needed both repairs.** The first run gave 101 K against 62 K. The tool treats core, wire and winding height as isothermal and cools the
+   outer primary over the secondary's height; with all four assumptions the 3-D model is within 2.9 K of the tool in every winding.
+   Each assumption's effect is in `results/gate1.json`. The largest is the isothermal core: the centre leg is in fact among the
+   hottest parts. The planning estimates of what is in play were therefore too low.
+10. **G2** failed on its first test designs because they did not fit the window; it is judged on designs that fit.
+11. **Core plate for all.** B* may use a core plate, so S1, S2-0 and S3 may too (S2-n takes that of S2-0). Otherwise D would not be what only printing
+   can do. Parameters: S1 8, S2-0 7, S2-n 8, S3 the 8 most influential of 13, per sink.
+12. **Fit.** If the parts of a design do not fit the radial build, they are shrunk by one common factor towards their smallest
+    thickness; what still does not fit is penalised. The same rule for all variants.
+13. **Interface draws** change the conductance of the drawn 0.15 mm layer, not the geometry.
+14. **Horizontal section:** the slit's end effect enters as the closed-form ratio of a finite to an endless bar in an axial field, which the anchor
+    confirmed, instead of a third mesh.
+15. **Bobbin wall.** With the 1.3 mm plastic bobbin a sheet in the P/S gaps, with its films, never fits, which would close half of B*'s
+    choices. The wall may therefore shrink to 0.5 mm (J) before anything else is shrunk, for every variant.
