@@ -208,3 +208,11 @@ evaluated.
    - if the B2 verdict differs between 0.05 and 0.35 mm of lost gap: "Whether F beats the best conventional sink depends on
      the clear gap the printer keeps; the break-even is x mm per wall." The break-even x is computed in every case and
      reported if it lies inside the band.
+
+**2026-12-29, gate G2 failed as first evaluated.** u = 3.0 % against the limit of 2 %, taking the largest strip step of
+three meshes (0.7, 2.7 and 1.5 %). No family has been run. Diagnosis from the stored fields
+(`results/g2/footprint_check.json`): the full-width grids had no lines on the device outlines, so they heated other
+areas than the strip chain; on the middle mesh the two devices received 46 and 54 % of the heat instead of 50 and 50. With the
+same heated areas on both sides the strip step is 1.1, 0.6 and 0.6 %. This explanation was found after the failure, so the
+full-width case is repeated on grids aligned with the devices, and both evaluations are published. Whether the gate counts as
+passed is decided by the planning session. From here on every full-width grid is aligned.

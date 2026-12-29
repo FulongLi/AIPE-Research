@@ -5,7 +5,7 @@ Baseline here is the provisional printed plate fin of the planning estimate (uni
 (a) mesh: strip on a mesh series, carried through whole-sink conduction to R;
 (b) steadiness: change of R and pressure drop over the last 500 iterations;
 (c) strip step: full-width conjugate case against strip + conduction on the same mesh, both with one conductivity.
-Usage: g2_uncertainty.py <work dir> <strip|full> <mesh factors...>; results go to results/g2/.
+Usage: g2_uncertainty.py <work dir> <strip|full|aligned> <mesh factors...>; results go to results/g2/.
 """
 import sys
 from plate_sink import *
@@ -17,8 +17,8 @@ s = Plate(1.0, 2.38, 6.76)
 TARGET = 0.358
 
 
-def one(case, fac, U, full, iters, procs):
-    info = build(case, s, fac, U, full, s.kf, iters, procs)
+def one(case, fac, U, full, iters, procs, aligned=False):
+    info = build(case, s, fac, U, full, s.kf, iters, procs, aligned)
     rc, sec = run(case, procs)
     if rc:
         raise RuntimeError(case)
@@ -47,6 +47,6 @@ for f in facs:
             fine = [whole_sink(s, xc, dx, hA, U, s.k, s.kf, ny_gap=n[0], ny_fin=n[1], nzb=n[2], nzf=n[3]) for n in ((2, 1, 5, 11), (3, 2, 8, 16), (4, 3, 12, 24))]
             r["R_real_conduction_grids"] = fine
     else:
-        r = one(case, f, U, True, 800, 4)
+        r = one(case, f, U, True, 800, 4, part == "aligned")
     json.dump(r, open(f"{RES}/{part}_mesh{f}.json", "w"), indent=1, default=float)
     print(json.dumps(r, default=float), flush=True)

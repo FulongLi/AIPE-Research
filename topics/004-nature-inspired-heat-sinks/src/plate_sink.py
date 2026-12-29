@@ -44,8 +44,20 @@ def grids(s, fac, full):
     return x, y, z
 
 
-def build(case, s, fac, U, full, k_metal, iters, procs=4):
+def snap(v, marks):
+    """Move the nearest grid node onto each mark (device outlines), so that exactly the real footprints are heated."""
+    v = v.copy()
+    for m in marks:
+        v[np.abs(v - m).argmin()] = m
+    assert (np.diff(v) > 0).all()
+    return v
+
+
+def build(case, s, fac, U, full, k_metal, iters, procs=4, aligned=False):
     x, y, z = grids(s, fac, full)
+    if aligned:
+        x = snap(x, [a + e * FX / 2 for a, b in FOOT for e in (-1, 1)])
+        y = snap(y, [17.])  # the outer edge, 33 mm, lies 0.03 mm from a fin side, which is left where it is
     c = lambda v: (v[1:] + v[:-1]) / 2
     X, Y, Z = np.meshgrid(c(x), c(y), c(z), indexing="ij")
     inx = (X > 0) & (X < L)
@@ -108,7 +120,7 @@ def film(case, s, step):
     return cc[0][ok], np.diff(x)[ok], As[ok] * qs[ok] / (Ts[ok] - As[ok] * Tb[ok]), Tb[ok], qs[ok].sum()  # h*A per slice, W/K
 
 
-def whole_sink(s, xc, dx, hA, U, k_base, k_fin, footprint=True, ny_gap=3, ny_fin=2, nzb=8, nzf=16):
+def whole_sink(s, xc, dx, hA, U, k_base, k_fin, footprint=True, rects=None, ny_gap=3, ny_fin=2, nzb=8, nzf=16):
     """3-D conduction in the half sink; each channel carries its own bulk air temperature along x; hA from the strip."""
     parts, y0 = [np.linspace(0, s.gap / 2, ny_gap + 1)], s.gap / 2
     for i in range(s.n // 2):
@@ -164,7 +176,11 @@ def whole_sink(s, xc, dx, hA, U, k_base, k_fin, footprint=True, ny_gap=3, ny_fin
         w = [np.outer(over(ex, f[0] - FX / 2, f[0] + FX / 2), over(ey, f[1] - FY / 2, f[1] + FY / 2)) for f in FOOT]
     else:
         w = [np.outer(dx, dy)]
-    q = sum(m / m.sum() * P / 2 / len(w) for m in w)
+    if rects is not None:
+        w = [np.outer(over(ex, r0[0], r0[1]), over(ey, r0[2], r0[3])) for r0 in rects]
+        q = sum(w) / sum(m.sum() for m in w) * P / 2  # equal flux on all heated area
+    else:
+        q = sum(m / m.sum() * P / 2 / len(w) for m in w)
     b[ids[:, :, 0].ravel()] += q.ravel()
     A = sp.coo_matrix((np.concatenate(v), (np.concatenate(r), np.concatenate(c))), shape=(M, M)).tocsc()
     T = spsolve(A, b, permc_spec="MMD_AT_PLUS_A")
