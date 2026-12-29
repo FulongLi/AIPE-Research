@@ -1,0 +1,4 @@
+A {'comp': 1.74, 'plate': 1.44, 't_in': 1.64, 't_out': 0.0, 'over_in': 0.01, 'over_out': 0.01, 'flange': 0.5, 'cov_metal': 0.13, 't_cer': 3.43, 'over_cer': 0.02, 'cov_side': 0.38, 'cov_end': 0.59, 'foot': 1.45} 
+  free ['comp', 'plate', 't_in', 'flange', 't_cer', 'cov_side', 'cov_end', 'foot'] fixed {'t_out': 0.0, 'over_in': 1.0, 'over_out': 0.25, 'cov_metal': 0.5, 'over_cer': 1.0}
+B {'comp': 2.35, 'plate': 4.79, 't_in': 3.01, 't_out': 0.0, 'over_in': 0.04, 'over_out': 0.01, 'flange': 0.29, 'cov_metal': 0.49, 't_cer': 4.5, 'over_cer': 0.05, 'cov_side': 0.68, 'cov_end': 0.84, 'foot': 1.41} 
+  free ['comp', 'plate', 't_in', 'cov_metal', 't_cer', 'cov_side', 'cov_end', 'foot'] fixed {'t_out': 0.0, 'over_in': 1.0, 'over_out': 0.25, 'flange': 0.0, 'over_cer': 1.0}
