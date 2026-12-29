@@ -88,9 +88,15 @@ cancels terms of 4 to 14 mV, so route B needs about
 **Q2, data.** Errors-in-both-variables fit of voltage and current against
 temperature difference, per orientation. Offsets split into a part that reverses
 with the shell and one that does not; common or free slopes. The ratio of
-voltage to current slope gives a second value of the resistance. At about 11 kB
-each the files probably hold binned points without run labels; then run-to-run
-scatter cannot be recovered.
+voltage to current slope gives a second value of the resistance. 
+
+The five files hold only the plotted points: per orientation 16 to 31 bins of
+temperature difference, mean voltage or current, and error. Missing are the
+number of readings per bin, run labels, dates, the two single temperatures,
+which runs used ice, and the mu-metal and cage runs. So they can give offsets,
+slopes and their scatter between bins. They cannot give run-to-run scatter,
+drift, the standard error of a bin, or a test against absolute temperature or
+ice; any confidence interval from them is conditional on bins being independent.
 
 **Q2, error budget.** Each mechanism gets a size, a symmetry under the turn, and
 a verdict against every published control: probe coupling with a thermal model of
@@ -121,9 +127,11 @@ page adds a bound per volume if eq. (25) held up to magnetic Reynolds number 1.
 
 - [1] Phys. Rev. Research 7, 013285 (2025), doi 10.1103/PhysRevResearch.7.013285,
   arXiv 2503.15790, CC BY 4.0: read.
-- Data: doi 10.5281/zenodo.14676436, CC BY 4.0, five xlsx files. Zenodo is now
-  reachable. Only names, sizes and checksums were read; **the files stay
-  unopened until the pre-registration is committed**. The offsets published in
+- Data: doi 10.5281/zenodo.14676436, CC BY 4.0, dataset_Fig3 to Fig7.xlsx,
+  downloaded; MD5 sums match the record, SHA-256 goes into `data/README.md`.
+  A script printed headers and cell counts only; **no measured value is looked at
+  before the pre-registration is committed**. One gap to settle there: Fig. 5 at
+  270° has 43 temperature differences but 31 currents. The offsets published in
   the paper are known to us, so the refit is not blind.
 - [2] arXiv 1712.04283 and arXiv 2510.00066: read.
 - Phys. Rev. Research 8, 028001 and 028002 (2026): **not read**, the publisher
