@@ -1,0 +1,70 @@
+{
+ "published_matched_load_W": 1.0950620105790577e-13,
+ "shell_volume_m3": 5.898092021295203e-05,
+ "published_W_per_m3": 1.856637717121588e-09,
+ "eq25_at_reynolds_number_1": [
+  {
+   "ratio": 0.61,
+   "outer_radius_mm": 10.0,
+   "conductivity_S_per_m": 23.655811724340715,
+   "field_V_per_m": 0.0006277863393726008,
+   "W_per_m3": 2.3307816276597135e-06
+  },
+  {
+   "ratio": 0.61,
+   "outer_radius_mm": 1.0,
+   "conductivity_S_per_m": 236.55811724340717,
+   "field_V_per_m": 0.0006277863393726012,
+   "W_per_m3": 2.330781627659716e-05
+  },
+  {
+   "ratio": 0.61,
+   "outer_radius_mm": 0.1,
+   "conductivity_S_per_m": 2365.5811724340715,
+   "field_V_per_m": 0.0006277863393726008,
+   "W_per_m3": 0.00023307816276597134
+  },
+  {
+   "ratio": 0.8,
+   "outer_radius_mm": 10.0,
+   "conductivity_S_per_m": 23.655811724340715,
+   "field_V_per_m": 0.0011484212323328792,
+   "W_per_m3": 7.799742949284594e-06
+  },
+  {
+   "ratio": 0.8,
+   "outer_radius_mm": 1.0,
+   "conductivity_S_per_m": 236.55811724340717,
+   "field_V_per_m": 0.0011484212323328781,
+   "W_per_m3": 7.79974294928458e-05
+  },
+  {
+   "ratio": 0.8,
+   "outer_radius_mm": 0.1,
+   "conductivity_S_per_m": 2365.5811724340715,
+   "field_V_per_m": 0.0011484212323328792,
+   "W_per_m3": 0.0007799742949284593
+  },
+  {
+   "ratio": 0.9,
+   "outer_radius_mm": 10.0,
+   "conductivity_S_per_m": 23.655811724340715,
+   "field_V_per_m": 0.001862126945864021,
+   "W_per_m3": 2.0506730921249957e-05
+  },
+  {
+   "ratio": 0.9,
+   "outer_radius_mm": 1.0,
+   "conductivity_S_per_m": 236.55811724340717,
+   "field_V_per_m": 0.0018621269458640184,
+   "W_per_m3": 0.000205067309212499
+  },
+  {
+   "ratio": 0.9,
+   "outer_radius_mm": 0.1,
+   "conductivity_S_per_m": 2365.5811724340715,
+   "field_V_per_m": 0.001862126945864021,
+   "W_per_m3": 0.0020506730921249954
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+id,quantity,predicted_uV,predicted_low_uV,predicted_high_uV,claim_uV,claim_low_uV,claim_high_uV
+H1,"level axis, north-south against south-north, half the difference",0,-2.0,2.0,11.48,3.53,22.84
+H2,"axis inclined 32.5 deg in the east-west plane, east end up against west end up, half the difference",0,-2.0,2.0,1.40,0.41,2.87
+H3,"published orientation in a stirred insulating bath, 0 against 180 deg, half the difference",0,-1.0,1.0,13.62,4.19,27.08
+H4,as H3 with the bore widened to 16 mm (wall 2 mm),0,-1.0,1.0,39.26,12.17,77.49
+H4b,as H3 with the bore widened to 18 mm (wall 1 mm),0,-1.0,1.0,92.15,28.66,181.20

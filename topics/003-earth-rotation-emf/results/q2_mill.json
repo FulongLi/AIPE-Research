@@ -1,0 +1,834 @@
+{
+ "f0": {
+  "A": 0.01006,
+  "B": 0.01166
+ },
+ "draws": 100000,
+ "scatter_uV": 4.3,
+ "mechanisms": {
+  "eq. (25)": {
+   "A": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 8.629224652087476,
+     "width 0.5, coupling equal": 8.629224652087476,
+     "width 2.0, coupling equal": 8.629224652087476
+    },
+    "verdict": "sufficient",
+    "hits_base": 8681,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 32.87475149105368,
+     "without C2": 8.629224652087476,
+     "without C3": 8.629224652087476,
+     "without C4": 8.629224652087476,
+     "without C5": 26.256461232604373,
+     "without C6": 8.629224652087476
+    }
+   },
+   "B": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 9.117495711835334,
+     "width 0.5, coupling equal": 9.117495711835334,
+     "width 2.0, coupling equal": 9.117495711835334
+    },
+    "verdict": "sufficient",
+    "hits_base": 10631,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 32.85077186963979,
+     "without C2": 9.117495711835334,
+     "without C3": 9.117495711835334,
+     "without C4": 9.117495711835334,
+     "without C5": 23.83533447684391,
+     "without C6": 9.117495711835334
+    }
+   },
+   "needs_5_50_95": {},
+   "size_of_reversing_part_uV_50_95_max": [
+    13.440423926373734,
+    27.1741774359373,
+    75.46033683268708
+   ]
+  },
+  "eq. (25), 5 S/m": {
+   "A": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 1.9642147117296223,
+     "width 0.5, coupling equal": 1.9642147117296223,
+     "width 2.0, coupling equal": 1.9642147117296223
+    },
+    "verdict": "sufficient",
+    "hits_base": 1976,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 32.87475149105368,
+     "without C2": 1.9642147117296223,
+     "without C3": 1.9642147117296223,
+     "without C4": 1.9642147117296223,
+     "without C5": 5.928429423459245,
+     "without C6": 1.9642147117296223
+    }
+   },
+   "B": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 1.9614065180102918,
+     "width 0.5, coupling equal": 1.9614065180102918,
+     "width 2.0, coupling equal": 1.9614065180102918
+    },
+    "verdict": "sufficient",
+    "hits_base": 2287,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 32.85077186963979,
+     "without C2": 1.9614065180102918,
+     "without C3": 1.9614065180102918,
+     "without C4": 1.9614065180102918,
+     "without C5": 5.092624356775301,
+     "without C6": 1.9614065180102918
+    }
+   },
+   "needs_5_50_95": {},
+   "size_of_reversing_part_uV_50_95_max": [
+    48.61630208390066,
+    138.84024510309922,
+    206.17805527283565
+   ]
+  },
+  "M1 probe": {
+   "A": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 1.0, coupling free": 0.023658051689860838,
+     "width 0.5, coupling equal": 0.0,
+     "width 0.5, coupling free": 0.0,
+     "width 2.0, coupling equal": 0.0,
+     "width 2.0, coupling free": 0.00437375745526839
+    },
+    "verdict": "undetermined",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 1.0, coupling free": 500000,
+     "width 0.5, coupling equal": 100000,
+     "width 0.5, coupling free": 100000,
+     "width 2.0, coupling equal": 100000,
+     "width 2.0, coupling free": 500000
+    },
+    "without": {
+     "without C1": 14.99502982107356,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.12922465208747516,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "B": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 1.0, coupling free": 0.030017152658662092,
+     "width 0.5, coupling equal": 0.0,
+     "width 0.5, coupling free": 0.0,
+     "width 2.0, coupling equal": 0.0,
+     "width 2.0, coupling free": 0.014065180102915952
+    },
+    "verdict": "undetermined",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 1.0, coupling free": 500000,
+     "width 0.5, coupling equal": 100000,
+     "width 0.5, coupling free": 100000,
+     "width 2.0, coupling equal": 100000,
+     "width 2.0, coupling free": 500000
+    },
+    "without": {
+     "without C1": 14.330188679245282,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.14493996569468268,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "needs_5_50_95": {
+    "probe_share": [
+     0.15908169011166667,
+     0.2394364487495063,
+     0.2918683737671363
+    ],
+    "vertical_K_per_m": [
+     0.8371914940203721,
+     1.5973299106156873,
+     1.952934387040985
+    ],
+    "radiation_share": [
+     0.3045133253563596,
+     0.45607690515046234,
+     0.5777946668206646
+    ],
+    "surface_W": [
+     5.391641846071294,
+     8.790113768042456,
+     11.645585134925403
+    ],
+    "conductivity": [
+     3.1311453103809366,
+     4.455381466284654,
+     5.8853381027811205
+    ],
+    "scan_hours": [
+     0.8200498305917673,
+     2.799683231623823,
+     4.71575886404734
+    ],
+    "north_K_per_m": [
+     0.07141246098416076,
+     0.6546160671858838,
+     0.9574356348372365
+    ]
+   },
+   "size_of_reversing_part_uV_50_95_max": [
+    1.9804313050699167,
+    15.171390294164784,
+    47.129290588529216
+   ]
+  },
+  "M2 clip": {
+   "A": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 1.0, coupling free": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 0.5, coupling free": 0.0,
+     "width 2.0, coupling equal": 0.0,
+     "width 2.0, coupling free": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 1.0, coupling free": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 0.5, coupling free": 100000,
+     "width 2.0, coupling equal": 100000,
+     "width 2.0, coupling free": 100000
+    },
+    "without": {
+     "without C1": 2.8091451292246523,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "B": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 1.0, coupling free": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 0.5, coupling free": 0.0,
+     "width 2.0, coupling equal": 0.0,
+     "width 2.0, coupling free": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 1.0, coupling free": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 0.5, coupling free": 100000,
+     "width 2.0, coupling equal": 100000,
+     "width 2.0, coupling free": 100000
+    },
+    "without": {
+     "without C1": 5.77615780445969,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "needs_5_50_95": {},
+   "size_of_reversing_part_uV_50_95_max": [
+    4.984166532019105,
+    25.9498175334462,
+    74.6858081237207
+   ]
+  },
+  "M3 probe and clip": {
+   "A": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 1.0, coupling free": 0.00019880715705765408,
+     "width 0.5, coupling equal": 0.0,
+     "width 0.5, coupling free": 0.0,
+     "width 2.0, coupling equal": 0.0,
+     "width 2.0, coupling free": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 1.0, coupling free": 500000,
+     "width 0.5, coupling equal": 100000,
+     "width 0.5, coupling free": 100000,
+     "width 2.0, coupling equal": 100000,
+     "width 2.0, coupling free": 500000
+    },
+    "without": {
+     "without C1": 4.976143141153082,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.005964214711729623,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "B": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 1.0, coupling free": 0.00034305317324185246,
+     "width 0.5, coupling equal": 0.0,
+     "width 0.5, coupling free": 0.0,
+     "width 2.0, coupling equal": 0.0,
+     "width 2.0, coupling free": 0.0006861063464837049
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 1.0, coupling free": 500000,
+     "width 0.5, coupling equal": 100000,
+     "width 0.5, coupling free": 100000,
+     "width 2.0, coupling equal": 100000,
+     "width 2.0, coupling free": 500000
+    },
+    "without": {
+     "without C1": 8.309605488850773,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.007718696397941681,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "needs_5_50_95": {},
+   "size_of_reversing_part_uV_50_95_max": [
+    2.896220375292849,
+    18.072539123173975,
+    71.11628002959284
+   ]
+  },
+  "M4 with draught": {
+   "A": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 1.0, coupling free": 0.00019880715705765408,
+     "width 0.5, coupling equal": 0.0,
+     "width 0.5, coupling free": 0.0,
+     "width 2.0, coupling equal": 0.0,
+     "width 2.0, coupling free": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 1.0, coupling free": 500000,
+     "width 0.5, coupling equal": 100000,
+     "width 0.5, coupling free": 100000,
+     "width 2.0, coupling equal": 100000,
+     "width 2.0, coupling free": 500000
+    },
+    "without": {
+     "without C1": 5.019880715705766,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.005964214711729623,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "B": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 1.0, coupling free": 0.00034305317324185246,
+     "width 0.5, coupling equal": 0.0,
+     "width 0.5, coupling free": 0.0,
+     "width 2.0, coupling equal": 0.0,
+     "width 2.0, coupling free": 0.0005145797598627787
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 1.0, coupling free": 500000,
+     "width 0.5, coupling equal": 100000,
+     "width 0.5, coupling free": 100000,
+     "width 2.0, coupling equal": 100000,
+     "width 2.0, coupling free": 500000
+    },
+    "without": {
+     "without C1": 8.001715265866208,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.007718696397941681,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "needs_5_50_95": {},
+   "size_of_reversing_part_uV_50_95_max": [
+    2.8720398477339124,
+    17.964135845063815,
+    69.7728151309049
+   ]
+  },
+  "M9 uneven Seebeck": {
+   "A": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 1.0, coupling free": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 0.5, coupling free": 0.0,
+     "width 2.0, coupling equal": 0.0,
+     "width 2.0, coupling free": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 1.0, coupling free": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 0.5, coupling free": 100000,
+     "width 2.0, coupling equal": 100000,
+     "width 2.0, coupling free": 100000
+    },
+    "without": {
+     "without C1": 31.661033797216703,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "B": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 1.0, coupling free": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 0.5, coupling free": 0.0,
+     "width 2.0, coupling equal": 0.0,
+     "width 2.0, coupling free": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 1.0, coupling free": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 0.5, coupling free": 100000,
+     "width 2.0, coupling equal": 100000,
+     "width 2.0, coupling free": 100000
+    },
+    "without": {
+     "without C1": 33.340480274442534,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "needs_5_50_95": {},
+   "size_of_reversing_part_uV_50_95_max": [
+    0.0014623992682540512,
+    0.007600809496707305,
+    0.046195560094955214
+   ]
+  },
+  "M5 fixed offsets": {
+   "A": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 2.0, coupling equal": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 4.251491053677933,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "B": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 2.0, coupling equal": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 11.732418524871354,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "needs_5_50_95": {},
+   "size_of_reversing_part_uV_50_95_max": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "M6 positions": {
+   "A": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 2.0, coupling equal": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 13.924453280318094,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "B": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 2.0, coupling equal": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 14.240137221269295,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "needs_5_50_95": {},
+   "size_of_reversing_part_uV_50_95_max": [
+    0.04917996224683846,
+    0.3682851336779888,
+    1.0944298603537383
+   ]
+  },
+  "M7 Seebeck of field": {
+   "A": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 2.0, coupling equal": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 32.41948310139165,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "B": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 2.0, coupling equal": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 33.14408233276158,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "needs_5_50_95": {},
+   "size_of_reversing_part_uV_50_95_max": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "M8 Nernst": {
+   "A": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 2.0, coupling equal": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 32.87475149105368,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "B": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 2.0, coupling equal": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 32.85077186963979,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "needs_5_50_95": {},
+   "size_of_reversing_part_uV_50_95_max": [
+    0.00016635067746391182,
+    0.0006274908755975799,
+    0.0009906711284001558
+   ]
+  },
+  "M10 flux change": {
+   "A": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 2.0, coupling equal": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 32.87475149105368,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "B": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 2.0, coupling equal": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 32.85077186963979,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "needs_5_50_95": {},
+   "size_of_reversing_part_uV_50_95_max": [
+    1.571884102613599e-05,
+    5.98230970827764e-05,
+    8.662714247462735e-05
+   ]
+  },
+  "M11 pick-up": {
+   "A": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 2.0, coupling equal": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 32.87475149105368,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "B": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 2.0, coupling equal": 0.0
+    },
+    "verdict": "excluded",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 100000
+    },
+    "without": {
+     "without C1": 32.85077186963979,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "needs_5_50_95": {},
+   "size_of_reversing_part_uV_50_95_max": [
+    0.058484962752029114,
+    0.15535796651959746,
+    0.1995062868434277
+   ]
+  },
+  "M12 uneven Seebeck, spot": {
+   "A": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 2.0, coupling equal": 0.019880715705765408
+    },
+    "verdict": "undetermined",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 500000
+    },
+    "without": {
+     "without C1": 28.468190854870773,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "B": {
+    "f_over_f0": {
+     "width 1.0, coupling equal": 0.0,
+     "width 0.5, coupling equal": 0.0,
+     "width 2.0, coupling equal": 0.03550600343053173
+    },
+    "verdict": "undetermined",
+    "hits_base": 0,
+    "draws": {
+     "width 1.0, coupling equal": 100000,
+     "width 0.5, coupling equal": 100000,
+     "width 2.0, coupling equal": 500000
+    },
+    "without": {
+     "without C1": 29.763293310463123,
+     "without C2": 0.0,
+     "without C3": 0.0,
+     "without C4": 0.0,
+     "without C5": 0.0,
+     "without C6": 0.0
+    }
+   },
+   "needs_5_50_95": {},
+   "size_of_reversing_part_uV_50_95_max": [
+    0.5995649600632511,
+    3.2962853575569646,
+    8.815069230132904
+   ]
+  }
+ }
+}
